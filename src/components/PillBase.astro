@@ -1,0 +1,30 @@
+---
+import HTMLIcon from "@/components/icons/html5.svg";
+import CSSIcon from "@/components/icons/css.svg";
+import JSIcon from "@/components/icons/javascript.svg";
+---
+
+<span class="pill">
+  <HTMLIcon />
+  <CSSIcon />
+  <JSIcon />
+</span>
+
+<style>
+  .pill {
+    display: flex;
+    align-items: center;
+    outline: 1px solid var(--glow-color);
+    padding: 0.4rem 0.8rem;
+    border-radius: 10rem;
+    width: fit-content;
+    background-color: var(--glow-color-90);
+    gap: 0.5rem;
+  }
+
+  svg {
+    width: auto;
+    height: 2rem;
+    border-radius: 3px;
+  }
+</style>

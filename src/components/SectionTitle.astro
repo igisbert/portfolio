@@ -1,0 +1,30 @@
+---
+interface Props {
+  text: string;
+  tag?: "h1" | "h2";
+  class?: "flush-margin";
+}
+
+const { text, tag: Tag = "h2", class: className } = Astro.props;
+---
+
+<Tag class={className}>
+  {text}
+</Tag>
+
+<style>
+  h1,
+  h2 {
+    font-family: "Hepta Slab Variable", serif;
+    font-weight: 300;
+    text-transform: uppercase;
+    text-align: center;
+    font-size: clamp(2.5rem, 4vw, 4rem);
+    letter-spacing: 2px;
+    text-shadow: 3px 3px 1px var(--glow-color-75);
+  }
+
+  .flush-margin {
+    margin: 0;
+  }
+</style>

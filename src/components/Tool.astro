@@ -1,0 +1,323 @@
+---
+import CloseIcon from "./icons/Close.astro";
+import { categories as categoryLabels } from "@/data/tools";
+
+interface Props {
+  id: string;
+  name: string;
+  icon?: string;
+  invert?: boolean;
+  categories?: string[];
+  blurb?: string;
+}
+
+const { id, name, icon, invert, categories, blurb } = Astro.props;
+
+// Monogram fallback (first two alphanumerics) for tools without a logo.
+// No new data fields: setting `icon` later hides it automatically.
+const initials = name
+  .replace(/[^A-Za-z0-9]/g, "")
+  .slice(0, 2)
+  .toUpperCase();
+
+// Typed lookup so unknown ids fail softly to the raw id.
+const labels: Record<string, string> = categoryLabels;
+---
+
+<button
+  popovertarget={`skill-${id}`}
+  class="tool"
+  style={`anchor-name: --skill-${id}`}
+>
+  {
+    icon ? (
+      <span class="tool-icon" data-invert={invert ? "" : undefined}>
+        <svg aria-hidden="true" width="32" height="32">
+          <use href={`/tools/sprite.svg#${icon}`} />
+        </svg>
+      </span>
+    ) : (
+      <span class="monogram" aria-hidden="true">
+        {initials}
+      </span>
+    )
+  }
+  <span>{name}</span>
+</button>
+
+<div
+  popover
+  id={`skill-${id}`}
+  class="tool-popover"
+  style={`position-anchor: --skill-${id}`}
+>
+  <header>
+    {
+      icon ? (
+        <span class="tool-title-icon" data-invert={invert ? "" : undefined}>
+          <svg aria-hidden="true" width="24" height="24">
+            <use href={`/tools/sprite.svg#${icon}`} />
+          </svg>
+        </span>
+      ) : (
+        <span class="monogram" aria-hidden="true">
+          {initials}
+        </span>
+      )
+    }<h4>{name}</h4>
+  </header>
+  {blurb && <p class="blurb">{blurb}</p>}
+  {
+    categories && categories.length > 0 && (
+      <div class="categories">
+        {categories.map((categoryId) => (
+          <span class="category">{labels[categoryId] ?? categoryId}</span>
+        ))}
+      </div>
+    )
+  }
+
+  <button
+    popovertarget={`skill-${id}`}
+    popovertargetaction="hide"
+    class="close"
+    aria-label={`Cerrar ${name}`}
+  >
+    <CloseIcon />
+  </button>
+</div>
+
+<style>
+  .tool {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+
+    padding: 0.6rem 1rem;
+    border: 0;
+    border-radius: 1.5rem;
+    background-color: color-mix(
+      in srgb,
+      var(--primary-color) 50%,
+      var(--background-color)
+    );
+    outline: 1px solid var(--glow-color-50);
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+    font-size: 1.25rem;
+    letter-spacing: 0.05rem;
+  }
+
+  @supports (corner-shape: squircle) {
+    .tool {
+      corner-shape: squircle;
+      border-radius: 2rem;
+    }
+  }
+
+  .tool svg {
+    /*  height: 2rem;
+    width: auto;
+    max-width: 3rem; */
+    height: var(--tool-icon-size, 2rem);
+    width: auto;
+    max-width: calc(var(--tool-icon-size, 2rem) * 1.5);
+    flex-shrink: 0;
+    transition:
+      height 0.3s ease-out,
+      max-width 0.3s ease-out;
+  }
+
+  .tool-icon {
+    display: inline-flex;
+    flex-shrink: 0;
+    transition: filter 0.3s ease-out;
+  }
+
+  .monogram {
+    display: inline-grid;
+    place-items: center;
+    color: var(--glow-color);
+    font-weight: bold;
+    flex-shrink: 0;
+    height: var(--tool-icon-size, 2rem);
+    min-width: var(--tool-icon-size, 2rem);
+    font-size: calc(var(--tool-icon-size, 2rem) * 0.45);
+    transition:
+      height 0.3s ease-out,
+      min-width 0.3s ease-out,
+      font-size 0.3s ease-out;
+  }
+
+  :global(body.light) .tool-icon[data-invert] {
+    filter: invert(1);
+  }
+
+  @media (hover: hover) {
+    .tool:hover {
+      box-shadow: 0 0 12px var(--glow-color-50);
+    }
+  }
+
+  .tool-popover {
+    width: max-content;
+    max-width: min(22rem, calc(100vw - 2rem));
+    max-height: calc(100dvh - 4rem);
+    overflow: auto;
+    padding: 1rem 2rem 1.5rem;
+    border: none;
+    border-radius: var(--card-border-radius);
+    /* outline: 2px solid var(--glow-color); */ /* Probar un tiempo sin outline */
+    background-color: color-mix(
+      in srgb,
+      var(--primary-color) 85%,
+      transparent
+    ); /* En light, hacerla más traslúcida */
+    backdrop-filter: blur(8px);
+    color: var(--text-color);
+    text-align: center;
+    opacity: 1;
+    transform: scale(1);
+    transform-origin: top center;
+    transition:
+      opacity 0.2s ease-out,
+      transform 0.2s ease-out,
+      filter 0.2s ease-out;
+
+    & header {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.5rem;
+      font-size: 1.25rem;
+      font-weight: bold;
+
+      & h4 {
+        margin: 0.8rem 0;
+      }
+    }
+    & .tool-title-icon {
+      display: inline-flex;
+      flex: none;
+    }
+
+    & .tool-title-icon svg {
+      display: block;
+    }
+  }
+
+  :global(body.light) .tool-popover {
+    background-color: color-mix(in srgb, var(--primary-color) 60%, transparent);
+  }
+  :global(body.light) .tool-popover .tool-title-icon[data-invert] {
+    filter: invert(1);
+  }
+
+  @starting-style {
+    .tool-popover:popover-open {
+      opacity: 0;
+      transform: scale(0.9) translateY(50px);
+      filter: blur(4px);
+    }
+  }
+
+  @supports (position-area: bottom center) {
+    .tool-popover {
+      position: fixed;
+      inset: auto;
+      position-area: bottom center;
+      margin: 1rem 0.75rem 0.75rem;
+      margin: 1rem 0.75rem max(0.75rem, env(safe-area-inset-bottom, 0px));
+      position-try-fallbacks: top center;
+    }
+
+    /* JS-forced flip (toggled from Tools.astro): wins over the base
+       area when there is no room below, without relying on native
+       overflow detection (unreliable with max-height clamping and
+       OS gesture bars living outside the layout viewport). */
+    .tool-popover.flip-up {
+      position-area: top center;
+      margin: 0 0.75rem 1rem;
+      transform-origin: bottom center;
+    }
+  }
+
+  .categories {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.8rem;
+    margin: 0 0 0.75rem 0;
+  }
+
+  .category {
+    font-size: 0.75rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    white-space: nowrap;
+    border-radius: 10rem;
+    padding: 0.2rem 0.7rem;
+    outline: 1px solid var(--glow-color);
+    color: var(--glow-color);
+  }
+
+  .blurb {
+    margin: 0 0 1rem 0;
+    opacity: 0.9;
+    text-wrap: balance;
+  }
+
+  .tool-popover a {
+    color: var(--glow-color);
+  }
+
+  .close {
+    position: absolute;
+    top: 0.35rem;
+    right: 0.35rem;
+    display: grid;
+    place-items: center;
+    padding: 0;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+
+    & svg {
+      width: 2.85rem;
+      height: 2.85rem;
+    }
+  }
+
+  .close :global(svg .draw-circle) {
+    stroke: var(--glow-color-75);
+  }
+
+  .close :global(svg .draw-x) {
+    stroke: var(--glow-color);
+  }
+
+  @media (hover: hover) {
+    .close :global(svg .draw-circle) {
+      stroke-dasharray: 1;
+      stroke-dashoffset: 0;
+      transition: stroke 0.4s ease-out;
+    }
+
+    .close:hover :global(svg .draw-circle) {
+      stroke: var(--glow-color);
+      animation: draw-stroke 0.4s ease-out;
+    }
+
+    @keyframes draw-stroke {
+      from {
+        stroke-dashoffset: 1;
+      }
+      to {
+        stroke-dashoffset: 0;
+      }
+    }
+  }
+</style>

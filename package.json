@@ -1,0 +1,21 @@
+{
+  "name": "portfolio",
+  "type": "module",
+  "version": "0.0.1",
+  "scripts": {
+    "dev": "astro dev --host",
+    "start": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro",
+    "tools:sprite": "node scripts/build-tools-sprite.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/hepta-slab": "^5.2.8",
+    "@fontsource/ubuntu": "^5.0.13",
+    "astro": "^7.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.3"
+  }
+}

@@ -1,0 +1,26 @@
+---
+interface Props {
+  url: string;
+}
+
+const { url } = Astro.props;
+
+import GitHubIcon from "@/components/icons/github.svg";
+---
+
+<a href={url} target="_blank">
+  <GitHubIcon />
+</a>
+
+<style>
+  svg {
+    width: 42px;
+    min-width: 42px;
+    color: var(--text-color);
+  }
+  @media (hover: hover) {
+    svg:hover {
+      filter: drop-shadow(0 0 10px var(--glow-color-50));
+    }
+  }
+</style>

@@ -1,0 +1,247 @@
+---
+import DrawLayout from "@/layouts/DrawLayout.astro";
+---
+
+<DrawLayout title="Pokeballs">
+  <div class="grid">
+    <div class="ball pokeball">
+      <div class="ball-button"></div>
+    </div>
+    <div class="ball superball">
+      <div class="ball-button"></div>
+      <div class="left"></div>
+      <div class="right"></div>
+    </div>
+    <div class="ball ultraball">
+      <div class="ball-button"></div>
+      <div class="pattern"></div>
+    </div>
+    <div class="ball masterball">
+      <div class="ball-button"></div>
+      <div class="letter">M</div>
+      <div class="left"></div>
+      <div class="right"></div>
+    </div>
+  </div>
+</DrawLayout>
+
+<style>
+  :root {
+    --black: #222224;
+    --white: #f0f0f0;
+    --size: 300px;
+    --pokeball-red: #ee1515;
+    --superball-blue: #3c5aa6;
+    --superball-red: #f04a44;
+    --ultraball-yellow: #ffcb05;
+    --ultraball-black: #2d2d2d;
+    --masterball-purple: #7f00ff;
+    --masterball-crimson: #912349;
+
+    --background: #496129;
+  }
+
+  body {
+    background: var(--background);
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 4rem;
+    justify-items: center;
+  }
+
+  .ball {
+    width: var(--size);
+    aspect-ratio: 1;
+    overflow: hidden;
+    border-radius: 50%;
+    border: 1rem solid #262122;
+    box-shadow: inset -17px -11px 3px 1px #0000001c;
+    display: grid;
+    place-items: center;
+    position: relative;
+  }
+
+  .ball-button {
+    width: calc(var(--size) / 3.75);
+    aspect-ratio: 1;
+    z-index: 1;
+    background: var(--white);
+    border-radius: 50%;
+    border: 1rem solid var(--black);
+    position: relative;
+    display: grid;
+    place-items: center;
+  }
+
+  .ball-button::after {
+    content: "";
+    width: calc(var(--size) / 8.5);
+    aspect-ratio: 1;
+    z-index: 1;
+    border-radius: 50%;
+    border: 3px solid var(--black);
+    display: block;
+    background: #d2d2d2;
+  }
+
+  .pokeball {
+    background: linear-gradient(
+      180deg,
+      var(--pokeball-red) 0%,
+      var(--pokeball-red) 47%,
+      var(--black) 47%,
+      var(--black) 53%,
+      var(--white) 53%,
+      var(--white) 100%
+    );
+  }
+
+  .superball {
+    background: linear-gradient(
+      180deg,
+      var(--superball-blue) 0%,
+      var(--superball-blue) 47%,
+      var(--black) 47%,
+      var(--black) 53%,
+      var(--white) 53%,
+      var(--white) 100%
+    );
+
+    & .left {
+      width: calc(var(--size) / 5);
+      height: calc(var(--size) / 4);
+      background-color: var(--superball-red);
+      position: absolute;
+      border-radius: 50%;
+      top: 35px;
+      left: 25px;
+      z-index: 100;
+      clip-path: polygon(0 0, 100% 0, 70% 100%, 30% 100%);
+      border-radius: 0rem;
+      transform: rotate(310deg);
+    }
+
+    & .right {
+      width: calc(var(--size) / 5);
+      height: calc(var(--size) / 4);
+      background-color: var(--superball-red);
+      position: absolute;
+      border-radius: 50%;
+      top: 35px;
+      right: 25px;
+      z-index: 100;
+      clip-path: polygon(0 0, 100% 0, 70% 100%, 30% 100%);
+      border-radius: 0rem;
+      transform: rotate(-310deg);
+    }
+  }
+
+  .ultraball {
+    background: linear-gradient(
+      180deg,
+      var(--ultraball-black) 0%,
+      var(--ultraball-black) 47%,
+      var(--black) 47%,
+      var(--black) 53%,
+      var(--white) 53%,
+      var(--white) 100%
+    );
+
+    & .pattern {
+      clip-path: polygon(
+        0% 0%,
+        0% 100%,
+        25% 100%,
+        25% 40%,
+        75% 40%,
+        75% 100%,
+        25% 100%,
+        25% 100%,
+        100% 100%,
+        100% 0%
+      );
+
+      background-color: var(--ultraball-yellow);
+      width: calc(var(--size) / 1.4);
+      height: calc(var(--size) / 2.4);
+      position: absolute;
+      top: 0;
+      left: 50%;
+      z-index: 1;
+      transform: translateX(-50%);
+    }
+  }
+
+  .masterball {
+    background: linear-gradient(
+      180deg,
+      var(--masterball-purple) 0%,
+      var(--masterball-purple) 47%,
+      var(--black) 47%,
+      var(--black) 53%,
+      var(--white) 53%,
+      var(--white) 100%
+    );
+    overflow: visible;
+
+    & .letter {
+      position: absolute;
+      top: 25px;
+      color: white;
+      font-size: 4rem;
+      font-weight: bold;
+    }
+
+    & .left {
+      width: 120px;
+      height: 155px;
+      background-color: var(--black);
+      position: absolute;
+      border-radius: 50%;
+      top: -20px;
+      left: -30px;
+      z-index: 100;
+      clip-path: ellipse(25% 40% at 50% 50%);
+      border-radius: 0rem;
+      transform: rotate(38deg);
+      display: grid;
+
+      &::after {
+        content: "";
+
+        background-color: var(--masterball-crimson);
+        top: 5%;
+        left: 5%;
+        clip-path: ellipse(25% 42% at 48% 50%);
+        transform: scale(0.7);
+      }
+    }
+
+    & .right {
+      width: 120px;
+      height: 155px;
+      background-color: var(--black);
+      position: absolute;
+      border-radius: 50%;
+      top: -20px;
+      right: -30px;
+      z-index: 100;
+      clip-path: ellipse(25% 40% at 50% 50%);
+      border-radius: 0rem;
+      transform: rotate(-38deg);
+      display: grid;
+
+      &::after {
+        content: "";
+        background-color: var(--masterball-crimson);
+        top: 5%;
+        right: 5%;
+        clip-path: ellipse(27% 40% at 52% 50%);
+        transform: scale(0.7);
+      }
+    }
+  }
+</style>

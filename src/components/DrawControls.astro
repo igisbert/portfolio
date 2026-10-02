@@ -1,0 +1,302 @@
+---
+// Shared control bar for the CSS drawings.
+// One component, one script: pill styles and the ClientRouter-proof
+// init logic live here instead of being duplicated per drawing page.
+//
+// Usage (the page keeps its :root defaults, the old control
+// markup/style/script gets deleted):
+//   import DrawControls from "@/components/DrawControls.astro";
+//   <DrawControls type="switch" />
+type ControlType = "switch" | "pikachu" | "nothing-phone";
+
+interface SliderConfig {
+  id: string;
+  label: string;
+  min: number;
+  max: number;
+  value: number;
+  cssVar: string;
+}
+
+interface ToggleConfig {
+  id: string;
+  label: string;
+  target: string;
+  className: string;
+}
+
+interface SwatchConfig {
+  label: string;
+  cssVar: string;
+  values: string[];
+}
+
+interface Props {
+  type: ControlType;
+}
+
+const { type } = Astro.props;
+
+// Per-drawing config. A future drawing only adds one entry here
+// plus one union member above. The script below stays untouched.
+const CONFIG: Record<
+  ControlType,
+  {
+    sliders: SliderConfig[];
+    toggles: ToggleConfig[];
+    swatches: SwatchConfig[];
+  }
+> = {
+  switch: {
+    sliders: [
+      {
+        id: "size",
+        label: "Modifica el tamaño",
+        min: 900,
+        max: 2200,
+        value: 1200,
+        cssVar: "--size",
+      },
+    ],
+    toggles: [],
+    swatches: [],
+  },
+  pikachu: {
+    sliders: [
+      {
+        id: "size",
+        label: "Modifica el tamaño",
+        min: 6,
+        max: 26,
+        value: 6,
+        cssVar: "--pixel-size",
+      },
+    ],
+    toggles: [
+      {
+        id: "collapse",
+        label: "Colapsa los píxeles",
+        target: ".grid",
+        className: "collapsed",
+      },
+    ],
+    swatches: [],
+  },
+  "nothing-phone": {
+    sliders: [],
+    toggles: [],
+    swatches: [
+      {
+        label: "Color",
+        cssVar: "--gray",
+        values: ["#d3d1ce", "#deacdf", "#c6c8ff", "#ffa8a8"],
+      },
+    ],
+  },
+};
+
+const cfg = CONFIG[type];
+---
+
+<div class="draw-controls" data-draw-controls data-control-type={type}>
+  {
+    cfg.toggles.map((toggle) => (
+      <div class="control">
+        <label for={toggle.id}>{toggle.label}</label>
+        <input
+          type="checkbox"
+          id={toggle.id}
+          data-toggle-target={toggle.target}
+          data-toggle-class={toggle.className}
+        />
+      </div>
+    ))
+  }
+  {
+    cfg.sliders.map((slider) => (
+      <div class="control">
+        <label for={slider.id}>{slider.label}</label>
+        <input
+          type="range"
+          id={slider.id}
+          min={slider.min}
+          max={slider.max}
+          value={slider.value}
+          step="1"
+          data-css-var={slider.cssVar}
+        />
+      </div>
+    ))
+  }
+  {
+    cfg.swatches.map((group) => (
+      <div class="control">
+        <span class="swatch-label">{group.label}</span>
+        <div class="swatches" role="group" aria-label={group.label}>
+          {group.values.map((value) => (
+            <button
+              type="button"
+              class="swatch"
+              style={`background-color: ${value};`}
+              data-set-var={group.cssVar}
+              data-set-value={value}
+              aria-label={`${group.label} ${value}`}
+            />
+          ))}
+        </div>
+      </div>
+    ))
+  }
+</div>
+
+<style>
+  .draw-controls {
+    position: fixed;
+    bottom: max(1rem, env(safe-area-inset-bottom));
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 200;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.25rem;
+    width: fit-content;
+    max-width: calc(100vw - 2rem);
+    padding: 0.75rem 1.5rem;
+    border-radius: 10rem;
+    background-color: color-mix(in srgb, var(--primary-color) 50%, transparent);
+    backdrop-filter: blur(8px);
+    outline: 2px solid var(--glow-color);
+    font-size: 1rem;
+    font-weight: 600;
+  }
+
+  .control {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .control label,
+  .swatch-label {
+    white-space: nowrap;
+  }
+
+  .control input[type="range"] {
+    accent-color: var(--glow-color);
+    width: min(160px, 40vw);
+    cursor: pointer;
+  }
+
+  .control input[type="checkbox"] {
+    accent-color: var(--glow-color);
+    width: 1.1rem;
+    height: 1.1rem;
+    cursor: pointer;
+  }
+
+  .swatches {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .swatch {
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+    outline-offset: 2px;
+  }
+
+  .swatch[aria-current="true"] {
+    outline: 2px solid var(--glow-color);
+  }
+</style>
+
+<script>
+  // Single binding point for every drawing control. Bindings are
+  // looked up by data attribute (not by page), so this survives
+  // ClientRouter swaps: fresh nodes are (re)bound on astro:page-load
+  // and the per-element guard prevents double binding on full loads.
+  function readVar(name: string): string {
+    return getComputedStyle(document.documentElement)
+      .getPropertyValue(name)
+      .trim();
+  }
+
+  function bindRange(input: HTMLInputElement) {
+    if (input.dataset.bound) return;
+    input.dataset.bound = "true";
+    const cssVar = input.dataset.cssVar as string;
+    // Sync the slider with the live value (covers stale inline styles
+    // left on <html> by a previous visit).
+    const current = parseFloat(readVar(cssVar));
+    if (!Number.isNaN(current)) input.value = String(current);
+    input.addEventListener("input", () => {
+      document.documentElement.style.setProperty(cssVar, `${input.value}px`);
+    });
+  }
+
+  function bindToggle(checkbox: HTMLInputElement) {
+    if (checkbox.dataset.bound) return;
+    checkbox.dataset.bound = "true";
+    const target = checkbox.dataset.toggleTarget as string;
+    const className = checkbox.dataset.toggleClass as string;
+    checkbox.addEventListener("change", () => {
+      document.querySelectorAll(target).forEach((el) => {
+        el.classList.toggle(className, checkbox.checked);
+      });
+    });
+  }
+
+  function bindSwatch(button: HTMLButtonElement) {
+    if (button.dataset.bound) return;
+    button.dataset.bound = "true";
+    button.addEventListener("click", () => {
+      const cssVar = button.dataset.setVar as string;
+      const value = button.dataset.setValue as string;
+      document.documentElement.style.setProperty(cssVar, value);
+      button
+        .closest("[data-draw-controls]")
+        ?.querySelectorAll("button[data-set-var]")
+        .forEach((sibling) => sibling.removeAttribute("aria-current"));
+      button.setAttribute("aria-current", "true");
+    });
+  }
+
+  function initDrawControls() {
+    document
+      .querySelectorAll<HTMLInputElement>('input[type="range"][data-css-var]')
+      .forEach(bindRange);
+    document
+      .querySelectorAll<HTMLInputElement>(
+        'input[type="checkbox"][data-toggle-target]',
+      )
+      .forEach(bindToggle);
+    document
+      .querySelectorAll<HTMLButtonElement>("button[data-set-var]")
+      .forEach(bindSwatch);
+  }
+
+  function cleanupDrawVars() {
+    // <html> persists across ClientRouter swaps, so drop the inline
+    // drawing vars on leaving or they leak into the next drawing.
+    const vars = new Set<string>();
+    document.querySelectorAll("[data-css-var]").forEach((el) => {
+      const name = (el as HTMLElement).dataset.cssVar;
+      if (name) vars.add(name);
+    });
+    document.querySelectorAll("[data-set-var]").forEach((el) => {
+      const name = (el as HTMLElement).dataset.setVar;
+      if (name) vars.add(name);
+    });
+    vars.forEach((name) => document.documentElement.style.removeProperty(name));
+  }
+
+  initDrawControls();
+  document.addEventListener("astro:page-load", initDrawControls);
+  document.addEventListener("astro:before-swap", cleanupDrawVars);
+</script>

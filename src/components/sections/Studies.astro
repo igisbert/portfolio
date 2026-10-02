@@ -1,0 +1,145 @@
+---
+import SectionTitle from "@/components/SectionTitle.astro";
+---
+
+<section id="studies">
+  <div class="container">
+    <SectionTitle text="Estudios" />
+    <div class="studies-container">
+      <article class="study-card">
+        <h4 class="title">Ciberseguridad</h4>
+        <div class="info">
+          <h3 class="name">
+            Curso de Especialización en Ciberseguridad en Entornos de las
+            Tecnologías de la Información
+          </h3>
+          <span class="school">INS Montsià</span>
+          <p class="description">
+            Análisis de vulnerabilidades, hacking ético y defensa de
+            infraestructuras en entornos IT. Fue donde descubrí que lo mío no
+            era solo programar, sino entender cómo se rompen las cosas para
+            aprender a protegerlas. Entre laboratorio y laboratorio empecé a
+            mirar cualquier web preguntándome qué habría detrás, costumbre que
+            no se me ha quitado.
+          </p>
+        </div>
+      </article>
+      <article class="study-card">
+        <h4 class="title">Desarrollo web</h4>
+        <div class="info">
+          <h3 class="name">Grado superior en desarrollo de aplicaciones web</h3>
+          <span class="school">INS Montsià</span>
+          <p class="description">
+            Desarrollo front y back con tecnologías modernas, del diseño al
+            despliegue. Aquí pasé de hacer páginas a pensar en productos: cómo
+            se usan, cómo se rompen y cómo se mantienen. La mitad de lo que sé
+            lo aprendí rompiendo mis propios proyectos a las tantas, que es
+            cuando de verdad se aprende.
+          </p>
+        </div>
+      </article>
+      <article class="study-card">
+        <h4 class="title">Bachillerato</h4>
+        <div class="info">
+          <h3 class="name">Bachillerato científico tecnológico</h3>
+          <span class="school">INS Montsià</span>
+          <p class="description">
+            Base científica y tecnológica antes de especializarme. Menos
+            glamuroso sobre el papel, pero es de donde sale mi manía de entender
+            el porqué de las cosas antes de usarlas. También de donde saqué la
+            paciencia para los problemas que no salen a la primera, que en esto
+            son casi todos.
+          </p>
+        </div>
+      </article>
+      <article class="study-card">
+        <h4 class="title">Autodidacta</h4>
+        <div class="info">
+          <h3 class="name">Aprendizaje continuo fuera del aula</h3>
+          <p class="description">
+            Sideprojects que rompo a las tantas, documentación que leo por gusto
+            y modelos de IA corriendo en local. Sin temario ni exámenes: aprendo
+            trasteando hasta que las cosas funcionan, y luego entendiendo por
+            qué funcionan.
+          </p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<style>
+  .container {
+    margin: 0 auto;
+    max-width: var(--max-width);
+    width: 100%;
+    padding: 1rem;
+  }
+
+  .studies-container {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0 4rem;
+  }
+
+  @media (width < 835px) {
+    .studies-container {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .study-card {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: subgrid;
+  }
+
+  .study-card:not(:last-child) {
+    border-bottom: 2px solid var(--glow-color-75);
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.5rem;
+  }
+
+  @media (width < 835px) {
+    .study-card {
+      gap: 0.5rem;
+    }
+  }
+
+  .title {
+    font-size: clamp(1.65rem, 3vw, 3rem);
+    margin: 0;
+    opacity: 0.3;
+    text-transform: uppercase;
+    text-shadow: 0 0 20px var(--glow-color-50);
+  }
+
+  .name {
+    margin: 0;
+    font-size: 1.25rem;
+  }
+
+  .description {
+    font-size: 1rem;
+    max-width: 80ch;
+  }
+
+  .school {
+    display: block;
+    width: fit-content;
+    margin-top: 1rem;
+    padding: 0.3rem 0.9rem;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    color: var(--glow-color);
+    outline: 1px solid var(--glow-color);
+    border-radius: 1rem;
+  }
+
+  @supports (corner-shape: squircle) {
+    .school {
+      corner-shape: squircle;
+      border-radius: 2rem;
+    }
+  }
+</style>

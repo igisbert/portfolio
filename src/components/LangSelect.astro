@@ -1,0 +1,264 @@
+---
+const languages = [
+  { value: "es", label: "Español" },
+  { value: "ca", label: "Català" },
+  { value: "en", label: "English" },
+];
+---
+
+<div class="lang-select">
+  <button
+    type="button"
+    popovertarget="lang-popover"
+    class="lang-trigger"
+    aria-label="Select Language"
+  >
+    <span class="lang-label-stack">
+      <span class="current-lang" data-current-lang>Español</span>
+      {
+        languages.map((lang) => (
+          <span class="lang-label-ghost" aria-hidden="true">
+            {lang.label}
+          </span>
+        ))
+      }
+    </span>
+    <svg
+      class="arrow"
+      width="12"
+      height="12"
+      viewBox="0 0 12 12"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <path
+        d="M2 4L6 8L10 4"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"></path>
+    </svg>
+  </button>
+
+  <ul id="lang-popover" popover class="lang-popover">
+    {
+      languages.map((lang) => (
+        <li>
+          <button
+            type="button"
+            class="lang-option"
+            data-value={lang.value}
+            data-label={lang.label}
+          >
+            {lang.label}
+          </button>
+        </li>
+      ))
+    }
+  </ul>
+
+  <!-- Select nativo oculto: mantiene compatibilidad si algo en la app
+       lee select#lang-select.value o escucha su evento 'change'. -->
+  <select
+    id="lang-select"
+    name="lang"
+    class="lang-select-native"
+    aria-hidden="true"
+    tabindex="-1"
+  >
+    {languages.map((lang) => <option value={lang.value}>{lang.label}</option>)}
+  </select>
+</div>
+
+<style>
+  .lang-select {
+    display: block;
+    position: relative;
+    height: 100%;
+  }
+
+  .lang-trigger {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    width: 100%;
+    height: 100%;
+    padding: 0.8rem 1.2rem;
+    border: 0px solid transparent;
+    border-radius: 10rem;
+    background-color: var(--glow-color);
+    color: var(--primary-color);
+    cursor: pointer;
+    font: inherit;
+    font-weight: bold;
+    anchor-name: --lang-anchor;
+  }
+
+  .lang-trigger:hover,
+  .lang-trigger:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px
+      color-mix(in srgb, var(--primary-color) 10%, transparent);
+  }
+
+  .arrow {
+    transition: 0.4s transform;
+    flex-shrink: 0;
+  }
+
+  /* Trick de "grid apilado": todas las etiquetas ocupan la misma celda,
+     así el ancho del botón es siempre el de la etiqueta más larga,
+     independientemente de qué idioma esté seleccionado. */
+  .lang-label-stack {
+    display: inline-grid;
+  }
+
+  .lang-label-stack > span {
+    grid-area: 1 / 1;
+    white-space: nowrap;
+  }
+
+  .lang-label-ghost {
+    visibility: hidden;
+  }
+
+  @media (hover: hover) {
+    .lang-select:has(.lang-trigger:hover) .arrow {
+      transform: scale(1.25);
+    }
+  }
+
+  .lang-select:has(#lang-popover:popover-open) .arrow {
+    transform: rotate(180deg);
+  }
+
+  .lang-popover {
+    position: fixed;
+    margin: 2rem 0 0 0;
+    top: anchor(--lang-anchor bottom);
+    left: anchor(--lang-anchor left);
+    min-width: anchor-size(--lang-anchor width);
+
+    border-radius: 0.5rem;
+    border: none;
+    outline: 2px solid var(--glow-color);
+    padding: 0;
+    list-style: none;
+    z-index: 500;
+    background-color: color-mix(in srgb, var(--primary-color) 50%, transparent);
+    backdrop-filter: blur(8px);
+
+    transform-origin: top left;
+    opacity: 1;
+    transform: scale(1);
+    transition:
+      transform 0.3s ease-out,
+      opacity 0.3s ease-out;
+  }
+
+  @starting-style {
+    .lang-popover:popover-open {
+      opacity: 0;
+      transform: scale(0.65);
+    }
+  }
+
+  /*  .lang-popover:not(:popover-open) {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.95);
+  } */
+
+  .lang-option {
+    display: block;
+    width: 100%;
+    border: none;
+    background: transparent;
+    text-align: center;
+    padding: 1rem 2.5rem;
+    color: var(--text-color);
+    font-size: 1.2rem;
+    font: inherit;
+    cursor: pointer;
+  }
+
+  .lang-option[aria-current="true"] {
+    font-weight: bold;
+    text-decoration: underline;
+    text-decoration-thickness: 3px;
+    text-decoration-color: var(--glow-color);
+    text-underline-offset: 0.5rem;
+  }
+
+  @media (hover: hover) {
+    .lang-option:hover {
+      background-color: var(--glow-color-50);
+    }
+  }
+
+  .lang-select-native {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+</style>
+
+<script>
+  const wrapper = document.querySelector(".lang-select");
+  const trigger = wrapper?.querySelector<HTMLButtonElement>(".lang-trigger");
+  const popover = wrapper?.querySelector<HTMLElement>("#lang-popover");
+  const currentLangLabel = wrapper?.querySelector<HTMLElement>(
+    "[data-current-lang]",
+  );
+  const nativeSelect =
+    wrapper?.querySelector<HTMLSelectElement>("#lang-select");
+  const options = wrapper
+    ? Array.from(wrapper.querySelectorAll<HTMLButtonElement>(".lang-option"))
+    : [];
+
+  function setLanguage(value: string, { silent = false } = {}) {
+    const target = options.find((opt) => opt.dataset.value === value);
+    if (!target) return;
+
+    options.forEach((opt) => opt.removeAttribute("aria-current"));
+    target.setAttribute("aria-current", "true");
+
+    if (currentLangLabel) {
+      currentLangLabel.textContent = target.dataset.label ?? target.textContent;
+    }
+
+    if (nativeSelect && nativeSelect.value !== value) {
+      nativeSelect.value = value;
+      if (!silent) {
+        nativeSelect.dispatchEvent(new Event("change", { bubbles: true }));
+      }
+    }
+  }
+
+  // Estado inicial: intenta usar document.documentElement.lang,
+  // si no, cae en la primera opción.
+  const initialLang =
+    document.documentElement.lang?.slice(0, 2) ||
+    nativeSelect?.value ||
+    options[0]?.dataset.value;
+
+  if (initialLang) {
+    setLanguage(initialLang, { silent: true });
+  }
+
+  options.forEach((opt) => {
+    opt.addEventListener("click", () => {
+      const value = opt.dataset.value;
+      if (!value) return;
+      setLanguage(value);
+      popover?.hidePopover();
+      trigger?.focus();
+    });
+  });
+</script>

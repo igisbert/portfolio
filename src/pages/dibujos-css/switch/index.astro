@@ -1,0 +1,605 @@
+---
+import DrawLayout from "@/layouts/DrawLayout.astro";
+import DrawControls from "@/components/DrawControls.astro";
+---
+
+<DrawLayout title="Switch">
+  <DrawControls type="switch" />
+  <div class="switch">
+    <div class="left-joycon">
+      <div class="left-trigger"></div>
+      <div class="minus-button"></div>
+      <div class="left-stick">
+        <div class="stick">
+          <div class="stick-center">
+            <div class="mark"></div>
+            <div class="mark"></div>
+            <div class="mark"></div>
+            <div class="mark"></div>
+          </div>
+        </div>
+      </div>
+      <div class="arrow-buttons">
+        <div class="button">
+          <div class="arrow rotate-90"></div>
+        </div>
+        <div class="button">
+          <div class="arrow rotate-180"></div>
+        </div>
+        <div class="button">
+          <div class="arrow rotate-270"></div>
+        </div>
+        <div class="button">
+          <div class="arrow"></div>
+        </div>
+      </div>
+      <div class="screenshot-button"></div>
+    </div>
+    <div class="main-frame">
+      <div class="volume-buttons"></div>
+      <div class="black-frame">
+        <div class="screen"></div>
+      </div>
+    </div>
+    <div class="right-joycon">
+      <div class="right-trigger"></div>
+      <div class="plus-button"></div>
+      <div class="letter-buttons">
+        <div class="button">A</div>
+        <div class="button">B</div>
+        <div class="button">Y</div>
+        <div class="button">X</div>
+      </div>
+      <div class="right-stick">
+        <div class="stick">
+          <div class="stick-center">
+            <div class="mark"></div>
+            <div class="mark"></div>
+            <div class="mark"></div>
+            <div class="mark"></div>
+          </div>
+        </div>
+      </div>
+      <div class="home-button">
+        <div class="home-button-center">
+          <div class="home-button-center-icon"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</DrawLayout>
+
+<style>
+  :root {
+    --black: #000000;
+    --grey: #292a2e;
+    --red: #f96355;
+    --blue: #57c2f9;
+
+    --button-color: #353335;
+
+    --background: #c5709e;
+    /* --background: #392961; */
+
+    --size: 1200px;
+    --joycon-border-radius: calc(var(--size) * 0.08);
+
+    --radius: calc(var(--size) * 0.03333333333);
+  }
+
+  body {
+    background-color: var(--background);
+  }
+
+  .switch {
+    width: var(--size);
+    aspect-ratio: 2.343/1;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    /* overflow: hidden; */
+    filter: drop-shadow(0px 14px 8px #00000044);
+  }
+
+  .left-joycon {
+    background-color: var(--blue);
+    height: 100%;
+    width: auto;
+    display: flex;
+    flex-grow: 1;
+    border-radius: var(--joycon-border-radius) calc(var(--size) * 0.0025)
+      calc(var(--size) * 0.00666666667) var(--joycon-border-radius);
+    box-shadow:
+      inset calc(var(--size) * 0.00166666667) calc(var(--size) * 0.00916666667)
+        calc(var(--size) * 0.00333333333) 0px #ffffff2e,
+      inset calc(var(--size) * 0.00166666667) calc(var(--size) * -0.00833333333)
+        calc(var(--size) * 0.005) calc(var(--size) * 0.00166666667) #0000001c;
+  }
+
+  .left-joycon::after {
+    content: "";
+    display: block;
+    width: calc(var(--size) * 0.0125);
+    height: calc(var(--size) * 0.0125);
+    background-color: var(--background);
+    position: absolute;
+    top: 0;
+    left: calc(var(--size) * 0.137);
+    border-radius: 0 0 50%;
+  }
+
+  .left-joycon::before {
+    content: "";
+    display: block;
+    width: calc(var(--size) * 0.0025);
+    height: calc(var(--size) * 0.0125);
+    position: absolute;
+    top: calc(var(--size) * 0.0125);
+    left: calc(var(--size) * 0.137);
+    border-radius: 0 0 50% 0%;
+    background-color: var(--background);
+  }
+
+  .left-trigger {
+    position: absolute;
+    top: calc(
+      var(--size) * -0.00916666667
+    ); /* -11px / 1200px = -0.00916666667 */
+    left: calc(var(--size) * 0.00083333333); /* 1px / 1200px = 0.00083333333 */
+    background-color: var(--grey);
+    border-radius: 85% 15% 90% 21%;
+    width: calc(var(--size) * 0.125); /* 150px / 1200px = 0.125 */
+    height: calc(
+      var(--size) * 0.08333333333
+    ); /* 100px / 1200px = 0.08333333333 */
+    z-index: -1;
+    transform: rotate(1deg);
+  }
+
+  .minus-button {
+    height: calc(var(--size) * 0.00666667);
+    width: calc(var(--size) * 0.025);
+    background: var(--grey);
+    position: absolute;
+    top: calc(var(--size) * 0.04);
+    left: calc(var(--size) * 0.1);
+  }
+
+  .left-stick {
+    width: calc(var(--size) * 0.09627228525);
+    aspect-ratio: 1;
+    position: absolute;
+    top: calc(var(--size) * 0.06666666667);
+    left: calc(var(--size) * 0.02083333333);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .stick {
+    width: calc(var(--size) * 0.0668824164);
+    aspect-ratio: 1;
+    background-color: var(--grey);
+    border-radius: 50%;
+    filter: drop-shadow(
+      0px calc(var(--size) * 0.005) calc(var(--size) * 0.00333333333)
+        rgba(0, 0, 0, 0.436)
+    );
+    border: calc(var(--size) * 0.0025) solid var(--black);
+    display: grid;
+    place-content: center;
+    background: linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--grey), white 20%),
+      color-mix(in srgb, var(--grey), black 20%)
+    );
+  }
+
+  .stick-center {
+    width: calc(var(--size) * 0.04666666667);
+    aspect-ratio: 1;
+    background-color: color-mix(in srgb, var(--grey), white 10%);
+    border-radius: 50%;
+    box-shadow:
+      inset 0px calc(var(--size) * 0.0025) calc(var(--size) * 0.00083333333) 0px
+        #0000009e,
+      inset 0px calc(var(--size) * -0.0025) #ffffff24;
+    transform: translateY(calc(var(--size) * -0.00083333333));
+  }
+
+  .mark {
+    --mark-width: calc(var(--size) * 0.00333333333);
+    --mark-height: calc(var(--size) * 0.00583333333);
+    position: absolute;
+    height: var(--mark-height);
+    width: var(--mark-width);
+    background-color: color-mix(in srgb, var(--black), white 15%);
+    z-index: 10;
+  }
+
+  .mark:nth-child(1) {
+    left: 50%;
+    top: calc(var(--size) * -0.00416666667);
+    transform: translateX(calc(var(--mark-width) * -0.5));
+  }
+
+  .mark:nth-child(2) {
+    top: 50%;
+    width: var(--mark-height);
+    height: var(--mark-width);
+    left: calc(var(--size) * -0.00416666667);
+  }
+
+  .mark:nth-child(3) {
+    top: 50%;
+    width: var(--mark-height);
+    height: var(--mark-width);
+    right: calc(var(--size) * -0.00416666667);
+  }
+
+  .mark:nth-child(4) {
+    left: 50%;
+    bottom: calc(var(--size) * -0.00333333333);
+    transform: translateX(calc(var(--mark-width) * -0.5));
+  }
+
+  .arrow-buttons {
+    position: absolute;
+    top: calc(var(--size) * 0.25125);
+    left: calc(var(--size) * 0.06833333333);
+  }
+
+  .arrow {
+    width: 40%;
+    background-color: #101010;
+    clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+    aspect-ratio: 1;
+  }
+
+  .rotate-90 {
+    transform: rotate(90deg);
+  }
+
+  .rotate-180 {
+    transform: rotate(180deg);
+  }
+
+  .rotate-270 {
+    transform: rotate(270deg);
+  }
+
+  .screenshot-button {
+    position: absolute;
+    top: calc(var(--size) * 0.31833333333);
+    left: calc(var(--size) * 0.08166666667);
+    width: calc(var(--size) * 0.0256766134629);
+    aspect-ratio: 1;
+    background-color: var(--grey);
+    border-radius: calc(var(--size) * 0.00416666667);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .screenshot-button::before {
+    content: "";
+    display: block;
+    width: 69%;
+    aspect-ratio: 1;
+    background-color: color-mix(in srgb, var(--grey), black 55%);
+    position: absolute;
+    border-radius: 50%;
+    box-shadow:
+      inset 0px 2px 1px 1px #000000,
+      0 1px 1px 1px #ffffff36;
+  }
+
+  .main-frame {
+    background-color: var(--grey);
+    width: 72.53521127%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 0 0 calc(var(--size) * 0.00666666667)
+      calc(var(--size) * 0.00666666667);
+    box-shadow: inset 0px calc(var(--size) * -0.00416666667)
+      calc(var(--size) * 0.005) calc(var(--size) * 0.0025) #0000006b;
+  }
+
+  .black-frame {
+    background-color: var(--black);
+    width: 93.75%;
+    height: 93.875%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: calc(var(--size) * 0.01333333333);
+  }
+
+  .volume-buttons {
+    position: absolute;
+    width: calc(var(--size) * 0.01666666667);
+    height: calc(var(--size) * 0.0025);
+    background-color: var(--button-color);
+    justify-content: center;
+    align-items: center;
+    top: calc(var(--size) * -0.0025);
+    left: calc(var(--size) * 0.275);
+  }
+
+  .volume-buttons::before {
+    content: "";
+    display: block;
+    width: calc(var(--size) * 0.02166666667);
+    height: calc(var(--size) * 0.00416666667);
+    background-color: var(--button-color);
+    position: absolute;
+    top: calc(var(--size) * -0.00166666667);
+    left: calc(var(--size) * -0.02166666667);
+    border-radius: calc(var(--size) * 0.0025) calc(var(--size) * 0.0025) 0 0;
+  }
+
+  .volume-buttons::after {
+    content: "";
+    display: block;
+    width: calc(var(--size) * 0.02166666667);
+    height: calc(var(--size) * 0.00416666667);
+    background-color: var(--button-color);
+    position: absolute;
+    top: calc(var(--size) * -0.00166666667);
+    right: calc(var(--size) * -0.02166666667);
+    border-radius: calc(var(--size) * 0.0025) calc(var(--size) * 0.0025) 0 0;
+  }
+
+  .screen {
+    background-color: var(--grey);
+    width: 84.75%;
+    height: 83%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    background-image: url(/dibujos-css/switch/logo.svg);
+    background-position: center;
+    background-size: 40%;
+    background-repeat: no-repeat;
+  }
+
+  .screen::before {
+    content: "";
+    display: block;
+    width: 30%;
+    height: 1000%;
+    background-color: #ffffff0a;
+    border-radius: calc(var(--size) * 0.00666666667);
+    transform: rotate3d(1, 1, 1, 90deg);
+    animation: blinks 7s infinite linear both;
+  }
+
+  @keyframes blinks {
+    0% {
+      transform: rotate3d(1, 1, 1, 90deg) translateX(-1000%);
+    }
+
+    40% {
+      transform: rotate3d(1, 1, 1, 90deg) translateX(-1000%);
+    }
+
+    50% {
+      transform: rotate3d(1, 1, 1, 90deg) translateX(1000%);
+    }
+
+    60% {
+      transform: rotate3d(1, 1, 1, 90deg) translateX(-1000%);
+    }
+
+    100% {
+      transform: rotate3d(1, 1, 1, 90deg) translateX(-1000%);
+    }
+  }
+
+  .right-joycon {
+    background-color: var(--red);
+    height: 100%;
+    width: auto;
+    display: flex;
+    flex-grow: 1;
+    border-radius: calc(var(--size) * 0.0025) var(--joycon-border-radius)
+      var(--joycon-border-radius) calc(var(--size) * 0.00666666667);
+    box-shadow:
+      inset calc(var(--size) * 0.00166666667) calc(var(--size) * 0.00916666667)
+        calc(var(--size) * 0.00333333333) 0px #ffffff2e,
+      inset calc(var(--size) * 0.00166666667) calc(var(--size) * -0.00833333333)
+        calc(var(--size) * 0.005) calc(var(--size) * 0.00166666667) #0000001c;
+  }
+
+  .right-joycon::after {
+    content: "";
+    display: block;
+    width: calc(var(--size) * 0.0125);
+    height: calc(var(--size) * 0.0125);
+    background-color: var(--background);
+    position: absolute;
+    top: 0;
+    transform: translateX(calc(var(--size) * 0.0122 * -1));
+    border-radius: 0 0 0 50%;
+  }
+
+  .right-joycon::before {
+    content: "";
+    display: block;
+    width: calc(var(--size) * 0.0025);
+    height: calc(var(--size) * 0.0125);
+    position: absolute;
+    top: calc(var(--size) * 0.0125);
+    transform: translateX(calc(var(--size) * 0.00215 * -1));
+    border-radius: 0 0 0% 50%;
+    background-color: var(--background);
+  }
+
+  .right-trigger {
+    position: absolute;
+    top: calc(var(--size) * -0.00916666667);
+    right: calc(var(--size) * 0.00083333333);
+    background-color: var(--grey);
+    border-radius: 21% 90% 15% 85%;
+    width: calc(var(--size) * 0.125);
+    height: calc(var(--size) * 0.08333333333);
+    z-index: -1;
+    transform: scale(-1) rotate(359deg);
+  }
+
+  .plus-button {
+    height: calc(var(--size) * 0.00666667);
+    width: calc(var(--size) * 0.025);
+    background: var(--grey);
+    position: absolute;
+    top: calc(var(--size) * 0.04);
+    right: calc(var(--size) * 0.1);
+  }
+
+  .plus-button::before {
+    content: "";
+    display: block;
+    height: calc(var(--size) * 0.00666667);
+    width: calc(var(--size) * 0.025);
+    background: var(--grey);
+    position: absolute;
+    top: 0px;
+    right: 0px;
+    transform: rotate(90deg);
+  }
+
+  .letter-buttons {
+    position: absolute;
+    width: calc(var(--size) * 0.09627228525);
+    aspect-ratio: 1;
+    top: calc(var(--size) * 0.06666666667);
+    right: calc(var(--size) * 0.02333333333);
+    color: #7b797b;
+    font-weight: bold;
+    font-size: calc(var(--size) * 0.01833333333);
+    user-select: none;
+  }
+
+  .button {
+    position: absolute;
+    width: calc(var(--size) * 0.03);
+    aspect-ratio: 1;
+    background-color: var(--button-color);
+    border-radius: 50%;
+    top: calc(50% - calc(var(--size) * 0.015));
+    left: calc(50% - calc(var(--size) * 0.015));
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: calc(var(--size) * 0.0025) solid #382c1a;
+    box-shadow:
+      inset calc(var(--size) * 0.00166666667) calc(var(--size) * 0.0025)
+        calc(var(--size) * 0.0025) 0px #ffffff26,
+      inset -1px -1px 2px 1px #00000085;
+  }
+
+  .letter-buttons .button:nth-child(1),
+  .arrow-buttons .button:nth-child(1) {
+    transform: translate(
+      calc(var(--radius) * cos(0deg)),
+      calc(var(--radius) * sin(0deg))
+    );
+  }
+
+  .letter-buttons .button:nth-child(2),
+  .arrow-buttons .button:nth-child(2) {
+    transform: translate(
+      calc(var(--radius) * cos(90deg)),
+      calc(var(--radius) * sin(90deg))
+    );
+  }
+
+  .letter-buttons .button:nth-child(3),
+  .arrow-buttons .button:nth-child(3) {
+    transform: translate(
+      calc(var(--radius) * cos(180deg)),
+      calc(var(--radius) * sin(180deg))
+    );
+  }
+
+  .letter-buttons .button:nth-child(4),
+  .arrow-buttons .button:nth-child(4) {
+    transform: translate(
+      calc(var(--radius) * cos(270deg)),
+      calc(var(--radius) * sin(270deg))
+    );
+  }
+
+  .right-stick {
+    width: calc(var(--size) * 0.09627228525);
+    aspect-ratio: 1;
+    position: absolute;
+    top: calc(var(--size) * 0.20333333333);
+    right: calc(var(--size) * 0.02083333333);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .home-button {
+    position: absolute;
+    top: calc(var(--size) * 0.315);
+    right: calc(var(--size) * 0.0775);
+    width: calc(var(--size) * 0.0346981263012);
+    aspect-ratio: 1;
+    background-color: color-mix(in srgb, var(--grey), white 20%);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: calc(var(--size) * 0.00166666667) solid var(--button-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .home-button-center {
+    width: 75%;
+    aspect-ratio: 1;
+    background-color: var(--button-color);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .home-button-center-icon {
+    height: 30%;
+    width: 42%;
+    background-color: var(--black);
+    transform: translateY(calc(var(--size) * 0.0025));
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .home-button-center-icon::before {
+    content: "";
+    display: block;
+    width: 39%;
+    height: 45%;
+    background-color: var(--button-color);
+  }
+
+  .home-button-center-icon::after {
+    content: "";
+    display: block;
+    width: 184%;
+    height: 110%;
+    background-color: var(--black);
+    position: absolute;
+    top: calc(var(--size) * 0.00583333333 * -1);
+    right: calc(var(--size) * 0.00416666667 * -1);
+    clip-path: polygon(50% 0, 0% 100%, 100% 100%);
+  }
+</style>

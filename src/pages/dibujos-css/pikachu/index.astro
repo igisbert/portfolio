@@ -1,0 +1,69 @@
+---
+import DrawLayout from "@/layouts/DrawLayout.astro";
+import DrawControls from "@/components/DrawControls.astro";
+
+import { matrix } from "./pikachuMatrix";
+---
+
+<DrawLayout title="Pikachu Pixel Art">
+  <div class="grid">
+    {matrix.map((row) => row.map((cell) => <div class={cell ? cell : ""} />))}
+  </div>
+  <DrawControls type="pikachu" />
+</DrawLayout>
+
+<style>
+  :root {
+    --pixel-size: 6px;
+    --black: #000000;
+    --yellow: #f6e652;
+    --yellow-dark: #f8cf02;
+    --red: #fe0100;
+    --pink: #ff9599;
+    --brown: #923509;
+    --white: #ffffff;
+
+    --gap: calc(var(--pixel-size) / 2);
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(41, var(--pixel-size));
+    grid-template-rows: repeat(49, var(--pixel-size));
+    transition: gap 0.2s allow-discrete;
+
+    gap: var(--gap);
+
+    @starting-style {
+      gap: var(--gap);
+    }
+  }
+
+  .grid.collapsed {
+    gap: 0rem;
+  }
+
+  .b {
+    background-color: var(--black);
+  }
+  .y {
+    background-color: var(--yellow);
+  }
+
+  .yd {
+    background-color: var(--yellow-dark);
+  }
+
+  .p {
+    background-color: var(--pink);
+  }
+  .r {
+    background-color: var(--red);
+  }
+  .br {
+    background-color: var(--brown);
+  }
+  .w {
+    background-color: var(--white);
+  }
+</style>

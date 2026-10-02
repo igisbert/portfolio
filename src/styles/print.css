@@ -1,0 +1,119 @@
+@media print {
+
+    /* ---- Single print rendering: force the light palette so dark
+       and light mode print identically. Mixes (-50/-65/-75/-90)
+       recompute from these base vars on their own. ---- */
+    :root {
+        --background-color: #b49ded !important;
+        --text-color: #101010 !important;
+        --primary-color: #dfdfdf !important;
+        --glow-color: #91087a !important;
+        --mesh-accent-1: #ffb347 !important;
+        --mesh-accent-2: #fe714f !important;
+        --mesh-accent-3: #5eb4f3 !important;
+        --react-icon-color: #087ea4 !important;
+    }
+
+    /* White monochrome icons are invisible on paper in either theme
+       (their fills are hardcoded, vars cannot reach them). */
+    .tool-icon[data-invert],
+    .pill svg.invert {
+        filter: invert(1);
+    }
+
+    header nav,
+    [popover],
+    .switch-container,
+    .draw-controls,
+    .controls-wrapper,
+    .redimension,
+    .colors,
+    .message,
+    .filters,
+    .minibento {
+        display: none !important;
+    }
+
+
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+        box-shadow: none !important;
+        text-shadow: none !important;
+    }
+
+    /* ---- Light paper: dark theme would drink ink and hide text
+     (gradient headlines use transparent fill, invisible without bg) ---- */
+    body {
+        background: #fff !important;
+        color: #111 !important;
+    }
+
+    section,
+    article,
+    div:not(.switch):not(.switch *):not(.gamecube):not(.gamecube *):not(.ball):not(.ball *):not(.phone):not(.phone *):not(.grid:has(> .b)):not(.grid:has(> .b) *) {
+        background-color: transparent !important;
+        background-image: none !important;
+    }
+
+    h1,
+    h2,
+    h3 {
+        background: none !important;
+        background-clip: border-box !important;
+        -webkit-background-clip: border-box !important;
+        -webkit-text-fill-color: currentColor !important;
+        color: #111 !important;
+    }
+
+    a {
+        color: #111 !important;
+        text-decoration: underline;
+    }
+
+    /* Show real URLs next to links (skip in-page anchors) */
+    a[href^="http"]::after {
+        content: " (" attr(href) ")";
+        font-size: 0.85em;
+        overflow-wrap: anywhere;
+    }
+
+    /* ---- CSS-art drawings ARE backgrounds: force them to print.
+     Pikachu's grid shares its class name, so it is matched by
+     its unique pixel cells instead. ---- */
+    .switch,
+    .switch *,
+    .gamecube,
+    .gamecube *,
+    .ball,
+    .ball *,
+    .phone,
+    .phone *,
+    .grid:has(> .b),
+    .grid:has(> .b) * {
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+    }
+
+    /* ---- Project screenshots: kill the 3D tilt (perspective +
+       rotations rasterize broken when saving to PDF) ---- */
+    .project-image img {
+        transform: none !important;
+    }
+
+    /* ---- Keep blocks together ---- */
+    article,
+    .study-card,
+    .job,
+    section {
+        break-inside: avoid;
+    }
+
+    h1,
+    h2,
+    h3 {
+        break-after: avoid;
+    }
+}

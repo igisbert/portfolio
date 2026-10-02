@@ -1,0 +1,52 @@
+---
+interface Props {
+  name: string;
+  url: string;
+  text?: string;
+}
+
+const { name, url, text } = Astro.props;
+
+const buttonText = text ?? "Visitar";
+
+import LinkIcon from "@/components/icons/link.svg";
+---
+
+<a href={url} target="_blank">
+  <span>{buttonText} {name}</span>
+  <LinkIcon />
+</a>
+
+<style>
+  a {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    height: 42px;
+    color: var(--glow-color);
+    background-color: var(--background-color);
+    padding: 0.5rem 1rem;
+    border-radius: 10rem;
+    gap: 0.5rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  a span {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  svg {
+    min-width: 1.5rem;
+    height: auto;
+  }
+
+  @media (hover: hover) {
+    a:hover {
+      filter: drop-shadow(0 0 10px var(--glow-color-75));
+    }
+  }
+</style>

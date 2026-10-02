@@ -1,0 +1,108 @@
+---
+import ProfilePhoto from "@/components/ProfilePhoto.astro";
+---
+
+<section id="presentation">
+  <div class="container">
+    <div class="main-content">
+      <h2>Hola, soy Iñaki</h2>
+      <h1>Desarrollador frontend con conocimientos de ciberseguridad</h1>
+      <p>
+        Lorem ipsum dolor sit amet consectetur adipisicing elit. Obcaecati
+        commodi, repudiandae suscipit debitis dolor quod doloremque inventore
+        dolores non, ipsum, ratione consequatur blanditiis praesentium pariatur!
+        Facere incidunt ducimus aliquam libero?
+      </p>
+    </div>
+    <aside>
+      <!-- <img src="/iñaki.png" alt="Profile photo" /> -->
+      <ProfilePhoto />
+    </aside>
+  </div>
+</section>
+
+<style>
+  section {
+    min-height: 100svh;
+    background-color: var(--primary-color);
+    display: grid;
+    place-items: center;
+    position: relative;
+  }
+
+  .container {
+    padding: 2rem;
+    margin: 0 auto;
+    max-width: var(--max-width);
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+
+    @media (width < 835px) {
+      flex-direction: column;
+      margin: 15vh 0 5vh 0;
+    }
+
+    @media (orientation: landscape) and (height < 600px) {
+      margin: 35vh 0 10vh 0;
+    }
+  }
+
+  .main-content {
+    max-width: 80ch;
+    opacity: 0.9;
+  }
+
+  h2 {
+    animation: show-text 0.6s ease-in-out 0.25s both;
+    font-size: clamp(1.5rem, 1.5vw, 3rem);
+    margin: 0 0 1rem 0;
+  }
+
+  h1 {
+    max-width: 40ch;
+    font-size: clamp(2rem, 3.5vw, 4rem);
+    animation: show-text 0.6s ease-in-out 0.5s both;
+    background: linear-gradient(
+      to bottom right,
+      var(--text-color) 40%,
+      var(--glow-color) 80%
+    );
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin: 0 0 1rem 0;
+  }
+
+  p {
+    animation: show-text 0.6s ease-in-out 0.75s both;
+  }
+
+  img {
+    max-width: 300px;
+    height: auto;
+    border-radius: 50%;
+    outline: 4px solid var(--glow-color);
+    outline-offset: -2px;
+    box-shadow: 0 0 20px var(--glow-color-50);
+    /* animation: show-text 0.6s ease-in-out 1s both; */
+    filter: drop-shadow(0 0 20px var(--glow-color-50));
+
+    /* filter: blur(20px) !important; */
+  }
+
+  @keyframes show-text {
+    from {
+      transform: translateY(1rem);
+      filter: blur(3px);
+      opacity: 0;
+    }
+    to {
+      transform: translateY(0rem);
+      filter: blur(0px);
+      opacity: 0.9;
+    }
+  }
+</style>

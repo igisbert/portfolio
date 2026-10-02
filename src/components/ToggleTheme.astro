@@ -1,0 +1,56 @@
+---
+import SunIcon from "@/components/icons/SunIcon.astro";
+---
+
+<button id="toggle-theme">
+  <SunIcon />
+</button>
+
+<style>
+  button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    aspect-ratio: 1;
+    background: var(--glow-color);
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: transform 0.3s;
+    color: var(--primary-color);
+    height: 100%;
+  }
+
+  @media (hover: hover) {
+    button:hover {
+      transform: rotate(-45deg);
+    }
+  }
+</style>
+<script>
+  // Event Delegation: Un único listener en el documento que gestiona el click del botón.
+  // Es más robusto para la navegación de cliente porque el listener no se pierde.
+  document.addEventListener("click", (e) => {
+    // Comprueba si el elemento clicado (o uno de sus padres) es el botón del tema.
+    if (!(e.target as HTMLElement).closest("#toggle-theme")) return;
+
+    const toggleTheme = () => {
+      document.body.classList.toggle("light");
+      localStorage.setItem(
+        "theme",
+        document.body.classList.contains("light") ? "light" : "dark"
+      );
+    };
+
+    if (!document.startViewTransition) {
+      toggleTheme();
+      return;
+    }
+
+    document.documentElement.classList.add("theming");
+    const transition = document.startViewTransition(toggleTheme);
+    transition.finished.finally(() => {
+      document.documentElement.classList.remove("theming");
+    });
+  });
+</script>

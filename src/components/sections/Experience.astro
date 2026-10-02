@@ -1,0 +1,166 @@
+---
+import SectionTitle from "@/components/SectionTitle.astro";
+---
+
+<section id="experience">
+  <div class="container">
+    <SectionTitle text="Experiencia" />
+    <div class="timeline">
+      <article class="job">
+        <p class="period">2022 — 2024</p>
+        <h3 class="role">Puesto de ejemplo</h3>
+        <p class="company">Empresa de ejemplo</p>
+        <p class="description">
+          Una línea sobre qué hacías aquí. Texto provisional.
+        </p>
+      </article>
+      <article class="job">
+        <p class="period">2020 — 2022</p>
+        <h3 class="role">Puesto de ejemplo</h3>
+        <p class="company">Empresa de ejemplo</p>
+        <p class="description">
+          Una línea sobre qué hacías aquí. Texto provisional.
+        </p>
+      </article>
+      <article class="job">
+        <p class="period">2019 — 2020</p>
+        <h3 class="role">Puesto de ejemplo</h3>
+        <p class="company">Empresa de ejemplo</p>
+        <p class="description">
+          Una línea sobre qué hacías aquí. Texto provisional.
+        </p>
+      </article>
+      <article class="job">
+        <p class="period">2019 — 2020</p>
+        <h3 class="role">Puesto de ejemplo</h3>
+        <p class="company">Empresa de ejemplo</p>
+        <p class="description">
+          Una línea sobre qué hacías aquí. Texto provisional.
+        </p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<style>
+  section {
+  }
+
+  .container {
+    max-width: var(--max-width);
+    width: 100%;
+    margin: 0 auto;
+    padding: 1rem;
+  }
+
+  .timeline {
+    position: relative;
+    margin-top: 2rem;
+  }
+
+  .timeline::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    top: 0.5rem;
+    bottom: 0.5rem;
+    width: 2px;
+    background: linear-gradient(
+      to bottom,
+      var(--glow-color),
+      var(--glow-color-50)
+    );
+  }
+
+  .job {
+    position: relative;
+    padding-bottom: 2.5rem;
+  }
+
+  .job:nth-child(odd) {
+    padding-right: calc(50% + 1.5rem);
+    text-align: right;
+  }
+
+  /* Capped blocks need auto margin to sit flush right */
+  .job:nth-child(odd) .description {
+    margin-left: auto;
+  }
+
+  .job:nth-child(even) {
+    padding-left: calc(50% + 1.5rem);
+    text-align: left;
+  }
+
+  .job:last-child {
+    padding-bottom: 0;
+  }
+
+  .job::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    top: 0.35rem;
+    width: 0.8rem;
+    height: 0.8rem;
+    border-radius: 50%;
+    background-color: var(--background-color);
+    outline: 2px solid var(--glow-color);
+    box-shadow: 0 0 10px var(--glow-color-50);
+  }
+
+  .period {
+    margin: 0 0 0.25rem 0;
+    font-size: 0.85rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--glow-color);
+  }
+
+  .role {
+    margin: 0;
+    font-size: 1.5rem;
+    font-weight: 400;
+  }
+
+  .company {
+    margin: 0.25rem 0 0 0;
+    opacity: 0.85;
+  }
+
+  .description {
+    margin: 0.75rem 0 0 0;
+    max-width: 70ch;
+    line-height: 1.65;
+  }
+
+  @media (width < 835px) {
+    .timeline {
+      padding-left: 1.5rem;
+    }
+
+    .timeline::before {
+      left: 0;
+      transform: none;
+    }
+
+    .job:nth-child(odd),
+    .job:nth-child(even) {
+      padding-right: 0;
+      padding-left: 0;
+      text-align: left;
+    }
+
+    .job:nth-child(odd) .description {
+      margin-left: 0;
+    }
+
+    .job::before {
+      left: 0;
+      transform: translateX(calc(-1.5rem + 1px - 0.4rem));
+    }
+  }
+</style>

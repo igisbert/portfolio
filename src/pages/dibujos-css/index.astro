@@ -1,0 +1,46 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import Notification from "@/components/Notification.astro";
+import CssDrawCard from "@/components/CssDrawCard.astro";
+import HeaderLite from "@/components/HeaderLite.astro";
+import Footer from "@/components/sections/Footer.astro";
+import { cssDraws } from "@/data/cssDraws";
+import SectionTitle from "@/components/SectionTitle.astro";
+---
+
+<Layout title="Dibujos CSS">
+  <HeaderLite url="/" />
+  <div class="container">
+    <SectionTitle text="Dibujos CSS" tag="h1" />
+    <Notification />
+    <section class="grid">
+      {
+        cssDraws.map((draw) => (
+          <CssDrawCard link={draw.link} name={draw.name} img={draw.img} />
+        ))
+      }
+    </section>
+  </div>
+  <Footer />
+</Layout>
+
+<style>
+  .container {
+    max-width: var(--max-width);
+    width: 100%;
+    margin: 0 auto;
+    padding: 2rem 1rem;
+    margin-top: 5rem;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    gap: 2rem;
+    margin-top: 2rem;
+
+    @media (max-width: 835px) {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

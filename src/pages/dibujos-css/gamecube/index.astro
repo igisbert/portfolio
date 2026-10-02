@@ -1,0 +1,409 @@
+---
+import DrawLayout from "@/layouts/DrawLayout.astro";
+---
+
+<DrawLayout title="Gamecube">
+  <div class="gamecube">
+    <main class="top">
+      <div class="front-panel">
+        <div class="connectors">
+          <div class="connector">
+            <div class="connector-number">
+              <span class="indicator"></span>
+            </div>
+            <div class="connector-socket"></div>
+          </div>
+          <div class="connector">
+            <div class="connector-number">
+              <span class="indicator"></span>
+              <span class="indicator"></span>
+            </div>
+            <div class="connector-socket"></div>
+          </div>
+          <div class="connector">
+            <div class="connector-number">
+              <span class="indicator"></span>
+              <span class="indicator"></span>
+              <span class="indicator"></span>
+            </div>
+            <div class="connector-socket"></div>
+          </div>
+          <div class="connector">
+            <div class="connector-number">
+              <span class="indicator"></span>
+              <span class="indicator"></span>
+              <span class="indicator"></span>
+              <span class="indicator"></span>
+            </div>
+            <div class="connector-socket"></div>
+          </div>
+        </div>
+        <div class="memory-slots">
+          <div class="memory-slot-wrapper">
+            <div class="memory-slot"></div>
+            <span class="memory-slot-text">SLOT-A</span>
+          </div>
+          <div class="memory-slot-wrapper">
+            <div class="memory-slot"></div>
+            <span class="memory-slot-text">SLOT-B</span>
+          </div>
+        </div>
+      </div>
+    </main>
+    <footer class="bottom">
+      <span class="rubber rubber-left"></span>
+      <span class="rubber rubber-right"></span>
+      <div class="ati-sticker">
+        <span>Graphics by</span>
+        <div class="ati-logo">
+          <span class="a-letter"></span>
+          <span class="t-letter"></span>
+          <span class="i-letter"></span>
+        </div>
+      </div>
+    </footer>
+  </div>
+</DrawLayout>
+
+<style>
+  :root {
+    --black: #2b2a2a;
+    --white: #f0f0f0;
+    --indigo: #6545b2;
+    --grey: #ecebfd;
+    --light-gray: #6f6f6f;
+
+    --size: 700px;
+    --background: #b77f4f;
+  }
+
+  body {
+    background-color: var(--background);
+  }
+
+  .gamecube {
+    width: var(--size);
+    aspect-ratio: 1.36/1;
+    background-color: var(--indigo);
+    /* border: 3px solid var(--black); */
+    border-radius: 0.3rem;
+    position: relative;
+    box-shadow: #222224db 0px 7px 8px 0px;
+    user-select: none;
+  }
+
+  .top {
+    height: 80%;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    overflow: hidden;
+  }
+
+  .front-panel {
+    width: 77.78%;
+    height: 68.75%;
+    background-color: var(--grey);
+    /* border: .2px solid var(--black); */
+    border-radius: 0.25rem;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-direction: column;
+    padding-inline: 7.7%;
+
+    padding-bottom: 1rem;
+    padding-top: 1.25rem;
+
+    box-shadow: 13px 10px 18px 0px
+      color-mix(in srgb, var(--indigo) 50%, black 40%);
+  }
+
+  .front-panel::before {
+    content: "";
+    display: block;
+    width: calc(var(--size) * 0.3571);
+    height: 100%;
+    background-color: var(--grey);
+    position: absolute;
+    top: 0;
+    clip-path: ellipse(3% 50% at 50% 50%);
+    left: calc(var(--size) * -0.3571 / 2 + 2px);
+  }
+
+  .front-panel::after {
+    content: "";
+    display: block;
+    width: calc(var(--size) * 0.3571);
+    height: 100%;
+    background-color: var(--grey);
+    position: absolute;
+    top: 0;
+    clip-path: ellipse(3% 50% at 50% 50%);
+    right: calc(var(--size) * -0.3571 / 2 + 2px);
+  }
+
+  .connectors {
+    display: flex;
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .connector {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+  }
+
+  .connector-number {
+    color: var(--black);
+    display: flex;
+    gap: 0.6rem;
+  }
+
+  .indicator {
+    border-radius: 50%;
+    display: block;
+    width: 0.4rem;
+    aspect-ratio: 1;
+    background: linear-gradient(325deg, #878787 40%, #434343 100%);
+  }
+
+  .connector-socket {
+    width: calc(var(--size) * 0.11);
+    aspect-ratio: 1;
+    background-color: var(--black);
+    border-radius: 50%;
+    position: relative;
+  }
+
+  .connector-socket::before {
+    content: "";
+    display: block;
+    width: 70%;
+    aspect-ratio: 1;
+    background-color: black;
+    border-radius: 50%;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    clip-path: inset(10% 0 0 0);
+  }
+
+  .connector-socket::after {
+    content: "";
+    display: block;
+    width: 50%;
+    height: 0.5rem;
+    background-color: var(--black);
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+
+  .memory-slots {
+    display: flex;
+    width: 100%;
+    justify-content: space-between;
+    padding: 0 1rem;
+  }
+
+  .memory-slot-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .memory-slot {
+    border: 2px solid var(--light-gray);
+    width: calc(var(--size) * 0.25);
+    height: 30px;
+    border-radius: 0.25rem 0.25rem 0.65rem 0.65rem;
+    position: relative;
+  }
+
+  .memory-slot::before {
+    content: "";
+    display: block;
+    width: 2px;
+    height: 95%;
+    background-color: #a3a3a3a1;
+    position: absolute;
+    left: 10%;
+    top: 5%;
+    border-radius: 1rem;
+  }
+
+  .memory-slot::after {
+    content: "";
+    display: block;
+    width: 2px;
+    height: 95%;
+    background-color: #a3a3a3a1;
+    position: absolute;
+    right: 10%;
+    top: 5%;
+    border-radius: 1rem;
+  }
+
+  .memory-slot-text {
+    margin-top: 0.75rem;
+    font-size: 0.75rem;
+    font-weight: bold;
+    color: #434343a1;
+    font-family: monospace;
+    letter-spacing: 2px;
+  }
+
+  .bottom {
+    border-top: 4px solid
+      color-mix(in srgb, var(--indigo) 25%, var(--black) 50%);
+    position: relative;
+    height: 20%;
+  }
+
+  .rubber {
+    display: block;
+    width: calc(var(--size) * 0.04);
+    aspect-ratio: 1;
+    position: absolute;
+    background-color: var(--black);
+    border-radius: 0.25rem;
+    bottom: 0%;
+    transform: translateY(50%);
+  }
+
+  .rubber-left {
+    left: 19%;
+  }
+
+  .rubber-right {
+    right: 19%;
+  }
+
+  .rubber-left::after {
+    content: "";
+    display: block;
+    width: 50%;
+    height: 45%;
+    background-color: #141414;
+    position: absolute;
+    top: 50%;
+    clip-path: polygon(0 0, 0% 100%, 100% 0);
+    left: 95%;
+  }
+
+  .rubber-right::after {
+    content: "";
+    display: block;
+    width: 50%;
+    height: 45%;
+    background-color: #141414;
+    position: absolute;
+    top: 50%;
+    clip-path: polygon(100% 0, 0 0, 100% 100%);
+    right: 95%;
+  }
+
+  .ati-sticker {
+    width: 60px;
+    aspect-ratio: 1;
+    background-color: #797977;
+    position: absolute;
+    bottom: 14%;
+    right: 1rem;
+    /* transform: translateX(-50%); */
+    color: white;
+    font-size: 0.6rem;
+    text-align: center;
+    padding-top: 0.35rem;
+    border-radius: 0.35rem;
+  }
+
+  .a-letter {
+    height: 1.6rem;
+    width: 0.4rem;
+    border-radius: 1rem;
+    background-color: #ffffff;
+    display: block;
+    left: 36%;
+    position: absolute;
+    bottom: 10px;
+  }
+
+  .a-letter::after {
+    content: "";
+    display: block;
+    width: 0.4rem;
+    height: 1.9rem;
+    border-radius: 1rem;
+    background-color: #fff;
+    position: absolute;
+    top: -13%;
+    left: -158%;
+    transform: rotate(44deg);
+  }
+
+  .a-letter::before {
+    content: "";
+    display: block;
+    width: 0.48rem;
+    aspect-ratio: 1;
+    border-radius: 1rem;
+    background-color: #ffffff;
+    position: absolute;
+    top: 64%;
+    left: -126%;
+  }
+
+  .t-letter {
+    height: 1.4rem;
+    width: 0.4rem;
+    border-radius: 1rem;
+    background-color: #ffffff;
+    display: block;
+    left: 58%;
+    position: absolute;
+    bottom: 10px;
+  }
+
+  .t-letter::after {
+    content: "";
+    display: block;
+    width: 0.4rem;
+    height: 1.1rem;
+    border-radius: 1rem;
+    background-color: #f7f6f6;
+    position: absolute;
+    top: -38%;
+    left: 1%;
+    transform: rotate(90deg);
+  }
+
+  .i-letter {
+    height: 1rem;
+    width: 0.4rem;
+    border-radius: 1rem;
+    background-color: #ffffff;
+    display: block;
+    left: 82%;
+    position: absolute;
+    bottom: 10px;
+  }
+
+  .i-letter::before {
+    content: "";
+    display: block;
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 1rem;
+    background-color: #f7f6f6;
+    position: absolute;
+    top: -60%;
+    left: -21%;
+  }
+</style>

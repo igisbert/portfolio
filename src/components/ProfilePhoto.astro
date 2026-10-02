@@ -1,0 +1,130 @@
+---
+import { readdirSync } from "node:fs";
+
+const files = readdirSync("public/avatar")
+  .filter((f) => f.endsWith(".webp"))
+  .sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
+
+const images = files.map((f) => ({
+  src: `/avatar/${f}`,
+  alt: "Foto de Iñaki",
+}));
+// DOM order is paint order: last child renders on top. Reversed so
+// the original (1) starts on top with no JS, and prepending the
+// flown card keeps the next one on top: 1 -> 2 -> ... -> N -> 1.
+const ordered =
+  images.length > 1 ? [...images].reverse() : images;
+---
+
+{
+  images.length > 0 && (
+    <button
+      type="button"
+      class="photo-deck"
+      data-photo-deck
+      aria-label="Ver otra versión de la foto"
+    >
+      {ordered.map((img) => (
+        <img src={img.src} alt={img.alt} />
+      ))}
+    </button>
+  )
+}
+
+<style>
+  .photo-deck {
+    display: grid;
+    max-width: 300px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    outline: 4px solid var(--glow-color);
+    outline-offset: -2px;
+    background: none;
+    box-shadow: 0 0 20px var(--glow-color-50);
+    cursor: pointer;
+    overflow: hidden;
+    animation: show-photo 0.6s ease-in-out 1s both;
+  }
+
+  .photo-deck img {
+    grid-area: 1 / 1;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: cover;
+    transition:
+      transform 0.95s ease-in-out,
+      filter 0.95s ease-in-out,
+      opacity 0.95s ease-in-out;
+  }
+
+  .photo-deck img.leaving {
+    transform: scale(0.45) translate(200%);
+    filter: blur(5px);
+    opacity: 0.75;
+  }
+
+  @keyframes show-photo {
+    from {
+      transform: translateY(1rem);
+      filter: blur(3px);
+      opacity: 0;
+    }
+    to {
+      transform: translateY(0rem);
+      filter: blur(0px);
+      opacity: 0.9;
+    }
+  }
+</style>
+
+<script>
+  function initPhotoDecks() {
+    document.querySelectorAll("[data-photo-deck]").forEach((deck) => {
+      if (!(deck instanceof HTMLElement) || deck.dataset.bound) return;
+      deck.dataset.bound = "true";
+      let busy = false;
+      deck.addEventListener("click", () => {
+        if (!deck.isConnected || busy) return;
+        const top = deck.lastElementChild;
+        if (!(top instanceof HTMLElement) || deck.children.length < 2) return;
+        busy = true;
+        top.classList.add("leaving");
+
+        let done = false;
+        const finish = () => {
+          if (done) return;
+          done = true;
+          if (!deck.isConnected || !top.isConnected) {
+            busy = false;
+            return;
+          }
+          top.style.transition = "none";
+          deck.prepend(top);
+          top.classList.remove("leaving");
+          void top.offsetWidth; // flush AFTER the real change, before restoring
+          top.style.transition = "";
+          busy = false;
+        };
+
+        const ac = new AbortController();
+        top.addEventListener(
+          "transitionend",
+          (e) => {
+            if (e.propertyName !== "transform") return;
+            ac.abort();
+            finish();
+          },
+          { signal: ac.signal },
+        );
+        window.setTimeout(() => {
+          ac.abort();
+          finish();
+        }, 800);
+      });
+    });
+  }
+  initPhotoDecks();
+  document.addEventListener("astro:page-load", initPhotoDecks);
+</script>

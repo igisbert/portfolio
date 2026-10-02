@@ -1,0 +1,83 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import HeaderLite from "@/components/HeaderLite.astro";
+import Footer from "@/components/sections/Footer.astro";
+---
+
+<Layout title="404 · Página no encontrada">
+  <HeaderLite url="/" />
+  <div class="container">
+    <h1 class="error-code" aria-label="Error 404">
+      <span aria-hidden="true">4</span>
+      <img src="/404cat.webp" alt="" />
+      <span aria-hidden="true">4</span>
+    </h1>
+    <p class="cat-caption">
+      Esta dirección la ha escondido el gato debajo de la cama.
+    </p>
+  </div>
+  <Footer />
+</Layout>
+
+<style>
+  body {
+    display: flex;
+    flex-direction: column;
+  }
+  .container {
+    flex-grow: 1;
+    max-width: var(--max-width);
+    width: 100%;
+    margin: 0 auto;
+    padding: 2rem 1rem;
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    text-align: center;
+    gap: 1.5rem;
+  }
+  @media (width < 835px) {
+    .container {
+      min-height: 75vh;
+      padding-top: 8rem;
+    }
+  }
+
+  .error-code {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2cqw;
+    width: min(90vw, 960px);
+    container-type: inline-size;
+    margin: 0;
+    font-family: "Hepta Slab Variable", serif;
+    font-weight: 700;
+  }
+
+  .error-code span {
+    font-size: 42cqw;
+    line-height: 1;
+    color: var(--text-color);
+    text-shadow: 0 0 30px var(--glow-color-75);
+  }
+
+  .error-code img {
+    width: 36cqw;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: 50%;
+    outline: 2px solid var(--glow-color);
+  }
+
+  .cat-caption {
+    margin: 0;
+    color: var(--glow-color);
+    font-size: clamp(1.5rem, 2.2vw, 2rem);
+  }
+
+  .container > p {
+    margin: 0;
+    max-width: 50ch;
+  }
+</style>

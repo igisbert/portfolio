@@ -1,0 +1,76 @@
+---
+interface Props {
+  tech: string;
+}
+
+const { tech } = Astro.props;
+
+import JavascriptIcon from "@/components/icons/javascript.svg";
+import ReactIcon from "@/components/icons/react.svg";
+import ElectronIcon from "@/components/icons/electron.svg";
+import AstroIcon from "@/components/icons/astro.svg";
+import ViteIcon from "@/components/icons/vitejs.svg";
+import PuppeteerIcon from "@/components/icons/puppeteer.svg";
+import NodeJSIcon from "@/components/icons/nodejs.svg";
+import RustIcon from "@/components/icons/rust.svg";
+import TauriIcon from "@/components/icons/tauri.svg";
+import PreactIcon from "@/components/icons/preact.svg";
+import NPMIcon from "@/components/icons/npm.svg";
+import SvelteIcon from "@/components/icons/svelte.svg";
+import HuggingFaceIcon from "@/components/icons/hugging_face.svg";
+import FacefusionIcon from "@/components/icons/facefusion.svg";
+import MarkdownIcon from "@/components/icons/markdown.svg";
+import SteamIcon from "@/components/icons/steam.svg";
+
+const techLowerCase = tech.toLocaleLowerCase();
+---
+
+<span class="pill">
+  {techLowerCase === "javascript" && <JavascriptIcon />}
+  {techLowerCase === "react" && <ReactIcon class="react" />}
+  {techLowerCase === "electron" && <ElectronIcon />}
+  {techLowerCase === "astro" && <AstroIcon />}
+  {techLowerCase === "vite" && <ViteIcon />}
+  {techLowerCase === "puppeteer" && <PuppeteerIcon />}
+  {techLowerCase === "nodejs" && <NodeJSIcon />}
+  {techLowerCase === "rust" && <RustIcon />}
+  {techLowerCase === "tauri" && <TauriIcon />}
+  {techLowerCase === "preact" && <PreactIcon />}
+  {techLowerCase === "npm" && <NPMIcon />}
+  {techLowerCase === "svelte" && <SvelteIcon />}
+  {techLowerCase === "huggingface" && <HuggingFaceIcon />}
+  {techLowerCase === "facefusion" && <FacefusionIcon />}
+  {techLowerCase === "markdown" && <MarkdownIcon class="invert" />}
+  {techLowerCase === "steam" && <SteamIcon />}
+</span>
+
+<style>
+  .pill {
+    display: flex;
+    align-items: center;
+    outline: 1px solid var(--glow-color);
+    padding: 0.4rem 0.8rem;
+    border-radius: 10rem;
+    width: fit-content;
+    background-color: var(--glow-color-90);
+    gap: 0.5rem;
+  }
+
+  .react {
+    color: var(--react-icon-color);
+  }
+
+  .pill :global(svg.invert) {
+    transition: filter 0.3s ease-out;
+  }
+
+  :global(body.light) .pill :global(svg.invert) {
+    filter: invert(1);
+  }
+
+  svg {
+    width: auto;
+    height: 2rem;
+    border-radius: 3px;
+  }
+</style>

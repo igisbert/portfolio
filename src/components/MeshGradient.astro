@@ -1,0 +1,72 @@
+<div class="mesh"></div>
+
+<style>
+  .mesh {
+    height: 100%;
+    background-color: var(--background-color);
+    filter: contrast(1) brightness(1);
+    transition: filter 1.5s ease;
+    background-image: radial-gradient(
+        at 40% 20%,
+        color-mix(in srgb, var(--background-color) 30%, var(--glow-color) 70%)
+          0px,
+        transparent 50%
+      ),
+      radial-gradient(
+        at 80% 0%,
+        color-mix(
+            in srgb,
+            var(--background-color) 40%,
+            var(--mesh-accent-1) 60%
+          )
+          0px,
+        transparent 50%
+      ),
+      radial-gradient(
+        at 0% 50%,
+        color-mix(
+            in srgb,
+            var(--background-color) 35%,
+            var(--mesh-accent-2) 65%
+          )
+          0px,
+        transparent 50%
+      ),
+      radial-gradient(
+        at 80% 50%,
+        color-mix(
+            in srgb,
+            var(--background-color) 40%,
+            var(--mesh-accent-3) 60%
+          )
+          0px,
+        transparent 50%
+      ),
+      radial-gradient(
+        at 0% 100%,
+        color-mix(in srgb, var(--background-color) 30%, var(--glow-color) 70%)
+          0px,
+        transparent 50%
+      ),
+      radial-gradient(
+        at 80% 100%,
+        color-mix(
+            in srgb,
+            var(--background-color) 35%,
+            var(--mesh-accent-1) 65%
+          )
+          0px,
+        transparent 50%
+      ),
+      radial-gradient(
+        at 0% 0%,
+        color-mix(
+            in srgb,
+            var(--background-color) 25%,
+            var(--mesh-accent-2) 75%
+          )
+          0px,
+        transparent 50%
+      );
+  }
+</style>

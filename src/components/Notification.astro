@@ -1,0 +1,51 @@
+---
+import InfoIcon from "@/components/icons/info.svg";
+---
+
+<aside>
+  <p class="message">
+    <InfoIcon />
+
+    Algunos dibujos podrían no verse de forma óptima en pantallas pequeñas.
+  </p>
+  <div class="notification"></div>
+</aside>
+
+<style>
+  aside {
+    background-color: var(--primary-color);
+    min-height: 6rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    width: fit-content;
+    padding: 1rem 2rem;
+    border-radius: var(--card-border-radius);
+    flex-direction: row;
+    margin: 0 auto;
+  }
+
+  .notification {
+    background-color: var(--glow-color);
+    height: 100%;
+    width: 0.5rem;
+    border-radius: 2rem;
+    height: auto;
+    align-self: stretch;
+    flex-shrink: 0;
+  }
+
+  .message {
+    margin: 0;
+    color: var(--glow-color);
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .message svg {
+    width: 2.5rem;
+    aspect-ratio: 1;
+    flex-shrink: 0;
+  }
+</style>

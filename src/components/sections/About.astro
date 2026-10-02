@@ -1,0 +1,109 @@
+---
+import SectionTitle from "@/components/SectionTitle.astro";
+import Tools from "@/components/Tools.astro";
+---
+
+<section id="about">
+  <div class="container">
+    <SectionTitle text="Sobre mí" />
+
+    <div class="about-grid">
+      <div class="about-col">
+        <h3>Lo técnico</h3>
+        <p>
+          Empecé a trastear con teléfonos Android por gusto y curiosidad. Me
+          gustaba ver que podía ampliar las capacidades de mi teléfono con mods,
+          kernels y custom roms. Después de brickear y arreglar incontables
+          veces mi móvil, incluso llegué a crear mi propia ROM para el Galaxy S3
+          utilizando una base cocinada por la comunidad. Modifiqué las
+          aplicaciones del sistema para darles un estilo propio, creé mis
+          propios iconos, inyecté mods en la aplicación de ajustes para extender
+          las funcionalidades del móvil y, al final, mi teléfono tenía un
+          aspecto y características únicas.
+        </p>
+        <p>
+          Durante esa época también empecé a crear tutoriales y a prestar ayuda
+          en conocidos foros de la época. Ayudé a muchas personas a no tropezar
+          con las mismas piedras que yo. Ayudar a la gente, aunque a veces era
+          tedioso, me resultaba muy gratificante.
+        </p>
+        <p>
+          Durante el periplo por la 'scene' de Android, empecé a estudiar
+          desarrollo web. En el aula aprendí a hacer cosas, pero sin saber por
+          qué se hacían así. Con los años he ido comprendiendo las bases de lo
+          que aprendí...
+        </p>
+        <p>
+          Hoy la IA te despacha componentes en segundos, y ahí es donde esa base
+          paga: para saber qué pedirle, para oler cuándo te está colando algo
+          raro y para arreglarlo cuando se tuerce. Sin fundamentos eres el que
+          copia; con ellos, el que manda.
+        </p>
+      </div>
+      <div class="about-col">
+        <h3>Lo personal</h3>
+        <p>
+          Juego a baloncesto desde que tengo memoria. Empecé tirando a canasta
+          en el patio del cole y acabé federado, entrenando entre semana y
+          jugando los fines de semana. Me gusta el vestuario, el tercer tiempo
+          y esa sensación de que un partido malo se arregla el sábado siguiente.
+        </p>
+        <p>
+          Juego en PC desde siempre. Estrategia, RPGs y algún shooter cuando hay
+          que descargar adrenalina con amigos. Entre partida y partida aprendí
+          más inglés que en el instituto y a insistirle a un jefe final hasta
+          que cae, da igual los intentos que pida.
+        </p>
+        <p>
+          Y casi siempre con música de fondo. Tengo listas que me sé de memoria
+          y no cambio, de esas que ya forman parte del ritual: cascos puestos,
+          volumen alto y a programar, a depurar o simplemente a pensar.
+        </p>
+      </div>
+    </div>
+    <Tools />
+  </div>
+</section>
+
+<style>
+  section {
+    /* min-height: 100dvh; */
+    /* background-color: var(--accent-color); */
+    display: grid;
+    place-items: center;
+    position: relative;
+  }
+
+  .container {
+    max-width: var(--max-width);
+    width: 100%;
+    margin: 0 auto;
+    padding: 1rem;
+  }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 5fr 3.5fr;
+    gap: 2rem 4rem;
+    margin-bottom: 3rem;
+  }
+
+  .about-col h3 {
+    margin: 0 0 1rem 0;
+    font-size: 1.1rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--glow-color);
+  }
+
+  .about-col p {
+    line-height: 1.65;
+    margin: 0 0 1rem 0;
+  }
+
+  @media (width < 835px) {
+    .about-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

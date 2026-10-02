@@ -1,0 +1,104 @@
+---
+import LangSelect from "@/components/LangSelect.astro";
+import ToggleTheme from "@/components/ToggleTheme.astro";
+import BackIcon from "@/components/icons/back.svg";
+
+interface Props {
+  url: string;
+}
+
+const { url } = Astro.props;
+---
+
+<header>
+  <nav>
+    <a href={url}><BackIcon /> Volver</a>
+    <div class="header-right"><LangSelect /> <ToggleTheme /></div>
+  </nav>
+</header>
+
+<style>
+  header {
+    width: 100%;
+    top: 1.5rem;
+    position: fixed;
+    display: flex;
+    justify-content: center;
+    z-index: 100;
+    padding: 0rem 1.5rem;
+    justify-content: flex-start;
+    pointer-events: none;
+
+    @media (width < 835px) {
+      justify-content: center;
+    }
+  }
+
+  nav {
+    background-color: color-mix(in srgb, var(--primary-color) 50%, transparent);
+    backdrop-filter: blur(8px);
+    border-radius: 10rem;
+    padding: 1rem 1rem;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    outline: 2px solid var(--glow-color);
+    position: relative;
+    width: min(27rem, 100%);
+    font-size: 1rem;
+    pointer-events: auto;
+  }
+
+  @media (width < 600px) {
+    nav {
+      gap: 2rem;
+    }
+  }
+
+  a {
+    background-color: var(--glow-color);
+    display: flex;
+    align-items: center;
+    gap: 2.5rem;
+    height: 100%;
+    border-radius: 10rem;
+    padding: 0.5rem 1rem;
+    text-decoration: none;
+    color: var(--primary-color);
+    transition: gap 0.6s;
+  }
+
+  a:focus:not(:active) {
+    animation: pulse 0.7s forwards;
+  }
+
+  @media ((width < 600px) or (not (hover: hover))) {
+    a {
+      gap: 0.5rem;
+    }
+  }
+
+  @media (width < 350px) {
+    a svg {
+      display: none;
+    }
+  }
+
+  @media (hover: hover) {
+    a:hover {
+      gap: 1rem;
+    }
+  }
+  /* @media not (hover: hover) {
+    a {
+      gap: 0.5rem;
+    }
+  } */
+
+  .header-right {
+    display: flex;
+    gap: 1rem;
+    height: 100%;
+  }
+</style>

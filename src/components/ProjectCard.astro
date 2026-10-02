@@ -1,0 +1,203 @@
+---
+import MeshGradient from "./MeshGradient.astro";
+import PillBase from "./PillBase.astro";
+import Pill from "./Pill.astro";
+import ViewGithubLinkButton from "./ViewGithubLinkButton.astro";
+import ViewProjectLinkButton from "./ViewProjectLinkButton.astro";
+
+interface Props {
+  name: string;
+  url: string;
+  description: string;
+  repository: string;
+  image: string;
+  hoverInset?: string;
+  tech: string;
+  index?: number;
+  hasWebBase?: boolean;
+  categories?: string[];
+}
+
+const {
+  name,
+  url,
+  description,
+  repository,
+  image,
+  tech,
+  index,
+  hasWebBase,
+  hoverInset,
+  categories,
+} = Astro.props;
+
+const img = `/projects/${image}.webp`;
+const newIndex = typeof index === "number" ? index + 1 : null;
+const techSanitized = tech.replace(/,\s+/g, ",");
+---
+
+<article
+  class={newIndex?.toString() && `item-${newIndex}`}
+  data-categories={categories?.join(" ") ?? undefined}
+>
+  <div class="project-image">
+    <MeshGradient />
+    <img src={img} alt="" />
+  </div>
+  <div class="project-info">
+    <h3>{name}</h3>
+    <p>{description}</p>
+    <div class="tech">
+      {hasWebBase && <PillBase />}
+      {techSanitized.split(",").map((t) => <Pill tech={t} />)}
+    </div>
+    <div class="links-container">
+      <ViewGithubLinkButton url={repository} />
+      <ViewProjectLinkButton name={name} url={url} />
+    </div>
+  </div>
+</article>
+
+<style>
+  article {
+    background-color: var(--primary-color);
+    border-radius: var(--card-border-radius);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .item-1 {
+    grid-column: span 13;
+  }
+
+  .item-2 {
+    grid-column: span 11;
+  }
+
+  .item-3 {
+    grid-column: span 11;
+  }
+
+  .item-4 {
+    grid-column: span 13;
+  }
+
+  .item-5 {
+    grid-column: span 13;
+  }
+
+  @media (width < 835px) {
+    .item-1 {
+      grid-column: span 1;
+    }
+
+    .item-2 {
+      grid-column: span 1;
+    }
+
+    .item-3 {
+      grid-column: span 1;
+    }
+
+    .item-4 {
+      grid-column: span 1;
+    }
+    .item-5 {
+      grid-column: span 1;
+    }
+  }
+
+  .project-image {
+    border-bottom-left-radius: 2.5rem;
+    border-bottom-right-radius: 2.5rem;
+    overflow: hidden;
+    position: relative;
+    aspect-ratio: 4 / 2;
+
+    @media (width < 835px) {
+      aspect-ratio: 4 / 3;
+    }
+  }
+
+  img {
+    border-radius: calc(var(--card-border-radius) * 2);
+    height: 75%;
+    aspect-ratio: 2 / 1;
+    position: absolute;
+    bottom: 1.5rem;
+    object-fit: cover;
+    object-view-box: inset(0 0 0 0);
+    transition: none;
+    transform: perspective(200em) translate(-2%, -8%) rotateX(10deg)
+      rotateY(-20deg) rotateZ(8deg);
+    box-shadow: 8px 8px 10px 2px rgb(0 0 0 / 30%);
+    outline: 4px solid var(--glow-color);
+    right: 1.5rem;
+    z-index: 1;
+  }
+
+  @supports (corner-shape: squircle) {
+    img {
+      border-radius: 4rem;
+      corner-shape: squircle;
+    }
+  }
+
+  @media (width < 835px) {
+    img {
+      height: auto;
+      width: 80%;
+      bottom: 20%;
+    }
+  }
+
+  .project-info {
+    padding: 2rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+
+    & h3 {
+      font-size: 2rem;
+      color: var(--glow-color);
+      margin: 0;
+    }
+    & p {
+      opacity: 0.9;
+    }
+
+    & .tech {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+  }
+  .links-container {
+    display: flex;
+    align-items: flex-end;
+    gap: 1rem;
+    flex-grow: 1;
+    padding-top: 1.5rem;
+  }
+
+  @media (hover: hover) {
+    .project-image:has(img:hover) :global(.mesh) {
+      filter: contrast(2) brightness(0.75);
+    }
+  }
+</style>
+
+<style define:vars={{ hoverInset }}>
+  @media (hover: hover) {
+    img {
+      transition:
+        transform 0.4s ease-in-out,
+        object-view-box 0.4s ease-in-out;
+    }
+    img:hover {
+      object-view-box: inset(var(--hoverInset));
+      transform: rotateX(360deg) rotateY(0deg);
+    }
+  }
+</style>

@@ -1,0 +1,166 @@
+:root {
+  --max-width: 1400px;
+  --mobile-width: 835px;
+  --background-color: #392961;
+  --text-color: #f5edf0;
+  --primary-color: #101010;
+  --glow-color: #e6af2e;
+  --glow-color-50: color-mix(in srgb, var(--glow-color), transparent 50%);
+  --glow-color-65: color-mix(in srgb, var(--glow-color), transparent 65%);
+  --glow-color-75: color-mix(in srgb, var(--glow-color), transparent 75%);
+  --glow-color-90: color-mix(in srgb, var(--glow-color), transparent 90%);
+  --mesh-accent-1: #ff6ec7;
+  --mesh-accent-2: #4facfe;
+  --mesh-accent-3: #ffb347;
+  --card-border-radius: 0.5rem;
+  --react-icon-color: #58c4dc;
+  --primary-color-50: color-mix(in srgb, var(--primary-color) 50%, transparent);
+  --primary-color-66: color-mix(in srgb, var(--primary-color), transparent 66%);
+  view-transition-name: root;
+}
+
+/* MOBILE BREAKPOINTS
+@media (width < 835px)
+*/
+
+@view-transition {
+  navigation: auto;
+}
+
+/* Animación cambio de tema */
+html.theming::view-transition-old(root) {
+  animation: root-out 0.1s forwards;
+}
+
+html.theming::view-transition-new(root) {
+  animation: 2s cubic-bezier(0.25, 1, 0.3, 1) circle-in-hesitate forwards;
+}
+
+@keyframes circle-in-hesitate {
+  0% {
+    clip-path: circle(0%);
+  }
+
+  40% {
+    clip-path: circle(20%);
+  }
+
+  100% {
+    clip-path: circle(100%);
+  }
+}
+
+/* Animación de navegación */
+::view-transition-old(root) {
+  animation: root-out 0.5s forwards;
+}
+
+::view-transition-new(root) {
+  animation: wipe-right 1s ease forwards;
+}
+
+@media (width < 835px) {
+  ::view-transition-new(root) {
+    animation: wipe-top 1s ease forwards;
+  }
+}
+
+/* Animación de salida */
+@keyframes root-out {
+  from {
+    filter: brightness(1);
+  }
+
+  to {
+    filter: brightness(0.3);
+  }
+}
+
+/* Animación entrada mobile */
+@keyframes wipe-top {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+/* Animación entrada */
+@keyframes wipe-right {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+[transition-style="in:wipe:right"] {
+  animation: 2.5s cubic-bezier(0.25, 1, 0.3, 1) wipe-in-right both;
+}
+
+/* transitions */
+
+body {
+  font-family: "Ubuntu", sans-serif;
+  min-height: 100dvh;
+  margin: 0;
+  background-color: var(--background-color);
+  color: var(--text-color);
+}
+
+body.light {
+  --background-color: #b49ded;
+  --text-color: #101010;
+  --primary-color: #dfdfdf;
+  /* --glow-color: #db6ac8; */
+  /* OLD */
+  --glow-color: #91087a;
+  --glow-color-50: color-mix(in srgb, var(--glow-color), transparent 50%);
+  --glow-color-65: color-mix(in srgb, var(--glow-color), transparent 65%);
+  --glow-color-75: color-mix(in srgb, var(--glow-color), transparent 75%);
+  --glow-color-90: color-mix(in srgb, var(--glow-color), transparent 90%);
+  --mesh-accent-1: #ffb347;
+  --mesh-accent-2: #fe714f;
+  --mesh-accent-3: #5eb4f3;
+  --react-icon-color: #087ea4;
+  --primary-color-50: color-mix(in srgb, var(--primary-color), transparent 50%);
+  --primary-color-66: color-mix(in srgb, var(--primary-color), transparent 66%);
+}
+
+.circle {
+  border-radius: 50%;
+}
+
+/* Animaciones para dar feedback al usuario al navegar en conexiones lentas */
+
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 5px var(--glow-color-75);
+  }
+
+  50% {
+    box-shadow: 0 0 20px var(--glow-color-50);
+  }
+
+  100% {
+    box-shadow: 0 0 5px var(--glow-color-75);
+  }
+}
+
+@keyframes pulse-light {
+  0% {
+    box-shadow: 0 0 5px color-mix(in srgb, var(--background-color), transparent 50%);
+  }
+
+  50% {
+    box-shadow: 0 0 20px color-mix(in srgb, var(--background-color), transparent 0%);
+  }
+
+  100% {
+    box-shadow: 0 0 5px color-mix(in srgb, var(--background-color), transparent 50%);
+  }
+}

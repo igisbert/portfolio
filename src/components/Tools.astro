@@ -1,0 +1,153 @@
+---
+import { tools } from "@/data/tools";
+import Tool from "./Tool.astro";
+import Switch from "./Switch.astro";
+import ToolsBackdrop from "./ToolsBackdrop.astro";
+---
+
+<section id="tools">
+  <header>
+    <h3>Herramientas que utilizo</h3>
+    <div class="switch-container">
+      <label for="tools-zoom">Aumentar tamaño de iconos:</label>
+      <Switch id="tools-zoom" />
+    </div>
+  </header>
+  <div class="tools-container">
+    <ToolsBackdrop />
+    {
+      tools.map((tool) => (
+        <Tool
+          id={tool.id}
+          name={tool.name}
+          icon={tool.icon}
+          invert={tool.invert}
+          categories={tool.categories}
+          blurb={tool.blurb}
+        />
+      ))
+    }
+  </div>
+</section>
+
+<style>
+  #tools {
+    position: relative;
+  }
+
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  @media (width < 835px) {
+    header {
+      flex-direction: column;
+    }
+  }
+
+  .switch-container {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .switch-container label {
+    cursor: pointer;
+  }
+
+  .tools-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1.5rem;
+    position: relative;
+    z-index: 1;
+  }
+</style>
+
+<style is:global>
+  #tools {
+    --tool-icon-size: 2rem;
+  }
+
+  #tools:has(#tools-zoom:checked) {
+    --tool-icon-size: 3.5rem;
+  }
+
+  @media (width < 835px) {
+    #tools {
+      --tool-icon-size: 1.5rem;
+    }
+
+    #tools:has(#tools-zoom:checked) {
+      --tool-icon-size: 3rem;
+    }
+  }
+</style>
+
+<script>
+  document.addEventListener(
+    "scroll",
+    (e) => {
+      if ((e.target as HTMLElement | null)?.closest?.(".tool-popover")) return;
+      (
+        document.querySelector(
+          ".tool-popover:popover-open",
+        ) as HTMLElement | null
+      )?.hidePopover();
+    },
+    { passive: true, capture: true },
+  );
+
+  visualViewport?.addEventListener("resize", () => {
+    (
+      document.querySelector(".tool-popover:popover-open") as HTMLElement | null
+    )?.hidePopover();
+  });
+
+  // JS-decided popover flip: native overflow detection cannot be trusted
+  // here (max-height clamping masks real overflow, and OS gesture bars
+  // sit outside the layout viewport), so we measure against the visual
+  // viewport on open and force the flip with a class. Delegated on
+  // document: nav-safe and idempotent.
+  const popoverHeights = new Map<string, number>();
+  const FLIP_ESTIMATE = 280;
+  const GESTURE_BUFFER = 24;
+
+  document.addEventListener(
+    "click",
+    (e) => {
+      const btn = (e.target as HTMLElement | null)?.closest?.("button.tool");
+      if (!btn) return;
+      const target = btn.getAttribute("popovertarget");
+      const popover = target ? document.getElementById(target) : null;
+      if (!popover) return;
+      const rect = btn.getBoundingClientRect();
+      const vh = window.visualViewport?.height ?? window.innerHeight;
+      const key = popover.id || target;
+      const height = popoverHeights.get(key) ?? FLIP_ESTIMATE;
+      const spaceBelow = vh - rect.bottom;
+      popover.classList.toggle("flip-up", spaceBelow < height + GESTURE_BUFFER);
+    },
+    true,
+  );
+
+  // Cache real heights after each open for sharper flips next time.
+  // toggle does not bubble, hence capture.
+  document.addEventListener(
+    "toggle",
+    (e) => {
+      const popover = e.target as HTMLElement | null;
+      if (!popover?.matches?.(".tool-popover:popover-open")) return;
+      if (!popover.id) return;
+      const height = popover.getBoundingClientRect().height;
+      if (height > 0) popoverHeights.set(popover.id, height);
+    },
+    true,
+  );
+</script>

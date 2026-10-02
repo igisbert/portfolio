@@ -1,0 +1,235 @@
+---
+import GithubIcon from "@/components/icons/github.svg";
+import LinkedinIcon from "@/components/icons/linkedin.svg";
+
+const year = new Date().getFullYear();
+---
+
+<footer>
+  <div class="container">
+    <div class="minibento">
+      <div class="bento-row">
+        <a href="#" class="sq" aria-label="GitHub">
+          <GithubIcon />
+        </a>
+        <a
+          href="/inaki_gisbert_cv.pdf"
+          download
+          class="wide"
+          data-action="cv"
+          aria-live="polite">Descargar CV</a
+        >
+      </div>
+      <div class="bento-row">
+        <button
+          type="button"
+          class="wide"
+          data-action="email"
+          aria-live="polite"
+        >
+          Copiar email
+        </button>
+        <a href="#" class="sq" aria-label="LinkedIn">
+          <LinkedinIcon />
+        </a>
+      </div>
+    </div>
+    <div class="middle">
+      <p class="legal">© {year} · Casi ningún derecho reservado.</p>
+      <p class="meta">
+        Hecho a mano con <a
+          href="https://astro.build"
+          target="_blank"
+          rel="noopener">Astro</a
+        >
+      </p>
+    </div>
+    <div class="legal-info">
+      <span>Aviso legal</span>
+      <p>Sin cookies ni analíticas, solo se guarda tu tema en el navegador.</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  footer {
+    width: 100%;
+    background-color: var(--primary-color);
+    border-top: 1px solid var(--glow-color-50);
+    padding: 2.5rem 1rem 2rem;
+    margin-top: 3rem;
+  }
+
+  .container {
+    margin: 0 auto;
+    max-width: var(--max-width);
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 2fr 1fr;
+    align-items: start;
+    gap: 2rem;
+  }
+
+  .minibento {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+    width: 100%;
+    max-width: 16rem;
+    margin: 0 auto;
+    font-size: clamp(0.8rem, 1.5vw, 1.1rem);
+  }
+
+  .bento-row {
+    display: grid;
+    gap: 1.2rem;
+  }
+
+  .bento-row:first-child {
+    grid-template-columns: auto 1fr;
+  }
+
+  .bento-row:last-child {
+    grid-template-columns: 1fr auto;
+  }
+
+  .minibento button,
+  .minibento a {
+    border: 0;
+    outline: 1px solid var(--glow-color);
+    color: var(--glow-color);
+    background: transparent;
+    font: inherit;
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  .sq {
+    aspect-ratio: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0.75rem;
+    padding: 0.6rem;
+  }
+
+  .sq svg {
+    width: 1.4rem;
+    height: 1.4rem;
+  }
+
+  @supports (corner-shape: squircle) {
+    .sq {
+      corner-shape: squircle;
+      border-radius: 2rem;
+    }
+
+    .wide {
+      corner-shape: squircle;
+      border-radius: 2rem;
+    }
+  }
+
+  .wide {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    border-radius: 10rem;
+    padding: 0.4rem 1.2rem;
+    font-size: 0.95rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .middle {
+    text-align: center;
+  }
+
+  .name {
+    margin: 0 0 0.5rem 0;
+    font-family: "Hepta Slab Variable", serif;
+    font-size: 1.5rem;
+  }
+
+  .legal,
+  .meta {
+    margin: 0.5rem 0 0 0;
+    /*     font-size: 1.1rem;
+    opacity: 0.9; */
+  }
+
+  .meta a {
+    color: var(--glow-color);
+  }
+
+  .notice {
+    font-size: 0.9rem;
+    opacity: 0.9;
+  }
+
+  .notice summary {
+    cursor: pointer;
+    font-weight: bold;
+    color: var(--glow-color);
+  }
+
+  .notice p {
+    margin: 0.5rem 0 0 0;
+  }
+
+  @media (width < 835px) {
+    .container {
+      grid-template-columns: 1fr;
+      text-align: center;
+    }
+
+    .notice {
+      text-align: left;
+    }
+
+    .legal-info p {
+      text-wrap: balance;
+      margin-top: 0.5rem;
+    }
+  }
+</style>
+
+<script>
+  import {
+    CONTACT_EMAIL,
+    buzz,
+    copyText,
+    flashLabel,
+  } from "@/utils/actions";
+
+  function initFooterBento() {
+    if (document.documentElement.dataset.footerBentoBound) return;
+    document.documentElement.dataset.footerBentoBound = "true";
+    document.addEventListener("click", async (e) => {
+      const placeholder = (e.target as HTMLElement | null)?.closest?.(
+        '.minibento a[href="#"]',
+      );
+      if (placeholder) {
+        e.preventDefault();
+        return;
+      }
+      const btn = (e.target as HTMLElement | null)?.closest?.(
+        ".minibento [data-action]",
+      );
+      if (!(btn instanceof HTMLElement)) return;
+      if (btn.getAttribute("data-action") === "email") {
+        if (await copyText(CONTACT_EMAIL)) {
+          flashLabel(btn, "¡Copiado!");
+          buzz();
+        }
+      } else if (btn.getAttribute("data-action") === "cv") {
+        flashLabel(btn, "Descargando…");
+        buzz();
+      }
+    });
+  }
+  initFooterBento();
+  document.addEventListener("astro:page-load", initFooterBento);
+</script>

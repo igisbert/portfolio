@@ -1,0 +1,47 @@
+---
+interface Props {
+  text: string;
+  target: string;
+  type: string;
+}
+
+const { text, target, type } = Astro.props;
+
+import ArrowIcon from "@/components/icons/arrow.svg";
+---
+
+<a class={type} href={target}>{text} <ArrowIcon /></a>
+
+<style>
+  a {
+    padding: 0.5rem 1rem;
+    border-radius: 10rem;
+    text-decoration: none;
+    font-size: 1.2rem;
+    display: flex;
+    align-items: center;
+    height: 42px;
+    gap: 2rem;
+    transition: gap 0.6s;
+  }
+
+  a:focus:not(:active) {
+    animation: pulse 0.7s 0.3s forwards;
+  }
+
+  @media (hover: hover) {
+    a:hover {
+      gap: 2.5rem;
+    }
+  }
+
+  .regular {
+    background-color: var(--primary-color);
+    color: var(--text-color);
+  }
+
+  .glow {
+    background-color: var(--glow-color);
+    color: var(--primary-color);
+  }
+</style>

@@ -1,0 +1,107 @@
+---
+interface Props {
+  link: string;
+  name: string;
+  img: string;
+}
+
+const { link, name, img } = Astro.props;
+
+import NavigateButton from "./NavigateButton.astro";
+---
+
+<div class="css-draw-card">
+  <div class="img-container">
+    <img
+      class="img"
+      src=`/dibujos-css/images/${img}.webp`
+      alt="Dibujo realizado con CSS"
+    />
+  </div>
+  <div class="draw-info">
+    <h2>{name}</h2>
+    <p>
+      Lorem ipsum dolor sit amet consectetur adipisicing elit. Et quas, error
+      commodi at unde doloribus ea obcaecati repellat. Nostrum, magnam dolor!
+      Sequi deserunt possimus, rem eveniet quasi nisi voluptates animi.
+    </p>
+  </div>
+  <footer>
+    <div class="button-container">
+      <NavigateButton
+        text="Ver dibujo"
+        target=`/dibujos-css/${link}`
+        type="glow"
+      />
+    </div>
+  </footer>
+</div>
+
+<style>
+  .css-draw-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--primary-color);
+    border-radius: var(--card-border-radius);
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+    padding: 2rem;
+  }
+
+  .img-container {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    max-width: 350px;
+
+    /*     @media (width < 600px) {
+      max-width: 250px;
+    } */
+  }
+
+  .img {
+    width: 75%;
+    border-radius: 2rem;
+    outline: 2px solid var(--glow-color);
+  }
+
+  @supports (corner-shape: squircle) {
+    .img {
+      corner-shape: squircle;
+      border-radius: 50%;
+    }
+  }
+
+  .draw-info {
+    margin-top: 1rem;
+  }
+
+  .draw-info h2 {
+    color: var(--glow-color);
+    font-size: 1.5rem;
+    margin: 1rem 0 0 0;
+  }
+
+  .draw-info p {
+    margin: 1rem 0 0 0;
+  }
+
+  a {
+    text-decoration: none;
+    color: var(--glow-color);
+    font-size: 1.5rem;
+    font-weight: bold;
+  }
+
+  footer {
+    margin-top: 2rem;
+  }
+
+  .button-container {
+    display: flex;
+    justify-content: center;
+  }
+</style>

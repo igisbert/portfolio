@@ -1,0 +1,180 @@
+---
+import SectionTitle from "@/components/SectionTitle.astro";
+import PaletteIcon from "@/components/icons/palette.svg";
+import { projects } from "@/data/projects";
+import ProjectCard from "@/components/ProjectCard.astro";
+import NavigateButton from "@/components/NavigateButton.astro";
+---
+
+<section id="projects">
+  <div class="container">
+    <SectionTitle text="Proyectos" />
+    <div class="projects-container">
+      {
+        projects
+          .slice(0, 5)
+          .map((project, index) => (
+            <ProjectCard
+              name={project.name}
+              url={project.url}
+              description={project.description}
+              repository={project.repository}
+              image={project.image}
+              hoverInset={project.hoverInset}
+              tech={project.tech}
+              index={index}
+              hasWebBase={project.hasWebBase}
+            />
+          ))
+      }
+      <div class="css-draws-card">
+        <h3>Y si te gusta ver cosas recreadas con CSS...</h3>
+        <a href="/dibujos-css" class="css-draws-link"
+          >¡Échale un ojo a mis dibujos! <PaletteIcon />
+        </a>
+      </div>
+    </div>
+    <div class="button-container">
+      <NavigateButton
+        text="Ver todos los proyectos"
+        target="/projects"
+        type="regular"
+      />
+    </div>
+  </div>
+
+  <style>
+    section {
+      background-color: var(--background-color);
+    }
+
+    .container {
+      margin: 0 auto;
+      max-width: var(--max-width);
+      width: 100%;
+      padding: 1rem;
+    }
+
+    .projects-container {
+      display: grid;
+      grid-template-columns: repeat(24, 1fr);
+      gap: 2rem;
+      width: 100%;
+      margin-top: 2rem;
+
+      @media (width < 835px) {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .css-draws-card {
+      grid-column: span 11;
+      padding: 3rem 2rem;
+      background-color: var(--primary-color);
+      border-radius: var(--card-border-radius);
+      display: grid;
+      gap: 3rem;
+      place-content: center;
+      background:
+        radial-gradient(
+          circle at top left,
+          var(--glow-color) 20%,
+          transparent 60%
+        ),
+        linear-gradient(
+          to bottom right,
+          var(--primary-color) -50%,
+          var(--glow-color) 100%
+        );
+
+      @media (width < 835px) {
+        grid-column: span 1;
+        /* min-height: 22rem; */
+        /* min-height: clamp(18rem, 32vh, 40rem); */
+        min-height: clamp(20rem, 70vw, 40rem);
+      }
+
+      & h3 {
+        font-size: clamp(2rem, 3vw, 4rem);
+        color: var(--primary-color);
+        text-align: center;
+        margin: 0;
+        opacity: 0.9;
+        background: linear-gradient(
+          to bottom right,
+          var(--primary-color) 40%,
+          var(--background-color) 80%
+        );
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        animation: title-scroll linear both;
+        animation-timeline: view();
+        animation-range: entry 20% cover 40%;
+      }
+    }
+
+    @supports (corner-shape: squircle) {
+      .css-draws-card {
+        border-radius: 25%;
+        corner-shape: squircle;
+      }
+    }
+
+    @keyframes title-scroll {
+      from {
+        transform: rotate(3deg) translateY(4rem) scale(1.05);
+      }
+      to {
+        transform: rotate(0deg) translateY(0rem) scale(1);
+      }
+    }
+
+    @media (width < 835px) {
+      @keyframes title-scroll {
+        from {
+          transform: rotate(3deg) translateY(3rem) scale(1.05);
+        }
+        to {
+          transform: rotate(0deg) translateY(0rem) scale(1);
+        }
+      }
+    }
+
+    .css-draws-link {
+      color: var(--primary-color);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      text-decoration: none;
+      padding: 1rem 1.5rem;
+      border: 2px solid var(--primary-color);
+      border-radius: 10rem;
+      animation: pulse-glow 3s ease-in-out infinite;
+      justify-content: center;
+      box-shadow: 0 0 10px
+        color-mix(in srgb, var(--primary-color), transparent 60%);
+    }
+
+    @keyframes pulse-glow {
+      0%,
+      100% {
+        scale: 1;
+      }
+      50% {
+        scale: 1.03;
+      }
+    }
+
+    .css-draws-link:focus:not(:active) {
+      animation:
+        pulse-glow 3s ease-in-out infinite,
+        pulse-light 0.7s 0.3s forwards !important;
+    }
+
+    .button-container {
+      display: flex;
+      justify-content: center;
+      margin-top: 2rem;
+    }
+  </style>
+</section>
