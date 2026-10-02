@@ -11,6 +11,7 @@
     "tools:sprite": "node scripts/build-tools-sprite.mjs"
   },
   "dependencies": {
+    "@astrojs/sitemap": "^3.7.4",
     "@fontsource-variable/hepta-slab": "^5.2.8",
     "@fontsource/ubuntu": "^5.0.13",
     "astro": "^7.3.1"
