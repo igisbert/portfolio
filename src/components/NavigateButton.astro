@@ -1,13 +1,19 @@
 ---
+import { getRelativeLocaleUrl } from "astro:i18n";
+import ArrowIcon from "@/components/icons/arrow.svg";
+import { toLocale } from "@/i18n/locales";
+
 interface Props {
   text: string;
-  target: string;
+  /** Ruta interna de página sin prefijo de idioma (p. ej. `/projects`).
+      Se localiza aquí. Para enlaces externos usar `<a>` directamente. */
+  path: string;
   type: string;
 }
 
-const { text, target, type } = Astro.props;
-
-import ArrowIcon from "@/components/icons/arrow.svg";
+const { text, path, type } = Astro.props;
+const locale = toLocale(Astro.currentLocale);
+const target = getRelativeLocaleUrl(locale, path);
 ---
 
 <a class={type} href={target}>{text} <ArrowIcon /></a>

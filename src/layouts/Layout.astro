@@ -1,40 +1,27 @@
 ---
-interface Props {
-  title: string;
-}
-
-const { title } = Astro.props;
-import { ClientRouter } from "astro:transitions";
+import BaseHead from "@/components/BaseHead.astro";
 import SvgDefs from "@/components/SvgDefs.astro";
+import { toLocale } from "@/i18n/locales";
 
 import "@/styles/reset.css";
 import "@fontsource/ubuntu";
 import "@fontsource-variable/hepta-slab";
 import "@/styles/styles.css";
 import "@/styles/print.css";
+
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+const locale = toLocale(Astro.currentLocale);
 ---
 
 <!doctype html>
-<html lang="es">
+<html lang={locale}>
   <head>
-    <meta charset="UTF-8" />
-    <script>
-      const applyTheme = () => {
-        if (localStorage.getItem("theme") === "light") {
-          document.body.classList.add("light");
-        } else {
-          document.body.classList.remove("light");
-        }
-      };
-      applyTheme();
-      document.addEventListener("astro:after-swap", applyTheme);
-    </script>
-    <meta name="description" content="Astro description" />
-    <meta name="viewport" content="width=device-width" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="generator" content={Astro.generator} />
-    <title>{title}</title>
-    <ClientRouter />
+    <BaseHead title={title} description={description} />
   </head>
   <body>
     <SvgDefs />

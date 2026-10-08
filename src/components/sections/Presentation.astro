@@ -1,13 +1,17 @@
 ---
 import ProfilePhoto from "@/components/ProfilePhoto.astro";
+import { toLocale } from "@/i18n/locales";
+import { t, sourceLang } from "@/i18n/dict";
+
+const locale = toLocale(Astro.currentLocale);
 ---
 
 <section id="presentation">
   <div class="container">
     <div class="main-content">
-      <h2>Hola, soy Iñaki</h2>
-      <h1>Desarrollador frontend con conocimientos de ciberseguridad</h1>
-      <p>
+      <h2>{t(locale, "home.hello")}</h2>
+      <h1>{t(locale, "home.role")}</h1>
+      <p lang={sourceLang(locale)}>
         Lorem ipsum dolor sit amet consectetur adipisicing elit. Obcaecati
         commodi, repudiandae suscipit debitis dolor quod doloremque inventore
         dolores non, ipsum, ratione consequatur blanditiis praesentium pariatur!
@@ -15,7 +19,6 @@ import ProfilePhoto from "@/components/ProfilePhoto.astro";
       </p>
     </div>
     <aside>
-      <!-- <img src="/iñaki.png" alt="Profile photo" /> -->
       <ProfilePhoto />
     </aside>
   </div>

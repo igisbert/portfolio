@@ -1,16 +1,20 @@
 ---
 import SectionTitle from "@/components/SectionTitle.astro";
+import { toLocale } from "@/i18n/locales";
+import { t, sourceLang } from "@/i18n/dict";
+
+const locale = toLocale(Astro.currentLocale);
 ---
 
 <section id="experience">
   <div class="container">
-    <SectionTitle text="Experiencia" />
+    <SectionTitle text={t(locale, "nav.experience")} />
     <div class="timeline">
       <article class="job">
         <p class="period">2022 — 2024</p>
         <h3 class="role">Puesto de ejemplo</h3>
         <p class="company">Empresa de ejemplo</p>
-        <p class="description">
+        <p class="description" lang={sourceLang(locale)}>
           Una línea sobre qué hacías aquí. Texto provisional.
         </p>
       </article>
@@ -18,7 +22,7 @@ import SectionTitle from "@/components/SectionTitle.astro";
         <p class="period">2020 — 2022</p>
         <h3 class="role">Puesto de ejemplo</h3>
         <p class="company">Empresa de ejemplo</p>
-        <p class="description">
+        <p class="description" lang={sourceLang(locale)}>
           Una línea sobre qué hacías aquí. Texto provisional.
         </p>
       </article>
@@ -26,7 +30,7 @@ import SectionTitle from "@/components/SectionTitle.astro";
         <p class="period">2019 — 2020</p>
         <h3 class="role">Puesto de ejemplo</h3>
         <p class="company">Empresa de ejemplo</p>
-        <p class="description">
+        <p class="description" lang={sourceLang(locale)}>
           Una línea sobre qué hacías aquí. Texto provisional.
         </p>
       </article>
@@ -34,7 +38,7 @@ import SectionTitle from "@/components/SectionTitle.astro";
         <p class="period">2019 — 2020</p>
         <h3 class="role">Puesto de ejemplo</h3>
         <p class="company">Empresa de ejemplo</p>
-        <p class="description">
+        <p class="description" lang={sourceLang(locale)}>
           Una línea sobre qué hacías aquí. Texto provisional.
         </p>
       </article>

@@ -1,0 +1,15 @@
+---
+import DrawLayout from "@/layouts/DrawLayout.astro";
+import NothingPhone3 from "@/components/Drawings/NothingPhone3.astro";
+import { toLocale } from "@/i18n/locales";
+import { t } from "@/i18n/dict";
+
+const locale = toLocale(Astro.currentLocale);
+---
+
+<DrawLayout
+  title="Nothing Phone (3)"
+  description={t(locale, "meta.draw", { name: "Nothing Phone (3)" })}
+>
+  <NothingPhone3 />
+</DrawLayout>

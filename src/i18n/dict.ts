@@ -1,0 +1,374 @@
+import { DEFAULT_LOCALE, type Locale } from "./locales";
+
+/**
+ * El español es la fuente: define el conjunto de claves y sus textos.
+ * `ca` y `en` son parciales a propósito — una clave ausente cae al español y
+ * avisa por consola, que es la forma de detectar lo que falta.
+ *
+ * Solo entra aquí el *chrome*: lo que es interfaz. El contenido (descripciones
+ * de proyectos, blurbs de herramientas, prosa de Studies/About/Experience)
+ * sigue donde estaba, en los datos o en los componentes, y se marca con
+ * `sourceLang()` mientras no exista traducción.
+ */
+const es = {
+  // Navegación
+  "nav.presentation": "Presentación",
+  "nav.projects": "Proyectos",
+  "nav.studies": "Estudios",
+  "nav.experience": "Experiencia",
+  "nav.about": "Sobre mí",
+
+  // Chrome global
+  "header.back": "Volver",
+  "lang.aria": "Elegir idioma",
+
+  // Home
+  "home.hello": "Hola, soy Iñaki",
+  "home.role": "Desarrollador frontend con conocimientos de ciberseguridad",
+
+  // Sección de proyectos (home)
+  "projects.blurb": "Y si te gusta ver cosas recreadas con CSS...",
+  "projects.drawsCta": "¡Échale un ojo a mis dibujos!",
+  "projects.viewAll": "Ver todos los proyectos",
+
+  // Dibujos
+  "draws.view": "Ver dibujo",
+  "draws.alt": "Dibujo realizado con CSS",
+  "drawsPage.title": "Dibujos CSS",
+  "draw.gamecube.graphicsBy": "Graphics by",
+  "draw.nothing.click": "¡Haz clic!",
+
+  // Página de proyectos
+  "projectsPage.title": "Todos los proyectos",
+  "projectsPage.filterAria": "Filtrar por categoría",
+  "projectsPage.all": "Todos",
+
+  // 404
+  "notFound.title": "404 · Página no encontrada",
+  "notFound.cat": "Esta dirección la ha escondido el gato debajo de la cama.",
+
+  // Aviso de la galería
+  "notification.text":
+    "Algunos dibujos podrían no verse de forma óptima en pantallas pequeñas.",
+
+  // Herramientas
+  "tools.heading": "Herramientas que utilizo",
+  "tools.zoom": "Aumentar tamaño de iconos:",
+  "tool.close": "Cerrar {name}",
+
+  // Controles de los dibujos
+  "controls.size": "Modifica el tamaño",
+  "controls.collapse": "Colapsa los píxeles",
+  "controls.color": "Color",
+
+  // Foto de perfil
+  "photo.alt": "Foto de Iñaki",
+  "photo.swap": "Ver otra versión de la foto",
+
+  // Footer
+  "footer.download": "Descargar CV",
+  "footer.copyEmail": "Copiar email",
+  "footer.rights": "Casi ningún derecho reservado.",
+  "footer.madeWith": "Hecho a mano con",
+  "footer.legal": "Aviso legal",
+  "footer.noCookies":
+    "Sin cookies ni analíticas, solo se guarda tu tema en el navegador.",
+  "footer.copied": "¡Copiado!",
+  "footer.downloading": "Descargando…",
+
+  // Títulos y meta descriptions de página
+  "title.home": "Portfolio de Iñaki",
+  "meta.home":
+    "Portfolio de Iñaki Gisbert, desarrollador frontend con conocimientos de ciberseguridad.",
+  "meta.projects":
+    "Todos los proyectos de Iñaki Gisbert: juegos, herramientas de IA, seguridad y mucho más.",
+  "meta.draws":
+    "Dibujos hechos solo con CSS: Nintendo Gamecube, Nothing Phone, Pikachu, Pokeballs y Switch.",
+  "meta.draw": "{name}, un dibujo hecho enteramente con CSS.",
+
+  // Categorías de herramientas
+  "category.sistema-operativo": "Sistema Operativo",
+  "category.seguridad": "Ciberseguridad",
+  "category.pentesting": "Pentesting",
+  "category.fuerza-bruta": "Fuerza bruta",
+  "category.escaneo": "Escaneo y reconocimiento",
+  "category.fuzzing": "Fuzzing",
+  "category.explotacion": "Explotación",
+  "category.redes": "Redes",
+  "category.ia": "Inteligencia Artificial",
+  "category.llm-local": "LLMs en local",
+  "category.imagen": "Imagen generativa",
+  "category.voz": "Voz y audio",
+  "category.desarrollo": "Desarrollo",
+  "category.editor": "Editores e IDEs",
+  "category.terminal": "Terminal",
+  "category.hardware": "Hardware",
+  "category.automatizacion": "Automatización",
+  "category.productividad": "Productividad",
+  "category.navegadores": "Navegadores",
+  "category.wifi": "Redes inalámbricas",
+  "category.osint": "OSINT y reconocimiento pasivo",
+  "category.diccionarios": "Diccionarios y wordlists",
+  "category.agentes-ia": "Agentes de código",
+  "category.video": "Vídeo generativo",
+  "category.notas": "Notas y conocimiento",
+  "category.monitorizacion": "Monitorización",
+  "category.reversing": "Ingeniería inversa",
+
+  // Categorías de proyectos
+  "projectCategory.ia": "Inteligencia Artificial",
+  "projectCategory.juegos": "Juegos",
+  "projectCategory.seguridad": "Seguridad",
+  "projectCategory.galerias": "Galerías",
+  "projectCategory.archivos": "Archivos",
+  "projectCategory.multimedia": "Multimedia",
+  "projectCategory.colecciones": "Colecciones",
+  "projectCategory.idiomas": "Idiomas",
+  "projectCategory.clima": "Clima",
+} as const;
+
+export type DictKey = keyof typeof es;
+
+const ca: Partial<Record<DictKey, string>> = {
+  "nav.presentation": "Presentació",
+  "nav.projects": "Projectes",
+  "nav.studies": "Estudis",
+  "nav.experience": "Experiència",
+  "nav.about": "Sobre mi",
+  "header.back": "Torna",
+  "lang.aria": "Tria l'idioma",
+  "home.hello": "Hola, soc en Iñaki",
+  "home.role": "Desenvolupador frontend amb coneixements de ciberseguridad",
+  "projects.blurb": "I si t'agrada veure coses recreades amb CSS...",
+  "projects.drawsCta": "Fes-li una ullada als meus dibuixos!",
+  "projects.viewAll": "Veure tots els projectes",
+  "draws.view": "Veure dibuix",
+  "draws.alt": "Dibuix fet amb CSS",
+  "drawsPage.title": "Dibuixos CSS",
+  "draw.gamecube.graphicsBy": "Gràfics de",
+  "draw.nothing.click": "Fes clic!",
+  "projectsPage.title": "Tots els projectes",
+  "projectsPage.filterAria": "Filtra per categoria",
+  "projectsPage.all": "Tots",
+  "notFound.title": "404 · Pàgina no trobada",
+  "notFound.cat": "Aquesta adreça l'ha amagat el gat sota el llit.",
+  "notification.text":
+    "Alguns dibuixos podrien no veure's de manera òptima en pantalles petites.",
+  "tools.heading": "Eines que faig servir",
+  "tools.zoom": "Augmenta la mida de les icones:",
+  "tool.close": "Tanca {name}",
+  "controls.size": "Modifica la mida",
+  "controls.collapse": "Col·lapsa els píxels",
+  "controls.color": "Color",
+  "photo.alt": "Fotografia d'en Iñaki",
+  "photo.swap": "Veure una altra versió de la fotografia",
+  "footer.download": "Descarrega el CV",
+  "footer.copyEmail": "Copia l'email",
+  "footer.rights": "Cap dret reservat gairebé.",
+  "footer.madeWith": "Fet a mà amb",
+  "footer.legal": "Avís legal",
+  "footer.noCookies":
+    "Sense cookies ni analítiques, només es desa el tema al navegador.",
+  "footer.copied": "Copiat!",
+  "footer.downloading": "Descarregant…",
+  "title.home": "Portfoli d'en Iñaki",
+  "meta.home":
+    "Portfoli d'en Iñaki Gisbert, desenvolupador frontend amb coneixements de ciberseguridad.",
+  "meta.projects":
+    "Tots els projectes d'en Iñaki Gisbert: jocs, eines d'IA, seguretat i molt més.",
+  "meta.draws":
+    "Dibuixos fets només amb CSS: Nintendo Gamecube, Nothing Phone, Pikachu, Pokeballs i Switch.",
+  "meta.draw": "{name}, un dibuix fet enterament amb CSS.",
+  "category.sistema-operativo": "Sistema Operatiu",
+  "category.seguridad": "Ciberseguretat",
+  "category.pentesting": "Pentesting",
+  "category.fuerza-bruta": "Força bruta",
+  "category.escaneo": "Escaneig i reconeixement",
+  "category.fuzzing": "Fuzzing",
+  "category.explotacion": "Explotació",
+  "category.redes": "Xarxes",
+  "category.ia": "Intel·ligència Artificial",
+  "category.llm-local": "LLMs en local",
+  "category.imagen": "Imatge generativa",
+  "category.voz": "Veu i àudio",
+  "category.desarrollo": "Desenvolupament",
+  "category.editor": "Editors i IDEs",
+  "category.terminal": "Terminal",
+  "category.hardware": "Maquinari",
+  "category.automatizacion": "Automatització",
+  "category.productividad": "Productivitat",
+  "category.navegadores": "Navegadors",
+  "category.wifi": "Xarxes sense fil",
+  "category.osint": "OSINT i reconeixement passiu",
+  "category.diccionarios": "Diccionaris i wordlists",
+  "category.agentes-ia": "Agents de codi",
+  "category.video": "Vídeo generatiu",
+  "category.notas": "Notes i coneixement",
+  "category.monitorizacion": "Monitorització",
+  "category.reversing": "Enginyeria inversa",
+  "projectCategory.ia": "Intel·ligència Artificial",
+  "projectCategory.juegos": "Jocs",
+  "projectCategory.seguridad": "Seguretat",
+  "projectCategory.galerias": "Galeries",
+  "projectCategory.archivos": "Arxius",
+  "projectCategory.multimedia": "Multimèdia",
+  "projectCategory.colecciones": "Col·leccions",
+  "projectCategory.idiomas": "Idiomes",
+  "projectCategory.clima": "Clima",
+};
+
+const en: Partial<Record<DictKey, string>> = {
+  "nav.presentation": "Introduction",
+  "nav.projects": "Projects",
+  "nav.studies": "Studies",
+  "nav.experience": "Experience",
+  "nav.about": "About",
+  "header.back": "Back",
+  "lang.aria": "Choose language",
+  "home.hello": "Hi, I'm Iñaki",
+  "home.role": "Frontend developer with a cybersecurity background",
+  "projects.blurb": "What if you like seeing things rebuilt with CSS...",
+  "projects.drawsCta": "Take a look at my drawings!",
+  "projects.viewAll": "See all projects",
+  "draws.view": "View drawing",
+  "draws.alt": "Drawing made with CSS",
+  "drawsPage.title": "CSS drawings",
+  "draw.gamecube.graphicsBy": "Graphics by",
+  "draw.nothing.click": "Click!",
+  "projectsPage.title": "All projects",
+  "projectsPage.filterAria": "Filter by category",
+  "projectsPage.all": "All",
+  "notFound.title": "404 · Page not found",
+  "notFound.cat": "The cat hid this address under the bed.",
+  "notification.text":
+    "Some drawings may not look their best on small screens.",
+  "tools.heading": "Tools I use",
+  "tools.zoom": "Increase icon size:",
+  "tool.close": "Close {name}",
+  "controls.size": "Change the size",
+  "controls.collapse": "Collapse the pixels",
+  "controls.color": "Color",
+  "photo.alt": "Photo of Iñaki",
+  "photo.swap": "See another version of the photo",
+  "footer.download": "Download CV",
+  "footer.copyEmail": "Copy email",
+  "footer.rights": "Almost no rights reserved.",
+  "footer.madeWith": "Handcrafted with",
+  "footer.legal": "Legal notice",
+  "footer.noCookies":
+    "No cookies or analytics, only your theme is stored in the browser.",
+  "footer.copied": "Copied!",
+  "footer.downloading": "Downloading…",
+  "title.home": "Iñaki's portfolio",
+  "meta.home":
+    "Iñaki Gisbert's portfolio — frontend developer with a cybersecurity background.",
+  "meta.projects":
+    "Every project by Iñaki Gisbert: games, AI tools, security and more.",
+  "meta.draws":
+    "Drawings made with CSS only: Nintendo Gamecube, Nothing Phone, Pikachu, Pokeballs and Switch.",
+  "meta.draw": "{name}, a drawing made entirely with CSS.",
+  "category.sistema-operativo": "Operating System",
+  "category.seguridad": "Cybersecurity",
+  "category.pentesting": "Pentesting",
+  "category.fuerza-bruta": "Brute Force",
+  "category.escaneo": "Scanning & Recon",
+  "category.fuzzing": "Fuzzing",
+  "category.explotacion": "Exploitation",
+  "category.redes": "Networking",
+  "category.ia": "Artificial Intelligence",
+  "category.llm-local": "Local LLMs",
+  "category.imagen": "Generative Image",
+  "category.voz": "Voice & Audio",
+  "category.desarrollo": "Development",
+  "category.editor": "Editors & IDEs",
+  "category.terminal": "Terminal",
+  "category.hardware": "Hardware",
+  "category.automatizacion": "Automation",
+  "category.productividad": "Productivity",
+  "category.navegadores": "Browsers",
+  "category.wifi": "Wireless Networking",
+  "category.osint": "OSINT & Passive Recon",
+  "category.diccionarios": "Dictionaries & Wordlists",
+  "category.agentes-ia": "Coding Agents",
+  "category.video": "Generative Video",
+  "category.notas": "Notes & Knowledge",
+  "category.monitorizacion": "Monitoring",
+  "category.reversing": "Reverse Engineering",
+  "projectCategory.ia": "Artificial Intelligence",
+  "projectCategory.juegos": "Games",
+  "projectCategory.seguridad": "Security",
+  "projectCategory.galerias": "Galleries",
+  "projectCategory.archivos": "Files",
+  "projectCategory.multimedia": "Multimedia",
+  "projectCategory.colecciones": "Collections",
+  "projectCategory.idiomas": "Languages",
+  "projectCategory.clima": "Weather",
+};
+
+const DICTS: Record<Locale, Partial<Record<DictKey, string>>> = { es, ca, en };
+
+const warned = new Set<string>();
+
+function lookup(locale: Locale, key: DictKey): string | undefined {
+  const value = DICTS[locale]?.[key];
+  if (value !== undefined) return value;
+
+  if (locale !== DEFAULT_LOCALE) {
+    // Un aviso por clave, no uno por uso: en build la misma clave se pide
+    // en cada página y sería ilegible.
+    const token = `${locale}:${key}`;
+    if (!warned.has(token)) {
+      warned.add(token);
+      console.warn(`[i18n] "${key}" no existe en "${locale}"; cae al español.`);
+    }
+  }
+
+  return es[key];
+}
+
+/**
+ * Texto en el idioma pedido, con fallback al español (nunca vacío).
+ * `params` sustituye `{nombre}`; los placeholders no van nunca en manos del
+ * traductor porque no son traducibles.
+ */
+export function t(
+  locale: Locale,
+  key: DictKey,
+  params?: Record<string, string | number>,
+): string {
+  const value = lookup(locale, key) ?? key;
+  if (!params) return value;
+  return value.replaceAll(/\{(\w+)\}/g, (match, name: string) =>
+    name in params ? String(params[name]) : match,
+  );
+}
+
+/** ¿La clave está traducida en ese idioma, o cae al español? */
+export function isTranslated(locale: Locale, key: DictKey): boolean {
+  return DICTS[locale]?.[key] !== undefined;
+}
+
+/** Etiqueta de una categoría de herramienta a partir de su id. El id viene de
+ *  los datos, así que la clave no se puede comprobar en compilación: si el id
+ *  no existe en el dict se devuelve tal cual, como antes. */
+export function tCategory(locale: Locale, id: string): string {
+  const key = `category.${id}` as DictKey;
+  return key in es ? t(locale, key) : id;
+}
+
+/** Igual, para las categorías de proyectos. */
+export function tProjectCategory(locale: Locale, id: string): string {
+  const key = `projectCategory.${id}` as DictKey;
+  return key in es ? t(locale, key) : id;
+}
+
+/**
+ * `lang` para marcar un pasaje que todavía no tiene traducción.
+ *
+ * La página se declara en el idioma de la URL, así que un texto español sin
+ * marcar se pronunciaría con la fonética de ese idioma. Devolver `undefined`
+ * omite el atributo: en español no hace falta marcar nada.
+ */
+export function sourceLang(locale: Locale): "es" | undefined {
+  return locale === DEFAULT_LOCALE ? undefined : DEFAULT_LOCALE;
+}

@@ -1,5 +1,9 @@
 ---
 import { readdirSync } from "node:fs";
+import { toLocale } from "@/i18n/locales";
+import { t } from "@/i18n/dict";
+
+const locale = toLocale(Astro.currentLocale);
 
 const files = readdirSync("public/avatar")
   .filter((f) => f.endsWith(".webp"))
@@ -7,7 +11,7 @@ const files = readdirSync("public/avatar")
 
 const images = files.map((f) => ({
   src: `/avatar/${f}`,
-  alt: "Foto de Iñaki",
+  alt: t(locale, "photo.alt"),
 }));
 // DOM order is paint order: last child renders on top. Reversed so
 // the original (1) starts on top with no JS, and prepending the
@@ -22,7 +26,7 @@ const ordered =
       type="button"
       class="photo-deck"
       data-photo-deck
-      aria-label="Ver otra versión de la foto"
+      aria-label={t(locale, "photo.swap")}
     >
       {ordered.map((img) => (
         <img src={img.src} alt={img.alt} />

@@ -4,6 +4,8 @@ import PillBase from "./PillBase.astro";
 import Pill from "./Pill.astro";
 import ViewGithubLinkButton from "./ViewGithubLinkButton.astro";
 import ViewProjectLinkButton from "./ViewProjectLinkButton.astro";
+import { toLocale } from "@/i18n/locales";
+import { sourceLang } from "@/i18n/dict";
 
 interface Props {
   name: string;
@@ -31,6 +33,7 @@ const {
   categories,
 } = Astro.props;
 
+const locale = toLocale(Astro.currentLocale);
 const img = `/projects/${image}.webp`;
 const newIndex = typeof index === "number" ? index + 1 : null;
 const techSanitized = tech.replace(/,\s+/g, ",");
@@ -46,7 +49,7 @@ const techSanitized = tech.replace(/,\s+/g, ",");
   </div>
   <div class="project-info">
     <h3>{name}</h3>
-    <p>{description}</p>
+    <p lang={sourceLang(locale)}>{description}</p>
     <div class="tech">
       {hasWebBase && <PillBase />}
       {techSanitized.split(",").map((t) => <Pill tech={t} />)}

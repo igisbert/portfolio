@@ -1,6 +1,7 @@
 ---
 import CloseIcon from "./icons/Close.astro";
-import { categories as categoryLabels } from "@/data/tools";
+import { toLocale } from "@/i18n/locales";
+import { t, tCategory, sourceLang } from "@/i18n/dict";
 
 interface Props {
   id: string;
@@ -13,15 +14,14 @@ interface Props {
 
 const { id, name, icon, invert, categories, blurb } = Astro.props;
 
+const locale = toLocale(Astro.currentLocale);
+
 // Monogram fallback (first two alphanumerics) for tools without a logo.
 // No new data fields: setting `icon` later hides it automatically.
 const initials = name
   .replace(/[^A-Za-z0-9]/g, "")
   .slice(0, 2)
   .toUpperCase();
-
-// Typed lookup so unknown ids fail softly to the raw id.
-const labels: Record<string, string> = categoryLabels;
 ---
 
 <button
@@ -66,12 +66,12 @@ const labels: Record<string, string> = categoryLabels;
       )
     }<h4>{name}</h4>
   </header>
-  {blurb && <p class="blurb">{blurb}</p>}
+  {blurb && <p class="blurb" lang={sourceLang(locale)}>{blurb}</p>}
   {
     categories && categories.length > 0 && (
       <div class="categories">
         {categories.map((categoryId) => (
-          <span class="category">{labels[categoryId] ?? categoryId}</span>
+          <span class="category">{tCategory(locale, categoryId)}</span>
         ))}
       </div>
     )
@@ -81,7 +81,7 @@ const labels: Record<string, string> = categoryLabels;
     popovertarget={`skill-${id}`}
     popovertargetaction="hide"
     class="close"
-    aria-label={`Cerrar ${name}`}
+    aria-label={t(locale, "tool.close", { name })}
   >
     <CloseIcon />
   </button>

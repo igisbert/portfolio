@@ -4,11 +4,16 @@ import PaletteIcon from "@/components/icons/palette.svg";
 import { projects } from "@/data/projects";
 import ProjectCard from "@/components/ProjectCard.astro";
 import NavigateButton from "@/components/NavigateButton.astro";
+import { getRelativeLocaleUrl } from "astro:i18n";
+import { toLocale } from "@/i18n/locales";
+import { t } from "@/i18n/dict";
+
+const locale = toLocale(Astro.currentLocale);
 ---
 
 <section id="projects">
   <div class="container">
-    <SectionTitle text="Proyectos" />
+    <SectionTitle text={t(locale, "nav.projects")} />
     <div class="projects-container">
       {
         projects
@@ -28,16 +33,16 @@ import NavigateButton from "@/components/NavigateButton.astro";
           ))
       }
       <div class="css-draws-card">
-        <h3>Y si te gusta ver cosas recreadas con CSS...</h3>
-        <a href="/dibujos-css" class="css-draws-link"
-          >¡Échale un ojo a mis dibujos! <PaletteIcon />
+        <h3>{t(locale, "projects.blurb")}</h3>
+        <a href={getRelativeLocaleUrl(locale, "dibujos-css")} class="css-draws-link"
+          >{t(locale, "projects.drawsCta")} <PaletteIcon />
         </a>
       </div>
     </div>
     <div class="button-container">
       <NavigateButton
-        text="Ver todos los proyectos"
-        target="/projects"
+        text={t(locale, "projects.viewAll")}
+        path="/projects"
         type="regular"
       />
     </div>

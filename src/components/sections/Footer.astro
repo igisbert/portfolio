@@ -1,8 +1,11 @@
 ---
 import GithubIcon from "@/components/icons/github.svg";
 import LinkedinIcon from "@/components/icons/linkedin.svg";
+import { toLocale } from "@/i18n/locales";
+import { t } from "@/i18n/dict";
 
 const year = new Date().getFullYear();
+const locale = toLocale(Astro.currentLocale);
 ---
 
 <footer>
@@ -17,7 +20,8 @@ const year = new Date().getFullYear();
           download
           class="wide"
           data-action="cv"
-          aria-live="polite">Descargar CV</a
+          data-label-flash={t(locale, "footer.downloading")}
+          aria-live="polite">{t(locale, "footer.download")}</a
         >
       </div>
       <div class="bento-row">
@@ -25,9 +29,10 @@ const year = new Date().getFullYear();
           type="button"
           class="wide"
           data-action="email"
+          data-label-flash={t(locale, "footer.copied")}
           aria-live="polite"
         >
-          Copiar email
+          {t(locale, "footer.copyEmail")}
         </button>
         <a href="#" class="sq" aria-label="LinkedIn">
           <LinkedinIcon />
@@ -35,9 +40,9 @@ const year = new Date().getFullYear();
       </div>
     </div>
     <div class="middle">
-      <p class="legal">© {year} · Casi ningún derecho reservado.</p>
+      <p class="legal">© {year} · {t(locale, "footer.rights")}</p>
       <p class="meta">
-        Hecho a mano con <a
+        {t(locale, "footer.madeWith")} <a
           href="https://astro.build"
           target="_blank"
           rel="noopener">Astro</a
@@ -45,8 +50,8 @@ const year = new Date().getFullYear();
       </p>
     </div>
     <div class="legal-info">
-      <span>Aviso legal</span>
-      <p>Sin cookies ni analíticas, solo se guarda tu tema en el navegador.</p>
+      <span>{t(locale, "footer.legal")}</span>
+      <p>{t(locale, "footer.noCookies")}</p>
     </div>
   </div>
 </footer>
@@ -221,11 +226,11 @@ const year = new Date().getFullYear();
       if (!(btn instanceof HTMLElement)) return;
       if (btn.getAttribute("data-action") === "email") {
         if (await copyText(CONTACT_EMAIL)) {
-          flashLabel(btn, "¡Copiado!");
+          flashLabel(btn, btn.dataset.labelFlash ?? "Copiado");
           buzz();
         }
       } else if (btn.getAttribute("data-action") === "cv") {
-        flashLabel(btn, "Descargando…");
+        flashLabel(btn, btn.dataset.labelFlash ?? "Descargando…");
         buzz();
       }
     });

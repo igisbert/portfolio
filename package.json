@@ -5,7 +5,8 @@
   "scripts": {
     "dev": "astro dev --host",
     "start": "astro dev",
-    "build": "astro build",
+    "build": "astro check && astro build",
+    "check": "astro check",
     "preview": "astro preview",
     "astro": "astro",
     "tools:sprite": "node scripts/build-tools-sprite.mjs"
@@ -17,6 +18,8 @@
     "astro": "^7.3.1"
   },
   "devDependencies": {
-    "@types/node": "^26.6.3"
+    "@astrojs/check": "^0.9.10",
+    "@types/node": "^26.6.3",
+    "typescript": "^6.0.3"
   }
 }

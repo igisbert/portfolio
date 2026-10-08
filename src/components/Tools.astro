@@ -3,13 +3,17 @@ import { tools } from "@/data/tools";
 import Tool from "./Tool.astro";
 import Switch from "./Switch.astro";
 import ToolsBackdrop from "./ToolsBackdrop.astro";
+import { toLocale } from "@/i18n/locales";
+import { t } from "@/i18n/dict";
+
+const locale = toLocale(Astro.currentLocale);
 ---
 
 <section id="tools">
   <header>
-    <h3>Herramientas que utilizo</h3>
+    <h3>{t(locale, "tools.heading")}</h3>
     <div class="switch-container">
-      <label for="tools-zoom">Aumentar tamaño de iconos:</label>
+      <label for="tools-zoom">{t(locale, "tools.zoom")}</label>
       <Switch id="tools-zoom" />
     </div>
   </header>
@@ -125,7 +129,8 @@ import ToolsBackdrop from "./ToolsBackdrop.astro";
       const btn = (e.target as HTMLElement | null)?.closest?.("button.tool");
       if (!btn) return;
       const target = btn.getAttribute("popovertarget");
-      const popover = target ? document.getElementById(target) : null;
+      if (!target) return;
+      const popover = document.getElementById(target);
       if (!popover) return;
       const rect = btn.getBoundingClientRect();
       const vh = window.visualViewport?.height ?? window.innerHeight;

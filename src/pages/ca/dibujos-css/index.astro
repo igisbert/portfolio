@@ -1,0 +1,15 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import DrawingsIndex from "@/components/pages/DrawingsIndex.astro";
+import { toLocale } from "@/i18n/locales";
+import { t } from "@/i18n/dict";
+
+const locale = toLocale(Astro.currentLocale);
+---
+
+<Layout
+  title={t(locale, "drawsPage.title")}
+  description={t(locale, "meta.draws")}
+>
+  <DrawingsIndex />
+</Layout>

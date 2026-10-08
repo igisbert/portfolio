@@ -1,0 +1,15 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import ProjectsPage from "@/components/pages/ProjectsPage.astro";
+import { toLocale } from "@/i18n/locales";
+import { t } from "@/i18n/dict";
+
+const locale = toLocale(Astro.currentLocale);
+---
+
+<Layout
+  title={t(locale, "projectsPage.title")}
+  description={t(locale, "meta.projects")}
+>
+  <ProjectsPage />
+</Layout>

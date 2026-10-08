@@ -1,12 +1,16 @@
 ---
 import InfoIcon from "@/components/icons/info.svg";
+import { toLocale } from "@/i18n/locales";
+import { t } from "@/i18n/dict";
+
+const locale = toLocale(Astro.currentLocale);
 ---
 
 <aside>
   <p class="message">
     <InfoIcon />
 
-    Algunos dibujos podrían no verse de forma óptima en pantallas pequeñas.
+    {t(locale, "notification.text")}
   </p>
   <div class="notification"></div>
 </aside>

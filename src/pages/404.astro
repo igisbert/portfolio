@@ -2,19 +2,22 @@
 import Layout from "@/layouts/Layout.astro";
 import HeaderLite from "@/components/HeaderLite.astro";
 import Footer from "@/components/sections/Footer.astro";
+import { getRelativeLocaleUrl } from "astro:i18n";
+import { toLocale } from "@/i18n/locales";
+import { t } from "@/i18n/dict";
+
+const locale = toLocale(Astro.currentLocale);
 ---
 
-<Layout title="404 · Página no encontrada">
-  <HeaderLite url="/" />
+<Layout title={t(locale, "notFound.title")} description={t(locale, "notFound.cat")}>
+  <HeaderLite url={getRelativeLocaleUrl(locale, "")} />
   <div class="container">
     <h1 class="error-code" aria-label="Error 404">
       <span aria-hidden="true">4</span>
       <img src="/404cat.webp" alt="" />
       <span aria-hidden="true">4</span>
     </h1>
-    <p class="cat-caption">
-      Esta dirección la ha escondido el gato debajo de la cama.
-    </p>
+    <p class="cat-caption">{t(locale, "notFound.cat")}</p>
   </div>
   <Footer />
 </Layout>

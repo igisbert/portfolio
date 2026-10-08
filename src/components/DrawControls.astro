@@ -7,11 +7,13 @@
 // markup/style/script gets deleted):
 //   import DrawControls from "@/components/DrawControls.astro";
 //   <DrawControls type="switch" />
+import type { DictKey } from "@/i18n/dict";
+
 type ControlType = "switch" | "pikachu" | "nothing-phone";
 
 interface SliderConfig {
   id: string;
-  label: string;
+  label: DictKey;
   min: number;
   max: number;
   value: number;
@@ -20,13 +22,13 @@ interface SliderConfig {
 
 interface ToggleConfig {
   id: string;
-  label: string;
+  label: DictKey;
   target: string;
   className: string;
 }
 
 interface SwatchConfig {
-  label: string;
+  label: DictKey;
   cssVar: string;
   values: string[];
 }
@@ -36,6 +38,14 @@ interface Props {
 }
 
 const { type } = Astro.props;
+
+import { toLocale } from "@/i18n/locales";
+import { t } from "@/i18n/dict";
+
+const locale = toLocale(Astro.currentLocale);
+
+// Los labels son claves del dict, no texto: así se traducen sin tocar el
+// CONFIG, que solo describe la mecánica de cada control.
 
 // Per-drawing config. A future drawing only adds one entry here
 // plus one union member above. The script below stays untouched.
@@ -51,7 +61,7 @@ const CONFIG: Record<
     sliders: [
       {
         id: "size",
-        label: "Modifica el tamaño",
+        label: "controls.size",
         min: 900,
         max: 2200,
         value: 1200,
@@ -65,7 +75,7 @@ const CONFIG: Record<
     sliders: [
       {
         id: "size",
-        label: "Modifica el tamaño",
+        label: "controls.size",
         min: 6,
         max: 26,
         value: 6,
@@ -75,7 +85,7 @@ const CONFIG: Record<
     toggles: [
       {
         id: "collapse",
-        label: "Colapsa los píxeles",
+        label: "controls.collapse",
         target: ".grid",
         className: "collapsed",
       },
@@ -87,7 +97,7 @@ const CONFIG: Record<
     toggles: [],
     swatches: [
       {
-        label: "Color",
+        label: "controls.color",
         cssVar: "--gray",
         values: ["#d3d1ce", "#deacdf", "#c6c8ff", "#ffa8a8"],
       },
@@ -102,7 +112,7 @@ const cfg = CONFIG[type];
   {
     cfg.toggles.map((toggle) => (
       <div class="control">
-        <label for={toggle.id}>{toggle.label}</label>
+        <label for={toggle.id}>{t(locale, toggle.label)}</label>
         <input
           type="checkbox"
           id={toggle.id}
@@ -115,7 +125,7 @@ const cfg = CONFIG[type];
   {
     cfg.sliders.map((slider) => (
       <div class="control">
-        <label for={slider.id}>{slider.label}</label>
+        <label for={slider.id}>{t(locale, slider.label)}</label>
         <input
           type="range"
           id={slider.id}
@@ -131,8 +141,8 @@ const cfg = CONFIG[type];
   {
     cfg.swatches.map((group) => (
       <div class="control">
-        <span class="swatch-label">{group.label}</span>
-        <div class="swatches" role="group" aria-label={group.label}>
+        <span class="swatch-label">{t(locale, group.label)}</span>
+        <div class="swatches" role="group" aria-label={t(locale, group.label)}>
           {group.values.map((value) => (
             <button
               type="button"
@@ -140,7 +150,7 @@ const cfg = CONFIG[type];
               style={`background-color: ${value};`}
               data-set-var={group.cssVar}
               data-set-value={value}
-              aria-label={`${group.label} ${value}`}
+              aria-label={`${t(locale, group.label)} ${value}`}
             />
           ))}
         </div>

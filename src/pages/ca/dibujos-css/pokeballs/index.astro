@@ -1,0 +1,15 @@
+---
+import DrawLayout from "@/layouts/DrawLayout.astro";
+import Pokeballs from "@/components/Drawings/Pokeballs.astro";
+import { toLocale } from "@/i18n/locales";
+import { t } from "@/i18n/dict";
+
+const locale = toLocale(Astro.currentLocale);
+---
+
+<DrawLayout
+  title="Pokeballs"
+  description={t(locale, "meta.draw", { name: "Pokeballs" })}
+>
+  <Pokeballs />
+</DrawLayout>

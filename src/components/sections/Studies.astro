@@ -1,10 +1,14 @@
 ---
 import SectionTitle from "@/components/SectionTitle.astro";
+import { toLocale } from "@/i18n/locales";
+import { t, sourceLang } from "@/i18n/dict";
+
+const locale = toLocale(Astro.currentLocale);
 ---
 
 <section id="studies">
   <div class="container">
-    <SectionTitle text="Estudios" />
+    <SectionTitle text={t(locale, "nav.studies")} />
     <div class="studies-container">
       <article class="study-card">
         <h4 class="title">Ciberseguridad</h4>
@@ -14,7 +18,7 @@ import SectionTitle from "@/components/SectionTitle.astro";
             Tecnologías de la Información
           </h3>
           <span class="school">INS Montsià</span>
-          <p class="description">
+          <p class="description" lang={sourceLang(locale)}>
             Análisis de vulnerabilidades, hacking ético y defensa de
             infraestructuras en entornos IT. Fue donde descubrí que lo mío no
             era solo programar, sino entender cómo se rompen las cosas para
@@ -29,7 +33,7 @@ import SectionTitle from "@/components/SectionTitle.astro";
         <div class="info">
           <h3 class="name">Grado superior en desarrollo de aplicaciones web</h3>
           <span class="school">INS Montsià</span>
-          <p class="description">
+          <p class="description" lang={sourceLang(locale)}>
             Desarrollo front y back con tecnologías modernas, del diseño al
             despliegue. Aquí pasé de hacer páginas a pensar en productos: cómo
             se usan, cómo se rompen y cómo se mantienen. La mitad de lo que sé
@@ -43,7 +47,7 @@ import SectionTitle from "@/components/SectionTitle.astro";
         <div class="info">
           <h3 class="name">Bachillerato científico tecnológico</h3>
           <span class="school">INS Montsià</span>
-          <p class="description">
+          <p class="description" lang={sourceLang(locale)}>
             Base científica y tecnológica antes de especializarme. Menos
             glamuroso sobre el papel, pero es de donde sale mi manía de entender
             el porqué de las cosas antes de usarlas. También de donde saqué la
@@ -56,7 +60,7 @@ import SectionTitle from "@/components/SectionTitle.astro";
         <h4 class="title">Autodidacta</h4>
         <div class="info">
           <h3 class="name">Aprendizaje continuo fuera del aula</h3>
-          <p class="description">
+          <p class="description" lang={sourceLang(locale)}>
             Sideprojects que rompo a las tantas, documentación que leo por gusto
             y modelos de IA corriendo en local. Sin temario ni exámenes: aprendo
             trasteando hasta que las cosas funcionan, y luego entendiendo por
