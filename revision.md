@@ -21,26 +21,26 @@ Es lo más delicado porque moví 3.250 líneas de esos ficheros a componentes co
 un script. Ya comprobé que el CSS no se cruza entre componentes y que los tres
 idiomas comparten el mismo `data-astro-cid`, pero **no he visto un píxel**.
 
-- [ ] `/en/dibujos-css/pokeballs/`
-- [ ] `/en/dibujos-css/gamecube/`
-- [ ] `/en/dibujos-css/switch/` — lleva controles
-- [ ] `/en/dibujos-css/pikachu/` — lleva controles
-- [ ] `/en/dibujos-css/nothing-phone-3/` — lleva controles y un `<script>`
-- [ ] Repetir al menos el que peor salga en `/ca/`
+- [x ] `/en/dibujos-css/pokeballs/`
+- [x ] `/en/dibujos-css/gamecube/`
+- [ x] `/en/dibujos-css/switch/` — lleva controles
+- [ x] `/en/dibujos-css/pikachu/` — lleva controles
+- [ x] `/en/dibujos-css/nothing-phone-3/` — lleva controles y un `<script>`
+- [ x] Repetir al menos el que peor salga en `/ca/`
 
 Mirar: que se ve igual que en español, que el degradado y los anillos no han
 cambiado, y que el `<h1>` (el nombre del dibujo) sigue arriba.
 
 ### 1.2 Los controles de los dibujos (`DrawControls`)
 
-- [ ] El deslizador de "Cambia el tamaño" mueve el dibujo de verdad
-- [ ] El interruptor de "Col·lapsa els píxels" colapsa la cuadrícula
-- [ ] Las muestras de color del Nothing Phone cambian el gris del dispositivo
-- [ ] Las etiquetas están traducidas y **no se cortan** (tienen `nowrap`)
+- [x ] El deslizador de "Cambia el tamaño" mueve el dibujo de verdad
+- [ x] El interruptor de "Col·lapsa els píxels" colapsa la cuadrícula
+- [ x] Las muestras de color del Nothing Phone cambian el gris del dispositivo
+- [ x] Las etiquetas están traducidas y **no se cortan** (tienen `nowrap`)
 
 ### 1.3 El botón del dot-matrix de `nothing-phone-3`
 
-- [ ] Se ilumina al pulsarlo y se apaga a los 5 segundos
+- [ x] Se ilumina al pulsarlo y se apaga a los 5 segundos
 
 Su `<script>` estaba en la página y ahora vive en el componente.
 
@@ -49,27 +49,27 @@ Su `<script>` estaba en la página y ahora vive en el componente.
 Lo reescribí entero: era un `<select>` oculto + `<button>` con JS, ahora son
 enlaces `<a>` pelados y cero JavaScript.
 
-- [ ] El botón abre el popover
-- [ ] Al elegir un idioma **navega mantendo la página** (no a la home)
-- [ ] El idioma actual sale marcado con subrayado
-- [ ] Al cambiar de idioma, la página no hace recarga completa
+- [x ] El botón abre el popover
+- [ x] Al elegir un idioma **navega mantendo la página** (no a la home)
+- [ x] El idioma actual sale marcado con subrayado
+- [ x] Al cambiar de idioma, la página no hace recarga completa
 
 ### 1.5 El tema
 
 El `<script>` del tema se mudó a `BaseHead`, que ahora es el único sitio con
 el head.
 
-- [ ] El interruptor de tema funciona en `/ca/` y en `/en/`
-- [ ] Al cambiar de idioma, el tema se conserva (no vuelve a oscuro)
-- [ ] En modo claro, el texto es legible
+- [ x] El interruptor de tema funciona en `/ca/` y en `/en/`
+- [x ] Al cambiar de idioma, el tema se conserva (no vuelve a oscuro)
+- [x ] En modo claro, el texto es legible
 
 ### 1.6 Los filtros de proyectos
 
 Su `<script>` pasó de página a componente.
 
-- [ ] En `/en/projects` y `/ca/projects` los filtros acotan las tarjetas
-- [ ] El botón activo se ve marcado
-- [ ] Se comportan bien al venir de otra página con `ClientRouter`
+- [ x] En `/en/projects` y `/ca/projects` los filtros acotan las tarjetas
+- [x ] El botón activo se ve marcado
+- [x ] Se comportan bien al venir de otra página con `ClientRouter`
 
 ### 1.7 El 404
 
@@ -90,17 +90,17 @@ Su `<script>` pasó de página a componente.
 Las traducciones más largas que el español, medidas. Los contenedores con
 altura fija o `nowrap` son el sitio donde revientan.
 
-| Clave | es | ca | en | Riesgo |
-|---|---|---|---|---|
-| `projects.viewAll` | 23 | **25** | 16 | **Alto** — el botón tiene `height: 42px` fijo y `gap: 2rem` |
-| `projects.drawsCta` | 29 | **36** | 27 | Medio — enlace con borde redondeado, sin altura fija |
-| `tools.zoom` | 26 | **31** | 19 | Medio — convive con el `Switch` en la misma fila |
-| `category.desarrollo` | 10 | **15** | 11 | Bajo — pastilla dentro del popover de la herramienta |
-| `home.hello` | 15 | 18 | 13 | Bajo — es un `h2` |
+| Clave                 | es  | ca     | en  | Riesgo                                                      |
+| --------------------- | --- | ------ | --- | ----------------------------------------------------------- |
+| `projects.viewAll`    | 23  | **25** | 16  | **Alto** — el botón tiene `height: 42px` fijo y `gap: 2rem` |
+| `projects.drawsCta`   | 29  | **36** | 27  | Medio — enlace con borde redondeado, sin altura fija        |
+| `tools.zoom`          | 26  | **31** | 19  | Medio — convive con el `Switch` en la misma fila            |
+| `category.desarrollo` | 10  | **15** | 11  | Bajo — pastilla dentro del popover de la herramienta        |
+| `home.hello`          | 15  | 18     | 13  | Bajo — es un `h2`                                           |
 
-- [ ] `projects.viewAll` en `/ca/` a 375px: que no parta el botón en dos líneas
-- [ ] La fila del zoom en `/ca/` a 375px
-- [ ] La navegación del header en `/ca/`: el popup móvil cabe
+- [ x] `projects.viewAll` en `/ca/` a 375px: que no parta el botón en dos líneas
+- [ x] La fila del zoom en `/ca/` a 375px
+- [ x] La navegación del header en `/ca/`: el popup móvil cabe
 
 Los textos más largos del dict (`meta.home`, `meta.projects`, `meta.draws`,
 91-93 caracteres) van solo en `<meta content>`, no se ven. Sin riesgo.
@@ -114,10 +114,10 @@ En estático no hay forma de verlo en local.
 - [ ] `npm run preview` y entrar en `/es/projects` → debe dar 404, con
       redirección a `/projects`. Es la protección para que el español no tenga
       dos URLs compitiendo.
-- [ ] Recorrer en `preview` y comprobar que ningún enlace interno da 404.
-      En `preview` los enlaces son absolutos en disco, así que es la forma más
-      parecida al site real antes de desplegar.
-- [ ] En el sitio ya desplegado: `/es/projects` → 404.
+- [ x] Recorrer en `preview` y comprobar que ningún enlace interno da 404.
+  En `preview` los enlaces son absolutos en disco, así que es la forma más
+  parecida al site real antes de desplegar.
+- [ x] En el sitio ya desplegado: `/es/projects` → 404.
 
 ---
 
@@ -145,7 +145,7 @@ Verificado sobre el HTML generado tras el build:
 Dos cosas que aparecen en cada build y **no son errores**:
 
 1. `Could not render /ca from route /ca/ as it conflicts with higher priority
-   route /ca`. Es `i18n.fallback` creando una ruta duplicada del índice; ambas
+route /ca`. Es `i18n.fallback` creando una ruta duplicada del índice; ambas
    escriben el mismo fichero. No silenciarlo con `prerenderConflictBehavior`,
    porque esa opción es global y taparía los conflictos de rutas reales.
 2. Dos hints de tipos: `document.execCommand` obsoleto (es el fallback
@@ -196,3 +196,8 @@ Claves donde dudo de mi catalán:
       exactamente lo que deben hacer mientras no estén traducidos.
 - [ ] Cuando haya contenido real, cablearlo: `descriptionKey` / `blurbKey` y
       `src/i18n/content.ts` (ya creado, vacío y sin usar).
+
+RESULTS:
+
+- http://localhost:4321/es/projects/ (preview) da el 404
+- 404 en ca/en: [logo de astro]404: Not Found (trailingSlash is set to "always") \n Path: /ca/cd. Sale esta página de Astro, no la nuestra.

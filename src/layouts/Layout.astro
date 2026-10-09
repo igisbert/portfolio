@@ -22,6 +22,9 @@ const locale = toLocale(Astro.currentLocale);
 <html lang={locale}>
   <head>
     <BaseHead title={title} description={description} />
+    <!-- Para scripts que deban correr antes de pintar, como el de la página
+         de error que redirige según el idioma de la URL. -->
+    <slot name="head" />
   </head>
   <body>
     <SvgDefs />

@@ -3,13 +3,32 @@ import Layout from "@/layouts/Layout.astro";
 import HeaderLite from "@/components/HeaderLite.astro";
 import Footer from "@/components/sections/Footer.astro";
 import { getRelativeLocaleUrl } from "astro:i18n";
-import { toLocale } from "@/i18n/locales";
+import { PREFIXED_LOCALES, toLocale } from "@/i18n/locales";
 import { t } from "@/i18n/dict";
 
 const locale = toLocale(Astro.currentLocale);
 ---
 
 <Layout title={t(locale, "notFound.title")} description={t(locale, "notFound.cat")}>
+  <script slot="head" is:inline define:vars={{ prefixes: PREFIXED_LOCALES }}>
+    // El host estático solo sirve /404.html, y esa página está en español: una
+    // URL tipo /ca/xd se vería en español pese al prefijo. Las versiones ya
+    // traducidas existen (/ca/404/, /en/404/), así que se redirige a la del
+    // idioma. `replace` para no añadir una entrada al historial.
+    //
+    // Va con is:inline a propósito: un script normal de Astro es
+    // type="module" y por tanto diferido, se ejecutaría tras pintar y se vería
+    // un destello de español antes del salto. Aquí es un script clásico en el
+    // head, síncrono. Por eso tampoco puede haber `return` arriba del todo.
+    //
+    // El guard evita el bucle si la página del idioma no llegara a existir
+    // (depende de i18n.fallback). Sin él, /ca/404/ se redirigiría a sí misma.
+    const [head] = location.pathname.split("/").filter(Boolean);
+    if (prefixes.includes(head)) {
+      const target = `/${head}/404/`;
+      if (location.pathname !== target) location.replace(target);
+    }
+  </script>
   <HeaderLite url={getRelativeLocaleUrl(locale, "")} />
   <div class="container">
     <h1 class="error-code" aria-label="Error 404">

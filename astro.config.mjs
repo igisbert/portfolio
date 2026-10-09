@@ -7,9 +7,6 @@ export default defineConfig({
   // sale de aquí se hornea en el HTML durante el build, así que el dominio
   // bueno entra con un rebuild. No desplegar builds hechos con este.
   site: "https://example.com",
-  // Explícito para que la forma de las URLs no dependa del default. Con
-  // build.format "directory" todo lo que sale de aquí lleva barra igual.
-  trailingSlash: "always",
   i18n: {
     defaultLocale: "es",
     locales: ["es", "ca", "en"],
