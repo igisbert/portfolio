@@ -33,11 +33,10 @@ export const categories = {
 };
 
 export const tools = [
-
   {
     id: "windows",
     name: "Windows",
-    blurb: "Sistema de escritorio para el día a día y jugar.",
+    blurb: "Sistema para jugar y tareas del día a día.",
     icon: "windows",
     categories: ["sistema-operativo"],
   },
@@ -66,7 +65,8 @@ export const tools = [
   {
     id: "vscode",
     name: "Visual Studio Code",
-    blurb: "Editor todoterreno con extensiones para casi todo.",
+    blurb:
+      "El editor que uso para todo, con una extensión para casi cada lenguaje.",
     icon: "vscode",
     categories: ["editor", "desarrollo"],
   },
@@ -109,14 +109,14 @@ export const tools = [
   {
     id: "facefusion",
     name: "Facefusion",
-    blurb: "Intercambio de caras en fotos y vídeo con IA.",
+    blurb: "Sustituye caras en fotos y vídeos usando IA.",
     icon: "facefusion",
     categories: ["ia", "imagen", "video"],
   },
   {
     id: "nodejs",
     name: "Node.js",
-    blurb: "Runtime de JavaScript para tooling, scripts y automatizar.",
+    blurb: "Runtime de JavaScript para scripts, servidores y automatizaciones.",
     icon: "nodejs",
     categories: ["desarrollo", "automatizacion"],
   },
@@ -166,7 +166,7 @@ export const tools = [
   {
     id: "ollama",
     name: "Ollama",
-    blurb: "Modelos en local con una sola orden.",
+    blurb: "Modelos en local de forma gráfica y sencilla.",
     icon: "ollama",
     invert: true,
     categories: ["ia", "llm-local"],
@@ -189,7 +189,7 @@ export const tools = [
   {
     id: "docker",
     name: "Docker",
-    blurb: "Contenedores reproducibles para aislar cada entorno.",
+    blurb: "Contenedores que se montan igual en tu máquina y en el servidor.",
     icon: "docker",
     categories: ["desarrollo", "terminal", "automatizacion"],
   },
@@ -203,14 +203,14 @@ export const tools = [
   {
     id: "windows-terminal",
     name: "Windows Terminal",
-    blurb: "Terminal moderna con pestañas y perfiles.",
+    blurb: "La consola de Windows con pestañas, paneles y aceleración por GPU.",
     icon: "windows-terminal",
     categories: ["terminal", "sistema-operativo"],
   },
   {
     id: "nmap",
     name: "Nmap",
-    blurb: "Escáner de redes y puertos, el clásico imprescindible.",
+    blurb: "Escáner de puertos para ver qué servicios expone cada máquina.",
     icon: "nmap",
     categories: ["seguridad", "pentesting", "escaneo", "redes"],
   },
@@ -224,21 +224,21 @@ export const tools = [
   {
     id: "hydra",
     name: "Hydra",
-    blurb: "Fuerza bruta contra logins de servicios de red.",
+    blurb: "Fuerza bruta contra inicios de sesión de servicios de red.",
     icon: "hydra",
     categories: ["seguridad", "pentesting", "fuerza-bruta"],
   },
   {
     id: "john",
     name: "John The Ripper",
-    blurb: "El veterano crackeador de contraseñas.",
+    blurb: "Descifrador de contraseñas por fuerza bruta.",
     icon: "john",
     categories: ["seguridad", "pentesting", "fuerza-bruta"],
   },
   {
     id: "sqlmap",
     name: "SQLMap",
-    blurb: "Detección y explotación automática de inyecciones SQL.",
+    blurb: "Detecta y explota inyecciones SQL de forma automática.",
     icon: "sqlmap",
     categories: ["seguridad", "pentesting", "explotacion"],
   },
@@ -259,17 +259,11 @@ export const tools = [
   {
     id: "gobuster",
     name: "Gobuster",
-    blurb: "Descubrimiento de directorios a lo bruto.",
+    blurb: "Enumerador de directorios, ficheros y subdominios por diccionario.",
     icon: "gobuster",
     categories: ["seguridad", "pentesting", "fuzzing"],
   },
-  {
-    id: "dirbuster",
-    name: "DirBuster",
-    blurb: "El clásico buscador de ficheros y carpetas web.",
-    icon: "dirbuster",
-    categories: ["seguridad", "pentesting", "fuzzing"],
-  },
+
   {
     id: "subfinder",
     name: "Subfinder",
@@ -293,12 +287,13 @@ export const tools = [
   },
   {
     id: "raspbian",
-    name: "Raspbian",
-    blurb: "El sistema de las Raspberry Pi.",
+    name: "Raspberry Pi",
+    blurb:
+      "Equipo doméstico que uso como servidor, laboratorio o lo que toque.",
     icon: "raspbian",
-    categories: ["sistema-operativo", "hardware"],
+    categories: ["hardware"],
   },
-    {
+  {
     id: "apktool",
     name: "APKTool",
     icon: "apktool",
@@ -309,7 +304,7 @@ export const tools = [
     id: "wireguard",
     name: "WireGuard",
     icon: "wireguard",
-    blurb: "VPN moderna y rápida sobre UDP, con itinerancia sin cortes.",
+    blurb: "VPN ligera que no se cae al cambiar de red.",
     categories: ["redes"],
   },
   {
@@ -349,14 +344,14 @@ export const tools = [
   {
     id: "airgeddon",
     name: "Airgeddon",
-    blurb: "Auditoría de redes wifi con todas las de la ley.",
+    blurb: "Auditoría de redes wifi: captura de tráfico, cracking y evil twin.",
     icon: "airgeddon",
     categories: ["seguridad", "pentesting", "wifi"],
   },
   {
     id: "humble",
     name: "Humble",
-    blurb: "Analizador de cabeceras HTTP orientado a seguridad.",
+    blurb: "Inspecciona las cabeceras HTTP de un sitio y te dice qué delatan.",
     categories: ["seguridad", "pentesting", "escaneo"],
   },
   {
