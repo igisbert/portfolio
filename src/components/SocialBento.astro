@@ -1,0 +1,139 @@
+---
+import GithubIcon from "@/components/icons/github.svg";
+import LinkedinIcon from "@/components/icons/linkedin.svg";
+import type { Locale } from "@/i18n/locales";
+import { t } from "@/i18n/dict";
+import { SOCIAL_GITHUB, SOCIAL_LINKEDIN, cvHref, linkAttrs } from "@/social";
+
+interface Props {
+  locale: Locale;
+  /**
+   * Centra el bento en su columna. Lo usa el footer; en el hero va pegado al
+   * título, que está alineado a la izquierda.
+   */
+  centered?: boolean;
+}
+
+const { locale, centered = false } = Astro.props;
+---
+
+<div class:list={["minibento", { centered }]}>
+  <div class="bento-row">
+    <a {...linkAttrs(SOCIAL_GITHUB)} class="sq" aria-label="GitHub">
+      <GithubIcon />
+    </a>
+    <a
+      href={cvHref(locale)}
+      download
+      class="wide"
+      data-action="cv"
+      data-label-flash={t(locale, "social.downloading")}
+      aria-live="polite">{t(locale, "social.download")}</a
+    >
+  </div>
+  <div class="bento-row">
+    <button
+      type="button"
+      class="wide"
+      data-action="email"
+      data-label-flash={t(locale, "social.copied")}
+      aria-live="polite"
+    >
+      {t(locale, "social.copyEmail")}
+    </button>
+    <a {...linkAttrs(SOCIAL_LINKEDIN)} class="sq" aria-label="LinkedIn">
+      <LinkedinIcon />
+    </a>
+  </div>
+</div>
+
+<style>
+  .minibento {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+    width: 100%;
+    max-width: 16rem;
+    font-size: clamp(0.8rem, 1.5vw, 1.1rem);
+  }
+
+  .minibento.centered {
+    margin-inline: auto;
+  }
+
+  @media (width < 835px) {
+    .minibento {
+      margin-inline: auto;
+    }
+  }
+
+  .bento-row {
+    display: grid;
+    gap: 1.2rem;
+  }
+
+  .bento-row:first-child {
+    grid-template-columns: auto 1fr;
+  }
+
+  .bento-row:last-child {
+    grid-template-columns: 1fr auto;
+  }
+
+  .minibento a,
+  .minibento button {
+    border: 0;
+    outline: 1px solid var(--glow-color);
+    color: var(--glow-color);
+    background: transparent;
+    font: inherit;
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  .sq {
+    aspect-ratio: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0.75rem;
+    padding: 0.6rem;
+  }
+
+  .sq svg {
+    width: 1.4rem;
+    height: 1.4rem;
+  }
+
+  @supports (corner-shape: squircle) {
+    .sq {
+      corner-shape: squircle;
+      border-radius: 2rem;
+    }
+
+    .wide {
+      corner-shape: squircle;
+      border-radius: 2rem;
+    }
+  }
+
+  .wide {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    border-radius: 10rem;
+    padding: 0.4rem 1.2rem;
+    font-size: 0.95rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+</style>
+
+<script>
+  import { initContactButtons } from "@/utils/actions";
+
+  initContactButtons();
+  document.addEventListener("astro:page-load", initContactButtons);
+</script>

@@ -65,16 +65,18 @@ const es = {
   "photo.alt": "Foto de Iñaki",
   "photo.swap": "Ver otra versión de la foto",
 
+  // Contactos (bento del footer y fila del hero)
+  "social.download": "Descargar CV",
+  "social.copyEmail": "Copiar email",
+  "social.copied": "¡Copiado!",
+  "social.downloading": "Descargando…",
+
   // Footer
-  "footer.download": "Descargar CV",
-  "footer.copyEmail": "Copiar email",
   "footer.rights": "Casi ningún derecho reservado.",
   "footer.madeWith": "Hecho a mano con",
   "footer.legal": "Aviso legal",
   "footer.noCookies":
     "Sin cookies ni analíticas, solo se guarda tu tema en el navegador.",
-  "footer.copied": "¡Copiado!",
-  "footer.downloading": "Descargando…",
 
   // Títulos y meta descriptions de página
   "title.home": "Portfolio de Iñaki",
@@ -162,15 +164,15 @@ const ca: Partial<Record<DictKey, string>> = {
   "controls.color": "Color",
   "photo.alt": "Fotografia d'en Iñaki",
   "photo.swap": "Veure una altra versió de la fotografia",
-  "footer.download": "Descarrega el CV",
-  "footer.copyEmail": "Copia l'email",
+  "social.download": "Descarrega el CV",
+  "social.copyEmail": "Copia l'email",
+  "social.copied": "Copiat!",
+  "social.downloading": "Descarregant…",
   "footer.rights": "Cap dret reservat gairebé.",
   "footer.madeWith": "Fet a mà amb",
   "footer.legal": "Avís legal",
   "footer.noCookies":
     "Sense cookies ni analítiques, només es desa el tema al navegador.",
-  "footer.copied": "Copiat!",
-  "footer.downloading": "Descarregant…",
   "title.home": "Portfoli d'en Iñaki",
   "meta.home":
     "Portfoli d'en Iñaki Gisbert, desenvolupador frontend amb coneixements de ciberseguridad.",
@@ -250,15 +252,15 @@ const en: Partial<Record<DictKey, string>> = {
   "controls.color": "Color",
   "photo.alt": "Photo of Iñaki",
   "photo.swap": "See another version of the photo",
-  "footer.download": "Download CV",
-  "footer.copyEmail": "Copy email",
+  "social.download": "Download CV",
+  "social.copyEmail": "Copy email",
+  "social.copied": "Copied!",
+  "social.downloading": "Downloading…",
   "footer.rights": "Almost no rights reserved.",
   "footer.madeWith": "Handcrafted with",
   "footer.legal": "Legal notice",
   "footer.noCookies":
     "No cookies or analytics, only your theme is stored in the browser.",
-  "footer.copied": "Copied!",
-  "footer.downloading": "Downloading…",
   "title.home": "Iñaki's portfolio",
   "meta.home":
     "Iñaki Gisbert's portfolio — frontend developer with a cybersecurity background.",

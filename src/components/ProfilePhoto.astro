@@ -16,8 +16,7 @@ const images = files.map((f) => ({
 // DOM order is paint order: last child renders on top. Reversed so
 // the original (1) starts on top with no JS, and prepending the
 // flown card keeps the next one on top: 1 -> 2 -> ... -> N -> 1.
-const ordered =
-  images.length > 1 ? [...images].reverse() : images;
+const ordered = images.length > 1 ? [...images].reverse() : images;
 ---
 
 {
@@ -48,7 +47,7 @@ const ordered =
     box-shadow: 0 0 20px var(--glow-color-50);
     cursor: pointer;
     overflow: hidden;
-    animation: show-photo 0.6s ease-in-out 1s both;
+    /* animation: show-photo 0.6s ease-in-out 1s both; */
   }
 
   .photo-deck img {

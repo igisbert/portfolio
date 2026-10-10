@@ -1,0 +1,114 @@
+---
+import GithubIcon from "@/components/icons/github.svg";
+import LinkedinIcon from "@/components/icons/linkedin.svg";
+import MailCopyIcon from "@/components/icons/mail-copy.svg";
+import CvDownloadIcon from "@/components/icons/file-cv-download.svg";
+import type { Locale } from "@/i18n/locales";
+import { t } from "@/i18n/dict";
+import { SOCIAL_GITHUB, SOCIAL_LINKEDIN, cvHref, linkAttrs } from "@/social";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+---
+
+<div class="socials">
+  <a {...linkAttrs(SOCIAL_GITHUB)} class="sq" aria-label="GitHub">
+    <GithubIcon />
+  </a>
+  <a {...linkAttrs(SOCIAL_LINKEDIN)} class="sq" aria-label="LinkedIn">
+    <LinkedinIcon />
+  </a>
+  <button
+    type="button"
+    class="sq sq-lg"
+    data-action="email"
+    aria-label={t(locale, "social.copyEmail")}
+  >
+    <MailCopyIcon />
+  </button>
+  <a
+    href={cvHref(locale)}
+    download
+    class="sq sq-lg"
+    data-action="cv"
+    aria-label={t(locale, "social.download")}
+  >
+    <CvDownloadIcon />
+  </a>
+</div>
+
+<style>
+  .socials {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    /* `stretch` (el default de flex) fija la altura de todos los hijos a la de
+       la línea y anula `aspect-ratio`. Con `center` manda el ratio. */
+    align-items: center;
+  }
+
+  .sq {
+    /* El ancho tiene que ser explícito: `aspect-ratio` deriva la altura de un
+       ancho, y si el ancho sale del contenido cada botón mide lo que mida su
+       icono. Al forzar `inline-size` el ratio puede trabajar. */
+    inline-size: 3rem;
+    aspect-ratio: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 0;
+    outline: 1px solid var(--glow-color);
+    border-radius: 0.75rem;
+    padding: 0.6rem;
+    color: var(--glow-color);
+    background: transparent;
+    font: inherit;
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  /* `box-sizing: border-box` es global, así que el icono cae dentro del
+     `inline-size` de arriba. Sin esto el SVG usaría su tamaño intrínseco
+     (24×24) y desbordaría la caja. */
+  .sq > * {
+    width: 1.4rem;
+    height: 1.4rem;
+    display: block;
+  }
+
+  /* Los iconos de Tabler son trazos con aire dentro del viewBox, así que a igual
+     tamaño que los logotipos macizos de GitHub y LinkedIn se leen más
+     pequeños. Se les da un cuerpo extra para compensar. */
+  .sq.sq-lg > * {
+    width: 1.6rem;
+    height: 1.6rem;
+  }
+
+  @supports (corner-shape: squircle) {
+    .sq {
+      corner-shape: squircle;
+      border-radius: 2rem;
+    }
+  }
+
+  @keyframes sq-pulse {
+    50% {
+      box-shadow: 0 0 12px var(--glow-color-50);
+      outline-color: var(--glow-color);
+    }
+  }
+
+  .is-flashing {
+    animation: sq-pulse 0.4s ease-in-out 3;
+  }
+</style>
+
+<script>
+  import { initContactButtons } from "@/utils/actions";
+
+  initContactButtons();
+  document.addEventListener("astro:page-load", initContactButtons);
+</script>

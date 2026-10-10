@@ -1,7 +1,8 @@
 ---
 import ProfilePhoto from "@/components/ProfilePhoto.astro";
+import PresentationSocials from "@/components/sections/PresentationSocials.astro";
 import { toLocale } from "@/i18n/locales";
-import { t, sourceLang } from "@/i18n/dict";
+import { t } from "@/i18n/dict";
 
 const locale = toLocale(Astro.currentLocale);
 ---
@@ -11,12 +12,9 @@ const locale = toLocale(Astro.currentLocale);
     <div class="main-content">
       <h2>{t(locale, "home.hello")}</h2>
       <h1>{t(locale, "home.role")}</h1>
-      <p lang={sourceLang(locale)}>
-        Lorem ipsum dolor sit amet consectetur adipisicing elit. Obcaecati
-        commodi, repudiandae suscipit debitis dolor quod doloremque inventore
-        dolores non, ipsum, ratione consequatur blanditiis praesentium pariatur!
-        Facere incidunt ducimus aliquam libero?
-      </p>
+      <div class="socials-slot">
+        <PresentationSocials locale={locale} />
+      </div>
     </div>
     <aside>
       <ProfilePhoto />
@@ -65,6 +63,10 @@ const locale = toLocale(Astro.currentLocale);
     margin: 0 0 1rem 0;
   }
 
+  aside {
+    animation: show-text 0.6s ease-in-out 1s both;
+  }
+
   h1 {
     max-width: 40ch;
     font-size: clamp(2rem, 3.5vw, 4rem);
@@ -79,7 +81,10 @@ const locale = toLocale(Astro.currentLocale);
     margin: 0 0 1rem 0;
   }
 
-  p {
+  /* The buttons live in PresentationSocials.astro. Only placement and animation
+     live here, since a component's scoped styles do not leak to its parent. */
+  .socials-slot {
+    margin-top: 1.5rem;
     animation: show-text 0.6s ease-in-out 0.75s both;
   }
 
