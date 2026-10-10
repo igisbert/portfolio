@@ -19,7 +19,12 @@ const locale = toLocale(Astro.currentLocale);
   <section class="grid">
     {
       cssDraws.map((draw) => (
-        <CssDrawCard link={draw.link} name={draw.name} img={draw.img} />
+        <CssDrawCard
+          link={draw.link}
+          name={draw.name}
+          img={draw.img}
+          description={draw.description}
+        />
       ))
     }
   </section>

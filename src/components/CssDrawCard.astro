@@ -7,9 +7,10 @@ interface Props {
   link: string;
   name: string;
   img: string;
+  description: string;
 }
 
-const { link, name, img } = Astro.props;
+const { link, name, img, description } = Astro.props;
 
 const locale = toLocale(Astro.currentLocale);
 ---
@@ -24,11 +25,7 @@ const locale = toLocale(Astro.currentLocale);
   </div>
   <div class="draw-info">
     <h2>{name}</h2>
-    <p lang={sourceLang(locale)}>
-      Lorem ipsum dolor sit amet consectetur adipisicing elit. Et quas, error
-      commodi at unde doloribus ea obcaecati repellat. Nostrum, magnam dolor!
-      Sequi deserunt possimus, rem eveniet quasi nisi voluptates animi.
-    </p>
+    <p lang={sourceLang(locale)}>{description}</p>
   </div>
   <footer>
     <div class="button-container">
@@ -46,7 +43,6 @@ const locale = toLocale(Astro.currentLocale);
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: center;
     background-color: var(--primary-color);
     border-radius: var(--card-border-radius);
     box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
@@ -55,7 +51,6 @@ const locale = toLocale(Astro.currentLocale);
 
   .img-container {
     width: 100%;
-    height: 100%;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -81,16 +76,19 @@ const locale = toLocale(Astro.currentLocale);
 
   .draw-info {
     margin-top: 1rem;
+    width: 100%;
   }
 
   .draw-info h2 {
     color: var(--glow-color);
     font-size: 1.5rem;
     margin: 1rem 0 0 0;
+    text-align: center;
   }
 
   .draw-info p {
     margin: 1rem 0 0 0;
+    text-align: center;
   }
 
   a {
@@ -101,7 +99,11 @@ const locale = toLocale(Astro.currentLocale);
   }
 
   footer {
-    margin-top: 2rem;
+    /* La holgura que deja la grid al estirar las tarjetas se la come el pie
+       en vez de repartirse con justify-content, que movía la imagen según
+       los caracteres de cada descripción. Mismo patrón que ProjectCard. */
+    margin-top: auto;
+    padding-top: 2rem;
   }
 
   .button-container {

@@ -50,7 +50,7 @@ export const tools = [
   {
     id: "android",
     name: "Android",
-    blurb: "Sistema móvil para probar apps y pentesting en marcha.",
+    blurb: "Sistema móvil de día a día, con Termux por si hace falta",
     icon: "android",
     categories: ["sistema-operativo"],
   },
@@ -161,7 +161,7 @@ export const tools = [
     name: "ComfyUI",
     blurb: "Flujos visuales por nodos para generar imagen con IA.",
     icon: "comfyui",
-    categories: ["ia", "imagen"],
+    categories: ["ia", "imagen", "video"],
   },
   {
     id: "ollama",

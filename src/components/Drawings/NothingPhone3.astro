@@ -31,194 +31,191 @@ const matrix = [
   [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
 ];
 ---
-  <div class="phone">
-    <div class="back-panel">
-      <div class="top-section horizontal-gradient">
-        <div class="telephoto-container">
-          <div class="telephoto-container-fake-gradient horizontal-gradient">
-          </div>
-          <div class="screw telephoto-container-screw"></div>
-          <div class="telephoto-module">
-            <div class="telephoto">
-              <div class="telephoto-lens-frame">
-                <div class="telephoto-lens">
-                  <div class="telephoto-lens-glow"></div>
-                </div>
-              </div>
-            </div>
-          </div>
+
+<div class="phone">
+  <div class="back-panel">
+    <div class="top-section horizontal-gradient">
+      <div class="telephoto-container">
+        <div class="telephoto-container-fake-gradient horizontal-gradient">
         </div>
-        <div class="flash-container">
-          <div class="screw flash-container-screw"></div>
-          <div class="flash-module">
-            <div class="flash"></div>
-            <div class="bottom-arc"></div>
-          </div>
-        </div>
-        <div class="dot-matrix-container">
-          <div class="screw dot-matrix-screw"></div>
-          <div class="dot-matrix">
-            {
-              Array.from({ length: matrix.flat().length }, (_, index) =>
-                matrix.flat()[index] === 1 ? (
-                  <div class="led-off" data-led="on" />
-                ) : (
-                  <div class="led-off" data-led="off" />
-                ),
-              )
-            }
-          </div>
-        </div>
-      </div>
-      <div class="middle-section">
-        <div class="main-camera">
-          <div class="camera">
-            <div class="middle-camera">
-              <div class="camera-lens"></div>
-            </div>
-          </div>
-        </div>
-        <div class="ultrawide">
-          <div class="camera">
-            <div class="middle-camera">
-              <div class="camera-lens"></div>
-            </div>
-          </div>
-          <div class="red-led"></div>
-        </div>
-        <div class="coil">
-          <div class="half-coil"></div>
-          <div class="coil-top-right-item">
-            <div class="coil-top-right-item-square"></div>
-          </div>
-        </div>
-        <div class="left-square">
-          <div class="left-square-random-thing horizontal-gradient"></div>
-          <div class="left-square-random-thing-fake-border"></div>
-        </div>
-        <div class="right-square"></div>
-      </div>
-      <div class="dot-matrix-button-section">
-        <div class="dot-matrix-button-section-left"></div>
-        <div class="dot-matrix-button-section-center"></div>
-        <div class="dot-matrix-button-section-right">
-          <div class="dot-matrix-button-section-right-container">
-            <button class="dot-matrix-button"></button>
-            <div class="dot-matrix-button-section-right-container-hole"></div>
-            <div class="dot-matrix-button-section-right-container-footer">
-              <div
-                class="dot-matrix-button-section-right-container-footer-circle"
-              >
-              </div>
-            </div>
-            <div class="dot-matrix-button-section-right-container-tab"></div>
-          </div>
-        </div>
-      </div>
-      <div class="nothing-section">
-        <div class="nothing-section-left"></div>
-        <div class="nothing-section-center"></div>
-        <div class="nothing-section-right"></div>
-      </div>
-      <div class="dot-letters-section">
-        <div class="dot-letters-section-left">
-          <p class="nothing-brand-logo">Nothing</p>
-        </div>
-        <div class="dot-letters-section-center">
-          <div class="dot-letters-section-center-top"></div>
-          <div class="dot-letters-section-center-bottom">
-            <div class="dot-letters-section-center-bottom-holes-container">
-              <div
-                class="dot-letters-section-center-bottom-holes-container-hole"
-              >
-              </div>
-              <div
-                class="dot-letters-section-center-bottom-holes-container-hole"
-              >
-              </div>
-            </div>
-            <div class="dot-letters-section-center-bottom-right-corner"></div>
-            <div class="dot-letters-section-center-bottom-tab">
-              <div class="dot-letters-section-center-bottom-tab-oval"></div>
-            </div>
-          </div>
-        </div>
-        <div class="dot-letters-section-right"></div>
-      </div>
-      <div class="bottom-section">
-        <div class="bottom-section-left">
-          <div class="screw bottom-section-left-screw"></div>
-        </div>
-        <div class="bottom-section-center">
-          <div class="bottom-section-center-usb horizontal-gradient">
-            <div class="screw bottom-section-center-usb-screw"></div>
-            <div class="bottom-section-center-usb-screw-container">
-              <div class="screw"></div>
-            </div>
-          </div>
-        </div>
-        <div class="bottom-section-right">
-          <div class="bottom-section-right-item">
-            <div class="bottom-section-right-item-white-square"></div>
-            <div class="bottom-section-right-item-logos">
-              <img
-                class="bottom-section-right-item-logos-img"
-                src="/dibujos-css/nothing-phone-3/CE.png"
-                alt="CE Logo"
-              />
-              <img
-                class="bottom-section-right-item-logos-img"
-                src="/dibujos-css/nothing-phone-3/WEEE.png"
-                alt="WEEE Logo"
-              />
-              <div class="bottom-section-right-item-logos-text-container">
-                <p class="bottom-section-right-item-logos-text">phone (3)</p>
-                <p class="bottom-section-right-item-logos-text">Model: A024</p>
-                <p class="bottom-section-right-item-logos-text">
-                  NOTHING TECHNOLOGY LIMITED
-                </p>
-                <p class="bottom-section-right-item-logos-text">
-                  LONDON, ENGLAND
-                </p>
+        <div class="screw telephoto-container-screw"></div>
+        <div class="telephoto-module">
+          <div class="telephoto">
+            <div class="telephoto-lens-frame">
+              <div class="telephoto-lens">
+                <div class="telephoto-lens-glow"></div>
               </div>
             </div>
           </div>
         </div>
       </div>
+      <div class="flash-container">
+        <div class="screw flash-container-screw"></div>
+        <div class="flash-module">
+          <div class="flash"></div>
+          <div class="bottom-arc"></div>
+        </div>
+      </div>
+      <div class="dot-matrix-container">
+        <div class="screw dot-matrix-screw"></div>
+        <div class="dot-matrix">
+          {
+            Array.from({ length: matrix.flat().length }, (_, index) =>
+              matrix.flat()[index] === 1 ? (
+                <div class="led-off" data-led="on" />
+              ) : (
+                <div class="led-off" data-led="off" />
+              ),
+            )
+          }
+        </div>
+      </div>
     </div>
-    <div class="volume-buttons">
-      <div class="volume-button"></div>
-      <div class="volume-button"></div>
+    <div class="middle-section">
+      <div class="main-camera">
+        <div class="camera">
+          <div class="middle-camera">
+            <div class="camera-lens"></div>
+          </div>
+        </div>
+      </div>
+      <div class="ultrawide">
+        <div class="camera">
+          <div class="middle-camera">
+            <div class="camera-lens"></div>
+          </div>
+        </div>
+        <div class="red-led"></div>
+      </div>
+      <div class="coil">
+        <div class="half-coil"></div>
+        <div class="coil-top-right-item">
+          <div class="coil-top-right-item-square"></div>
+        </div>
+      </div>
+      <div class="left-square">
+        <div class="left-square-random-thing horizontal-gradient"></div>
+        <div class="left-square-random-thing-fake-border"></div>
+      </div>
+      <div class="right-square"></div>
     </div>
-    <div class="power-button-and-essential-key">
-      <div class="power-button"></div>
-      <div class="essential-key"></div>
+    <div class="dot-matrix-button-section">
+      <div class="dot-matrix-button-section-left"></div>
+      <div class="dot-matrix-button-section-center"></div>
+      <div class="dot-matrix-button-section-right">
+        <div class="dot-matrix-button-section-right-container">
+          <button class="dot-matrix-button"></button>
+          <div class="dot-matrix-button-section-right-container-hole"></div>
+          <div class="dot-matrix-button-section-right-container-footer">
+            <div
+              class="dot-matrix-button-section-right-container-footer-circle"
+            >
+            </div>
+          </div>
+          <div class="dot-matrix-button-section-right-container-tab"></div>
+        </div>
+      </div>
     </div>
-    <div class="modem-top-holes">
-      <div class="modem-top-holes-1"></div>
-      <div class="modem-top-holes-2"></div>
+    <div class="nothing-section">
+      <div class="nothing-section-left"></div>
+      <div class="nothing-section-center"></div>
+      <div class="nothing-section-right"></div>
     </div>
-    <div class="modem-bottom-holes">
-      <div class="modem-bottom-holes-1"></div>
-      <div class="modem-bottom-holes-2"></div>
+    <div class="dot-letters-section">
+      <div class="dot-letters-section-left">
+        <p class="nothing-brand-logo">Nothing</p>
+      </div>
+      <div class="dot-letters-section-center">
+        <div class="dot-letters-section-center-top"></div>
+        <div class="dot-letters-section-center-bottom">
+          <div class="dot-letters-section-center-bottom-holes-container">
+            <div class="dot-letters-section-center-bottom-holes-container-hole">
+            </div>
+            <div class="dot-letters-section-center-bottom-holes-container-hole">
+            </div>
+          </div>
+          <div class="dot-letters-section-center-bottom-right-corner"></div>
+          <div class="dot-letters-section-center-bottom-tab">
+            <div class="dot-letters-section-center-bottom-tab-oval"></div>
+          </div>
+        </div>
+      </div>
+      <div class="dot-letters-section-right"></div>
     </div>
-    <div class="modem-left-holes">
-      <div class="modem-left-holes-1"></div>
-      <div class="modem-left-holes-2"></div>
-      <div class="modem-left-holes-3"></div>
-    </div>
-    <div class="modem-right-holes">
-      <div class="modem-right-holes-1"></div>
-      <div class="modem-right-holes-2"></div>
+    <div class="bottom-section">
+      <div class="bottom-section-left">
+        <div class="screw bottom-section-left-screw"></div>
+      </div>
+      <div class="bottom-section-center">
+        <div class="bottom-section-center-usb horizontal-gradient">
+          <div class="screw bottom-section-center-usb-screw"></div>
+          <div class="bottom-section-center-usb-screw-container">
+            <div class="screw"></div>
+          </div>
+        </div>
+      </div>
+      <div class="bottom-section-right">
+        <div class="bottom-section-right-item">
+          <div class="bottom-section-right-item-white-square"></div>
+          <div class="bottom-section-right-item-logos">
+            <img
+              class="bottom-section-right-item-logos-img"
+              src="/dibujos-css/nothing-phone-3/CE.png"
+              alt="CE Logo"
+            />
+            <img
+              class="bottom-section-right-item-logos-img"
+              src="/dibujos-css/nothing-phone-3/WEEE.png"
+              alt="WEEE Logo"
+            />
+            <div class="bottom-section-right-item-logos-text-container">
+              <p class="bottom-section-right-item-logos-text">phone (3)</p>
+              <p class="bottom-section-right-item-logos-text">Model: A024</p>
+              <p class="bottom-section-right-item-logos-text">
+                NOTHING TECHNOLOGY LIMITED
+              </p>
+              <p class="bottom-section-right-item-logos-text">
+                LONDON, ENGLAND
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
-
-  <DrawControls type="nothing-phone" />
-
-  <div class="message">
-    <img src="/dibujos-css/nothing-phone-3/arrow.svg" alt="" aria-hidden="true" />
-    <p>{t(locale, "draw.nothing.click")}</p>
+  <div class="volume-buttons">
+    <div class="volume-button"></div>
+    <div class="volume-button"></div>
   </div>
+  <div class="power-button-and-essential-key">
+    <div class="power-button"></div>
+    <div class="essential-key"></div>
+  </div>
+  <div class="modem-top-holes">
+    <div class="modem-top-holes-1"></div>
+    <div class="modem-top-holes-2"></div>
+  </div>
+  <div class="modem-bottom-holes">
+    <div class="modem-bottom-holes-1"></div>
+    <div class="modem-bottom-holes-2"></div>
+  </div>
+  <div class="modem-left-holes">
+    <div class="modem-left-holes-1"></div>
+    <div class="modem-left-holes-2"></div>
+    <div class="modem-left-holes-3"></div>
+  </div>
+  <div class="modem-right-holes">
+    <div class="modem-right-holes-1"></div>
+    <div class="modem-right-holes-2"></div>
+  </div>
+</div>
+
+<DrawControls type="nothing-phone" />
+
+<div class="message">
+  <img src="/dibujos-css/nothing-phone-3/arrow.svg" alt="" aria-hidden="true" />
+  <p>{t(locale, "draw.nothing.click")}</p>
+</div>
 
 <style>
   @font-face {
@@ -1034,7 +1031,7 @@ const matrix = [
     outline-offset: -7px;
     position: relative;
     z-index: 10;
-    background: radial-gradient(
+    /* background: radial-gradient(
       circle,
       var(--gradient-light-gray) 0%,
       var(--gradient-light-gray) 1%,
@@ -1236,6 +1233,12 @@ const matrix = [
       var(--gradient-light-gray) 99%,
       var(--gradient-dark-gray) 99%,
       var(--gradient-dark-gray) 100%
+    ); */
+
+    background: repeating-radial-gradient(
+      circle,
+      var(--gradient-light-gray) 0 1%,
+      var(--gradient-dark-gray) 1% 2%
     );
 
     &::after {
