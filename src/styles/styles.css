@@ -112,7 +112,7 @@ body {
   color: var(--text-color);
 }
 
-body.light {
+html.light {
   --background-color: #b49ded;
   --text-color: #101010;
   --primary-color: #dfdfdf;

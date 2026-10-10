@@ -52,9 +52,15 @@ const locale = toLocale(Astro.currentLocale);
     }
   }
 
+  /* `opacity: 0.9` crea un contexto de apilamiento, igual que el de la foto en
+     el `aside`. Sin esto los dos se pintan en orden del DOM y el aside queda
+     encima, y el tooltip del botón no puede salir por delante por mucho
+     `z-index` que lleve: quedaría atrapado dentro de este contexto. */
   .main-content {
     max-width: 80ch;
     opacity: 0.9;
+    position: relative;
+    z-index: 10;
   }
 
   h2 {

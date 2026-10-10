@@ -34,11 +34,13 @@ import SunIcon from "@/components/icons/SunIcon.astro";
     // Comprueba si el elemento clicado (o uno de sus padres) es el botón del tema.
     if (!(e.target as HTMLElement).closest("#toggle-theme")) return;
 
+// La clase vive en <html>, no en <body>: es lo que escribe el script
+    // anti-flash de BaseHead.astro, y tienen que tocar el mismo elemento.
     const toggleTheme = () => {
-      document.body.classList.toggle("light");
+      document.documentElement.classList.toggle("light");
       localStorage.setItem(
         "theme",
-        document.body.classList.contains("light") ? "light" : "dark"
+        document.documentElement.classList.contains("light") ? "light" : "dark",
       );
     };
 

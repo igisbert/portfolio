@@ -35,13 +35,21 @@ const alternates = LOCALES.map((code) => ({
 ---
 
 <meta charset="UTF-8" />
-<script>
+<script is:inline>
+  // `is:inline` a propósito: un script normal de Astro se emite como
+  // type="module", y todo módulo está diferido por especificación, así que se
+  // ejecutaría DESPUÉS del primer pintado y se vería el tema oscuro un
+  // instante. Como script clásico corre en síncrono al parsear el head.
+  // Mismo motivo por el que el script del 404 va con is:inline.
+  //
+  // La clase va en <html> y no en <body> porque al ejecutarse dentro del head
+  // el body todavía no existe (document.body es null) y classList reventaría.
+  // <html>, en cambio, ya está creado mientras se parsea el head.
   const applyTheme = () => {
-    if (localStorage.getItem("theme") === "light") {
-      document.body.classList.add("light");
-    } else {
-      document.body.classList.remove("light");
-    }
+    document.documentElement.classList.toggle(
+      "light",
+      localStorage.getItem("theme") === "light",
+    );
   };
   applyTheme();
   document.addEventListener("astro:after-swap", applyTheme);

@@ -3,7 +3,7 @@ import GithubIcon from "@/components/icons/github.svg";
 import LinkedinIcon from "@/components/icons/linkedin.svg";
 import type { Locale } from "@/i18n/locales";
 import { t } from "@/i18n/dict";
-import { SOCIAL_GITHUB, SOCIAL_LINKEDIN, cvHref, linkAttrs } from "@/social";
+import { cvHref } from "@/social";
 
 interface Props {
   locale: Locale;
@@ -19,8 +19,8 @@ const { locale, centered = false } = Astro.props;
 
 <div class:list={["minibento", { centered }]}>
   <div class="bento-row">
-    <a {...linkAttrs(SOCIAL_GITHUB)} class="sq" aria-label="GitHub">
-      <GithubIcon />
+    <a href="#" class="sq" data-placeholder aria-label="GitHub">
+      <GithubIcon aria-hidden="true" />
     </a>
     <a
       href={cvHref(locale)}
@@ -41,8 +41,8 @@ const { locale, centered = false } = Astro.props;
     >
       {t(locale, "social.copyEmail")}
     </button>
-    <a {...linkAttrs(SOCIAL_LINKEDIN)} class="sq" aria-label="LinkedIn">
-      <LinkedinIcon />
+    <a href="#" class="sq" data-placeholder aria-label="LinkedIn">
+      <LinkedinIcon aria-hidden="true" />
     </a>
   </div>
 </div>

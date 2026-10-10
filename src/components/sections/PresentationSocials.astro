@@ -5,7 +5,7 @@ import MailCopyIcon from "@/components/icons/mail-copy.svg";
 import CvDownloadIcon from "@/components/icons/file-cv-download.svg";
 import type { Locale } from "@/i18n/locales";
 import { t } from "@/i18n/dict";
-import { SOCIAL_GITHUB, SOCIAL_LINKEDIN, cvHref, linkAttrs } from "@/social";
+import { cvHref } from "@/social";
 
 interface Props {
   locale: Locale;
@@ -15,11 +15,11 @@ const { locale } = Astro.props;
 ---
 
 <div class="socials">
-  <a {...linkAttrs(SOCIAL_GITHUB)} class="sq" aria-label="GitHub">
-    <GithubIcon />
+  <a href="#" class="sq" data-placeholder aria-label="GitHub">
+    <GithubIcon aria-hidden="true" />
   </a>
-  <a {...linkAttrs(SOCIAL_LINKEDIN)} class="sq" aria-label="LinkedIn">
-    <LinkedinIcon />
+  <a href="#" class="sq" data-placeholder aria-label="LinkedIn">
+    <LinkedinIcon aria-hidden="true" />
   </a>
   <button
     type="button"
@@ -27,7 +27,7 @@ const { locale } = Astro.props;
     data-action="email"
     aria-label={t(locale, "social.copyEmail")}
   >
-    <MailCopyIcon />
+    <MailCopyIcon aria-hidden="true" />
   </button>
   <a
     href={cvHref(locale)}
@@ -36,7 +36,7 @@ const { locale } = Astro.props;
     data-action="cv"
     aria-label={t(locale, "social.download")}
   >
-    <CvDownloadIcon />
+    <CvDownloadIcon aria-hidden="true" />
   </a>
 </div>
 
@@ -56,6 +56,7 @@ const { locale } = Astro.props;
        icono. Al forzar `inline-size` el ratio puede trabajar. */
     inline-size: 3rem;
     aspect-ratio: 1;
+    position: relative;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -85,6 +86,42 @@ const { locale } = Astro.props;
   .sq.sq-lg > * {
     width: 1.6rem;
     height: 1.6rem;
+  }
+
+  /* El nombre del botón ya está en `aria-label`, así que el tooltip se pinta
+     con `attr()` y no hace falta repetir el texto ni traducirlo otra vez.
+     `:focus-visible` lo hace aparecer también con teclado.
+
+     Solo con `(hover: hover)`: en táctil no hay puntero real, y al tocar el
+     botón de copiar se queda el foco puesto y el tooltip se quedaba pegado
+     ahí después de copiar. Sin hover no hay tooltip. */
+  @media (hover: hover) {
+    .sq::after {
+      content: attr(aria-label);
+      position: absolute;
+      top: calc(100% + 0.5rem);
+      left: 50%;
+      translate: -50% 0;
+      padding: 0.25rem 0.6rem;
+      border: 1px solid var(--glow-color-50);
+      border-radius: 0.5rem;
+      background: var(--primary-color);
+      color: var(--glow-color);
+      font-size: 0.75rem;
+      line-height: 1.4;
+      white-space: nowrap;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.15s ease;
+      pointer-events: none;
+      z-index: 10;
+    }
+
+    .sq:hover::after,
+    .sq:focus-visible::after {
+      opacity: 1;
+      visibility: visible;
+    }
   }
 
   @supports (corner-shape: squircle) {
