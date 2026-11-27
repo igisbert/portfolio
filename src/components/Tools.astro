@@ -1,5 +1,5 @@
 ---
-import { tools } from "@/data/tools";
+import { tools, categories } from "@/data/tools";
 import Tool from "./Tool.astro";
 import Switch from "./Switch.astro";
 import ToolsBackdrop from "./ToolsBackdrop.astro";
@@ -7,6 +7,73 @@ import { toLocale } from "@/i18n/locales";
 import { t } from "@/i18n/dict";
 
 const locale = toLocale(Astro.currentLocale);
+
+// Page-level sections. Granular categories (tools.js) describe a single
+// tool; these groups only decide how the page is laid out.
+const mainCategories = {
+  "sistema-operativo": "Sistema Operativo",
+  ia: "Inteligencia Artificial",
+  desarrollo: "Desarrollo",
+  seguridad: "Ciberseguridad",
+  otros: "Otros",
+} as const;
+
+type GroupId = keyof typeof mainCategories;
+
+// Total over the granular categories: a new category without a group here
+// fails `astro check` instead of silently landing in "Otros".
+const categoryGroup: Record<keyof typeof categories, GroupId> = {
+  "sistema-operativo": "sistema-operativo",
+  hardware: "sistema-operativo",
+  ia: "ia",
+  "llm-local": "ia",
+  imagen: "ia",
+  voz: "ia",
+  "agentes-ia": "ia",
+  video: "ia",
+  seguridad: "seguridad",
+  pentesting: "seguridad",
+  "fuerza-bruta": "seguridad",
+  escaneo: "seguridad",
+  fuzzing: "seguridad",
+  explotacion: "seguridad",
+  redes: "seguridad",
+  wifi: "seguridad",
+  osint: "seguridad",
+  diccionarios: "seguridad",
+  reversing: "seguridad",
+  desarrollo: "desarrollo",
+  editor: "desarrollo",
+  ade: "desarrollo",
+  terminal: "desarrollo",
+  automatizacion: "desarrollo",
+  monitorizacion: "desarrollo",
+  navegadores: "desarrollo",
+  productividad: "otros",
+  notas: "otros",
+};
+
+// The first category is the primary one (see tools.js). Tools with no
+// known category fall back to "otros".
+function primaryGroup(tool: (typeof tools)[number]): GroupId {
+  const [primary] = tool.categories;
+  return (categoryGroup as Record<string, GroupId>)[primary] ?? "otros";
+}
+
+const collator = new Intl.Collator(locale, {
+  sensitivity: "base",
+  numeric: true,
+});
+
+const groups = (Object.keys(mainCategories) as GroupId[])
+  .map((id) => ({
+    id,
+    label: mainCategories[id],
+    tools: tools
+      .filter((tool) => primaryGroup(tool) === id)
+      .sort((a, b) => collator.compare(a.name, b.name)),
+  }))
+  .filter((group) => group.tools.length > 0);
 ---
 
 <section id="tools">
@@ -19,18 +86,23 @@ const locale = toLocale(Astro.currentLocale);
   </header>
   <div class="tools-container">
     <ToolsBackdrop />
-    {
-      tools.map((tool) => (
-        <Tool
-          id={tool.id}
-          name={tool.name}
-          icon={tool.icon}
-          invert={tool.invert}
-          categories={tool.categories}
-          blurb={tool.blurb}
-        />
-      ))
-    }
+    {groups.map(({ id, label, tools: categoryTools }) => (
+      <section class="category-section" data-category={id}>
+        <h4 class="category-title">{label}</h4>
+        <div class="category-tools">
+          {categoryTools.map((tool) => (
+            <Tool
+              id={tool.id}
+              name={tool.name}
+              icon={tool.icon}
+              invert={tool.invert}
+              categories={tool.categories}
+              blurb={tool.blurb}
+            />
+          ))}
+        </div>
+      </section>
+    ))}
   </div>
 </section>
 
@@ -66,11 +138,37 @@ const locale = toLocale(Astro.currentLocale);
 
   .tools-container {
     display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 1.5rem;
+    flex-direction: column;
+    gap: 2.5rem;
     position: relative;
     z-index: 1;
+  }
+
+  .category-section {
+    width: 100%;
+  }
+
+  .category-title {
+    margin: 0 0 1rem;
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--glow-color);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    border-bottom: 1px solid var(--glow-color-30);
+    padding-bottom: 0.5rem;
+  }
+
+  .category-tools {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+  }
+
+  @media (width < 835px) {
+    .category-tools {
+      gap: 1rem;
+    }
   }
 </style>
 

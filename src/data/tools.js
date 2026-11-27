@@ -2,6 +2,9 @@
 // Tools reference these ids in their `categories` array,
 // so a tool can live in several categories at once
 // (e.g. Voicebox is both AI and text-to-speech).
+//
+// The first id in `categories` is the primary one: Tools.astro uses it to
+// decide which page section the tool belongs to. Keep it first when reordering.
 export const categories = {
   "sistema-operativo": "Sistema Operativo",
   seguridad: "Ciberseguridad",
@@ -17,6 +20,7 @@ export const categories = {
   voz: "Voz y audio",
   desarrollo: "Desarrollo",
   editor: "Editores e IDEs",
+  ade: "ADEs",
   terminal: "Terminal",
   hardware: "Hardware",
   automatizacion: "Automatización",
@@ -48,6 +52,13 @@ export const tools = [
     categories: ["sistema-operativo"],
   },
   {
+    id: "wsl2",
+    name: "WSL2",
+    blurb: "Windows Subsystem for Linux, para tener Linux dentro de Windows.",
+    icon: "wsl2",
+    categories: ["sistema-operativo"],
+  },
+  {
     id: "android",
     name: "Android",
     blurb: "Sistema móvil de día a día, con Termux por si hace falta",
@@ -75,6 +86,13 @@ export const tools = [
     name: "Vivaldi",
     blurb: "Navegador europeo con AdBlock y modo oscuro integrados.",
     icon: "vivaldi",
+    categories: ["navegadores"],
+  },
+  {
+    id: "firefox",
+    name: "Firefox",
+    blurb: "Navegador de código abierto con una gran cantidad de extensiones.",
+    icon: "firefox",
     categories: ["navegadores"],
   },
   {
@@ -360,5 +378,21 @@ export const tools = [
     blurb: "Crawler rápido para mapear la superficie web.",
     icon: "katana",
     categories: ["seguridad", "pentesting", "escaneo"],
+  },
+  {
+    id: "orca",
+    name: "Orca",
+    blurb:
+      "Orquestador de agentes de código en paralelo, cada uno en su worktree de git.",
+    icon: "orca",
+    invert: true,
+    categories: ["ade", "desarrollo", "ia"],
+  },
+  {
+    id: "t3code",
+    name: "T3 Code",
+    blurb: "Interfaz unificada para controlar tus agentes de código.",
+    icon: "t3code",
+    categories: ["ade", "desarrollo", "ia"],
   },
 ];

@@ -65,6 +65,17 @@ export const projects = [
     hasWebBase: true,
   },
   {
+    name: "lowvram",
+    categories: ["ia"],
+    url: "https://lowvram.pages.dev",
+    description: `Página web para mostrar qué se puede hacer y qué no utilizando modelos de Inteligencia Artificial de pesos abiertos con una tarjeta gráfica con 8 GB de VRAM. Se muestra el uso de LLM, modelos de difusión, modelos de audio, modelos de vídeo, modelos de embeddings y más. `,
+    repository: "https://github.com/igisbert/lowvram",
+    image: "lowvram",
+    hoverInset: "8% 30% -58% 39%",
+    tech: "Astro, Typescript",
+    hasWebBase: true,
+  },
+  {
     name: "Meowmory",
     categories: ["juegos"],
     url: "https://meowmory.pages.dev",
