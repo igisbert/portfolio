@@ -12,13 +12,13 @@
     "tools:sprite": "node scripts/build-tools-sprite.mjs"
   },
   "dependencies": {
-    "@astrojs/sitemap": "^3.7.4",
+    "@astrojs/sitemap": "^3.7.6",
     "@fontsource-variable/hepta-slab": "^5.2.8",
     "@fontsource/ubuntu": "^5.0.13",
-    "astro": "^7.3.1"
+    "astro": "^7.4.13"
   },
   "devDependencies": {
-    "@astrojs/check": "^0.9.10",
+    "@astrojs/check": "^0.9.12",
     "@types/node": "^26.6.3",
     "typescript": "^6.0.3"
   }
