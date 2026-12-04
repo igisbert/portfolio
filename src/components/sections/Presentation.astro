@@ -1,5 +1,6 @@
 ---
 import ProfilePhoto from "@/components/ProfilePhoto.astro";
+import PhotoCreditToast from "@/components/PhotoCreditToast.astro";
 import PresentationSocials from "@/components/sections/PresentationSocials.astro";
 import { toLocale } from "@/i18n/locales";
 import { t } from "@/i18n/dict";
@@ -20,6 +21,7 @@ const locale = toLocale(Astro.currentLocale);
       <ProfilePhoto />
     </aside>
   </div>
+  <PhotoCreditToast />
 </section>
 
 <style>
@@ -70,6 +72,11 @@ const locale = toLocale(Astro.currentLocale);
   }
 
   aside {
+    /* Anchor for the credit toast. It sits on the wrapper, not on the photo
+       itself: the photo scales on :active, and transforms move the anchor box,
+       which would make the pill bob up and down on click. The aside never
+       transforms, so the pill stays still. */
+    anchor-name: --photo-deck;
     animation: show-text 0.6s ease-in-out 1s both;
   }
 

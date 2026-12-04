@@ -1,0 +1,134 @@
+---
+import { toLocale } from "@/i18n/locales";
+import { t } from "@/i18n/dict";
+
+const locale = toLocale(Astro.currentLocale);
+---
+
+<p class="toast" data-credit-toast hidden aria-live="polite">
+  {t(locale, "photo.credit")}
+</p>
+
+<style>
+  .toast {
+    /* Fallback for browsers without CSS anchor positioning: pinned bottom center. */
+    position: fixed;
+    bottom: 1.5rem;
+    left: 50%;
+    translate: -50% -50%;
+    /* Shrink-to-fit: width is driven by the text, never by the viewport. */
+    width: fit-content;
+    max-width: calc(100vw - 3rem);
+    margin: 0;
+    padding: 0.5rem 1.6rem;
+    background-color: var(--primary-color);
+    color: var(--glow-color);
+    border: 2px solid var(--glow-color);
+    border-radius: 100rem;
+    box-shadow: 0 2px 10px var(--glow-color-75);
+    font-size: 0.95rem;
+    line-height: 1.5;
+    text-wrap: balance;
+    z-index: 90;
+    pointer-events: none;
+    white-space: nowrap;
+
+    @media (width < 600px) {
+      white-space: normal;
+
+      width: calc(100% - 3rem);
+      text-align: center;
+    }
+  }
+
+  @supports (anchor-name: --x) and (top: anchor(bottom)) {
+    .toast {
+      position: absolute;
+      position-anchor: --photo-deck;
+      top: anchor(bottom);
+      bottom: auto;
+      left: anchor(center);
+    }
+  }
+
+  .toast[hidden] {
+    display: none;
+  }
+
+  .toast.enter {
+    animation: toast-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .toast.leave {
+    animation: toast-out 0.5s ease-in both;
+  }
+
+  @keyframes toast-in {
+    from {
+      translate: -50% calc(-50% + 1.5rem);
+      scale: 0.92;
+      filter: blur(4px);
+      opacity: 0;
+    }
+    to {
+      translate: -50% -50%;
+      scale: 1;
+      filter: blur(0);
+      opacity: 1;
+    }
+  }
+
+  @keyframes toast-out {
+    from {
+      translate: -50% -50%;
+      scale: 1;
+      filter: blur(0);
+      opacity: 1;
+    }
+    to {
+      translate: -50% calc(-50% + 1rem);
+      scale: 0.94;
+      filter: blur(4px);
+      opacity: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .toast.enter,
+    .toast.leave {
+      animation-duration: 0.01s;
+    }
+  }
+</style>
+
+<script>
+  // The credit fires only when a photo actually changes, so we listen for the
+  // deck's `photo-swap` event instead of raw clicks: clicks swallowed while
+  // the peek hint plays (or while a swap is in flight) must not trigger it.
+  // The flag lives at module scope so it survives ClientRouter swaps, where
+  // this script doesn't re-run but the <p> is recreated.
+  let shown = false;
+  const VISIBLE_MS = 3000;
+
+  document.addEventListener("photo-swap", () => {
+    if (shown) return;
+
+    const toast = document.querySelector("[data-credit-toast]");
+    if (!(toast instanceof HTMLElement)) return;
+
+    shown = true;
+    toast.hidden = false;
+    toast.classList.add("enter");
+
+    window.setTimeout(() => {
+      toast.classList.remove("enter");
+      toast.classList.add("leave");
+      const hide = () => {
+        toast.hidden = true;
+        toast.classList.remove("leave");
+      };
+      toast.addEventListener("animationend", hide, { once: true });
+      window.setTimeout(hide, 600);
+    }, VISIBLE_MS);
+  });
+</script>

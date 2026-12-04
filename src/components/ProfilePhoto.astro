@@ -39,6 +39,7 @@ const ordered = images.length > 1 ? [...images].reverse() : images;
   .photo-deck {
     display: grid;
     max-width: 300px;
+    margin: 0;
     padding: 0;
     border: 4px solid var(--glow-color);
     border-radius: 50%;
@@ -109,12 +110,35 @@ const ordered = images.length > 1 ? [...images].reverse() : images;
       if (!(deck instanceof HTMLElement) || deck.dataset.bound) return;
       deck.dataset.bound = "true";
       let busy = false;
+      // Tracks the photo-peek hint (events bubble from the img to the deck).
+      // animationstart fires once the animation-delay expires, so clicks are
+      // only dead while the poke is actually visible. Animation events are
+      // used instead of getAnimations() because transitions (the :active
+      // press, the swap itself) must never block clicks.
+      let hintPlaying = false;
+      const trackHint = (event: AnimationEvent) => {
+        if (event.animationName !== "photo-peek") return;
+        hintPlaying = event.type === "animationstart";
+      };
+      deck.addEventListener("animationstart", trackHint);
+      deck.addEventListener("animationend", trackHint);
+      deck.addEventListener("animationcancel", trackHint);
+
       deck.addEventListener("click", () => {
         if (!deck.isConnected || busy) return;
+        // The entrance animation runs on the wrapper (the anchor), so the
+        // photo is not on screen yet: ignore clicks until it settles, or the
+        // credit toast would pop up over an empty spot and ride the anchor.
+        const wrapperAnimations = deck.parentElement?.getAnimations() ?? [];
+        if (wrapperAnimations.some((a) => a.playState !== "finished")) return;
+        // Ignore clicks while the "click me" hint is visibly playing.
+        if (hintPlaying) return;
         delete deck.dataset.peek;
         const top = deck.lastElementChild;
         if (!(top instanceof HTMLElement) || deck.children.length < 2) return;
         busy = true;
+        // Let listeners (the credit toast) know a photo really changed.
+        deck.dispatchEvent(new CustomEvent("photo-swap", { bubbles: true }));
         top.classList.add("leaving");
 
         let done = false;

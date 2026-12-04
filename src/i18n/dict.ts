@@ -64,6 +64,7 @@ const es = {
   // Foto de perfil
   "photo.alt": "Foto de Iñaki",
   "photo.swap": "Ver otra versión de la foto",
+  "photo.credit": "Imágenes generadas con Qwen Image 2.1 en local",
 
   // Contactos (bento del footer y fila del hero)
   "social.download": "Descargar CV",
@@ -165,6 +166,7 @@ const ca: Partial<Record<DictKey, string>> = {
   "controls.color": "Color",
   "photo.alt": "Fotografia d'en Iñaki",
   "photo.swap": "Veure una altra versió de la fotografia",
+  "photo.credit": "Imatges generades amb Qwen Image 2.1 en local",
   "social.download": "Descarrega el CV",
   "social.copyEmail": "Copia l'email",
   "social.copied": "Copiat!",
@@ -254,6 +256,7 @@ const en: Partial<Record<DictKey, string>> = {
   "controls.color": "Color",
   "photo.alt": "Photo of Iñaki",
   "photo.swap": "See another version of the photo",
+  "photo.credit": "Images generated with Qwen Image 2.1 locally",
   "social.download": "Download CV",
   "social.copyEmail": "Copy email",
   "social.copied": "Copied!",
