@@ -107,6 +107,8 @@ const locale = toLocale(Astro.currentLocale);
 </style>
 
 <script>
+  import { playSfx } from "@/utils/sfx";
+
   // Single-active project filter. Delegated on document (nav-safe),
   // registered on every navigation (module scripts only run on full
   // loads). Dataset guard prevents double registration.
@@ -118,6 +120,7 @@ const locale = toLocale(Astro.currentLocale);
         ".filters button[data-filter]",
       );
       if (!btn) return;
+      void playSfx("tick");
       const filter = btn.getAttribute("data-filter") ?? "todos";
       document
         .querySelectorAll(".filters button[data-filter]")

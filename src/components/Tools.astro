@@ -193,6 +193,18 @@ const groups = (Object.keys(mainCategories) as GroupId[])
 </style>
 
 <script>
+  import { playSfx } from "@/utils/sfx";
+
+  // The zoom switch is pure CSS (:has(:checked)), so the tick is the only
+  // feedback it gets. `change` bubbles, hence document delegation.
+  document.addEventListener("change", (e) => {
+    const input = e.target;
+    if (!(input instanceof HTMLInputElement) || input.id !== "tools-zoom") {
+      return;
+    }
+    void playSfx("tick");
+  });
+
   document.addEventListener(
     "scroll",
     (e) => {

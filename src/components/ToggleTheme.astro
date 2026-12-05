@@ -28,11 +28,14 @@ import SunIcon from "@/components/icons/SunIcon.astro";
   }
 </style>
 <script>
+  import { playSfx } from "@/utils/sfx";
+
   // Event Delegation: Un único listener en el documento que gestiona el click del botón.
   // Es más robusto para la navegación de cliente porque el listener no se pierde.
   document.addEventListener("click", (e) => {
     // Comprueba si el elemento clicado (o uno de sus padres) es el botón del tema.
     if (!(e.target as HTMLElement).closest("#toggle-theme")) return;
+    void playSfx("tick");
 
 // La clase vive en <html>, no en <body>: es lo que escribe el script
     // anti-flash de BaseHead.astro, y tienen que tocar el mismo elemento.

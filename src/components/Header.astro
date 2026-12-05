@@ -1,6 +1,7 @@
 ---
 import LangSelect from "@/components/LangSelect.astro";
 import ToggleTheme from "@/components/ToggleTheme.astro";
+import ToggleSound from "@/components/ToggleSound.astro";
 import MenuIcon from "@/components/icons/MenuIcon.astro";
 import { toLocale } from "@/i18n/locales";
 import { t } from "@/i18n/dict";
@@ -36,7 +37,9 @@ const NAV_ITEMS = [
         }
       </ul>
     </div>
-    <div class="header-right"><LangSelect /> <ToggleTheme /></div>
+    <div class="header-right">
+      <LangSelect /> <ToggleTheme /> <ToggleSound />
+    </div>
   </nav>
 </header>
 

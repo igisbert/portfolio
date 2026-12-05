@@ -1,0 +1,84 @@
+---
+import VolumeIcon from "@/components/icons/VolumeIcon.astro";
+import VolumeOffIcon from "@/components/icons/VolumeOffIcon.astro";
+import { toLocale } from "@/i18n/locales";
+import { t } from "@/i18n/dict";
+
+// localStorage is not available at build time (static render), so the button
+// ships with the default state (on) and the script corrects it on load.
+const locale = toLocale(Astro.currentLocale);
+---
+
+<button
+  id="toggle-sfx"
+  aria-pressed="true"
+  aria-label={t(locale, "sfx.toggle")}
+>
+  <VolumeIcon />
+  <VolumeOffIcon />
+</button>
+
+<style>
+  button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    aspect-ratio: 1;
+    background: var(--glow-color);
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: transform 0.3s;
+    color: var(--primary-color);
+    height: 100%;
+  }
+
+  @media (hover: hover) {
+    button:hover {
+      transform: rotate(-45deg);
+    }
+  }
+
+  /* The icons come from child components: scoped styles do not reach
+     inside them, hence :global(). Driven purely by aria-pressed, so the
+      markup never needs a JS icon swap. */
+  [aria-pressed="true"] :global(svg.volume-off) {
+    display: none;
+  }
+  [aria-pressed="false"] :global(svg.volume) {
+    display: none;
+  }
+</style>
+<script>
+  import { initNavSounds, isSfxOn, playSfx, setSfxOn } from "@/utils/sfx";
+
+  // <html> persists across ClientRouter swaps, but the header nodes are
+  // re-created: re-apply the stored state to every fresh button.
+  function syncSfxButtons() {
+    const on = isSfxOn();
+    document.documentElement.toggleAttribute("data-sfx-off", !on);
+    document
+      .querySelectorAll<HTMLButtonElement>("#toggle-sfx")
+      .forEach((btn) => btn.setAttribute("aria-pressed", String(on)));
+  }
+
+  syncSfxButtons();
+  document.addEventListener("astro:page-load", syncSfxButtons);
+
+  // Navigation sounds live here (not in the headers) because this
+  // component is present on every page: whichever header loaded, the
+  // binding already happened.
+  initNavSounds();
+  document.addEventListener("astro:page-load", initNavSounds);
+
+  // Delegated on document so the listener outlives the swapped header nodes
+  // (same pattern as ToggleTheme).
+  document.addEventListener("click", (e) => {
+    if (!(e.target as HTMLElement).closest("#toggle-sfx")) return;
+    const next = !isSfxOn();
+    setSfxOn(next);
+    syncSfxButtons();
+    // Audible confirmation when the sound is switched back on.
+    if (next) void playSfx("tick");
+  });
+</script>

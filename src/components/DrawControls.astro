@@ -227,6 +227,8 @@ const cfg = CONFIG[type];
 </style>
 
 <script>
+  import { playSfx } from "@/utils/sfx";
+
   // Single binding point for every drawing control. Bindings are
   // looked up by data attribute (not by page), so this survives
   // ClientRouter swaps: fresh nodes are (re)bound on astro:page-load
@@ -256,6 +258,9 @@ const cfg = CONFIG[type];
     const target = checkbox.dataset.toggleTarget as string;
     const className = checkbox.dataset.toggleClass as string;
     checkbox.addEventListener("change", () => {
+      // Range sliders stay silent on purpose: "input" fires on every
+      // frame of the drag and would turn into a continuous buzz.
+      void playSfx("tick");
       document.querySelectorAll(target).forEach((el) => {
         el.classList.toggle(className, checkbox.checked);
       });
@@ -266,6 +271,7 @@ const cfg = CONFIG[type];
     if (button.dataset.bound) return;
     button.dataset.bound = "true";
     button.addEventListener("click", () => {
+      void playSfx("tick");
       const cssVar = button.dataset.setVar as string;
       const value = button.dataset.setValue as string;
       document.documentElement.style.setProperty(cssVar, value);

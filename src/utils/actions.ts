@@ -1,6 +1,7 @@
 // Shared UI helpers: the button behaviour behind the socials (footer bento and
 // hero row alike). No Astro, no contact DOM: pure functions.
 import { SOCIAL_EMAIL } from "@/social";
+import { playSfx } from "@/utils/sfx";
 
 const restoreTimers = new WeakMap<Element, number>();
 const pulseTimers = new WeakMap<Element, number>();
@@ -105,10 +106,12 @@ export function initContactButtons(): void {
       if (await copyText(SOCIAL_EMAIL)) {
         flashFeedback(btn);
         buzz();
+        void playSfx("tick");
       }
     } else if (btn.dataset.action === "cv") {
       flashFeedback(btn);
       buzz();
+      void playSfx("tick");
     }
   });
 }

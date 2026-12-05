@@ -15,6 +15,7 @@
     "@astrojs/sitemap": "^3.7.6",
     "@fontsource-variable/hepta-slab": "^5.2.8",
     "@fontsource/ubuntu": "^5.0.13",
+    "@web-kits/audio": "^0.2.0",
     "astro": "^7.4.13"
   },
   "devDependencies": {

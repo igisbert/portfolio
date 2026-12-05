@@ -105,6 +105,8 @@ const ordered = images.length > 1 ? [...images].reverse() : images;
 </style>
 
 <script>
+  import { playSfx } from "@/utils/sfx";
+
   function initPhotoDecks() {
     document.querySelectorAll("[data-photo-deck]").forEach((deck) => {
       if (!(deck instanceof HTMLElement) || deck.dataset.bound) return;
@@ -139,6 +141,7 @@ const ordered = images.length > 1 ? [...images].reverse() : images;
         busy = true;
         // Let listeners (the credit toast) know a photo really changed.
         deck.dispatchEvent(new CustomEvent("photo-swap", { bubbles: true }));
+        void playSfx("pop");
         top.classList.add("leaving");
 
         let done = false;

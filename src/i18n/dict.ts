@@ -19,8 +19,8 @@ const es = {
   "nav.about": "Sobre mí",
 
   // Chrome global
-  "header.back": "Volver",
   "lang.aria": "Elegir idioma",
+  "sfx.toggle": "Activar o desactivar el sonido",
 
   // Home
   "home.hello": "Hola, soy Iñaki",
@@ -139,8 +139,8 @@ const ca: Partial<Record<DictKey, string>> = {
   "nav.studies": "Estudis",
   "nav.experience": "Experiència",
   "nav.about": "Sobre mi",
-  "header.back": "Torna",
   "lang.aria": "Tria l'idioma",
+  "sfx.toggle": "Activa o desactiva el so",
   "home.hello": "Hola, soc en Iñaki",
   "home.role": "Desenvolupador frontend amb coneixements de ciberseguridad",
   "projects.blurb": "I si t'agrada veure coses recreades amb CSS...",
@@ -229,8 +229,8 @@ const en: Partial<Record<DictKey, string>> = {
   "nav.studies": "Studies",
   "nav.experience": "Experience",
   "nav.about": "About",
-  "header.back": "Back",
   "lang.aria": "Choose language",
+  "sfx.toggle": "Toggle sound",
   "home.hello": "Hi, I'm Iñaki",
   "home.role": "Frontend developer with a cybersecurity background",
   "projects.blurb": "What if you like seeing things rebuilt with CSS...",

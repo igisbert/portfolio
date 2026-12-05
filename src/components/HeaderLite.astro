@@ -1,22 +1,24 @@
 ---
 import LangSelect from "@/components/LangSelect.astro";
 import ToggleTheme from "@/components/ToggleTheme.astro";
+import ToggleSound from "@/components/ToggleSound.astro";
 import BackIcon from "@/components/icons/back.svg";
-import { toLocale } from "@/i18n/locales";
-import { t } from "@/i18n/dict";
 
 interface Props {
   url: string;
 }
 
 const { url } = Astro.props;
-const locale = toLocale(Astro.currentLocale);
 ---
 
 <header>
   <nav>
-    <a href={url}><BackIcon /> {t(locale, "header.back")}</a>
-    <div class="header-right"><LangSelect /> <ToggleTheme /></div>
+    <a href={url}>
+      <BackIcon />
+    </a>
+    <div class="header-right">
+      <LangSelect /> <ToggleTheme /> <ToggleSound />
+    </div>
   </nav>
 </header>
 
@@ -66,10 +68,11 @@ const locale = toLocale(Astro.currentLocale);
     gap: 2.5rem;
     height: 100%;
     border-radius: 10rem;
-    padding: 0.5rem 1rem;
     text-decoration: none;
     color: var(--primary-color);
     transition: gap 0.6s;
+    justify-content: center;
+    aspect-ratio: 1;
   }
 
   a:focus:not(:active) {
