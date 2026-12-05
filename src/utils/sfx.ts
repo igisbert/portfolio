@@ -103,10 +103,9 @@ export async function playSfx(name: SfxName): Promise<void> {
 /**
  * Tick on every in-site link click: section anchors, the back link, the
  * language switch, card links — anything whose `origin` matches the page.
- * External links (GitHub, Astro, project sites) stay silent, and so do the
- * `data-placeholder` stubs, which are inert on purpose. `data-action` links
- * are excluded too: actions.ts already plays their own tick, so counting
- * them here would double the sound.
+ * External links (GitHub, LinkedIn, Astro, project sites) stay silent.
+ * `data-action` links are excluded too: actions.ts already plays their own
+ * tick, so counting them here would double the sound.
  *
  * The mobile-menu button is not a link but it is navigation, so it is
  * matched by class.
@@ -128,7 +127,6 @@ export function initNavSounds(): void {
     }
     const link = el?.closest?.("a[href]");
     if (!(link instanceof HTMLAnchorElement)) return;
-    if (link.hasAttribute("data-placeholder")) return;
     if (link.hasAttribute("data-action")) return;
     if (link.origin !== location.origin) return;
     void playSfx("tick");

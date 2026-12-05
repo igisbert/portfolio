@@ -79,27 +79,18 @@ function flashFeedback(el: HTMLElement): void {
 }
 
 /**
- * Botones de contacto (GitHub, LinkedIn, email, CV) en cualquier parte del
+ * Botones de contacto con `data-action` (email, CV) en cualquier parte del
  * documento: antes solo existían en el footer y el selector estaba atado a
- * `.minibento`, así que los botones de la home no respondían.
+ * `.minibento`, así que los botones de la home no respondían. GitHub y
+ * LinkedIn son enlaces normales y no pasan por aquí.
  *
  * Delegado en `document` para sobrevivir a la navegación con ClientRouter,
  * con guard para no ligar el listener dos veces.
- *
- * `data-placeholder` marca los enlaces `href="#"` que aún no tienen URL real:
- * se neutralizan para que no hagan scroll al principio de la página.
  */
 export function initContactButtons(): void {
   if (document.documentElement.dataset.contactBound) return;
   document.documentElement.dataset.contactBound = "true";
   document.addEventListener("click", async (e) => {
-    const placeholder = (e.target as HTMLElement | null)?.closest?.(
-      "[data-placeholder]",
-    );
-    if (placeholder) {
-      e.preventDefault();
-      return;
-    }
     const btn = (e.target as HTMLElement | null)?.closest?.("[data-action]");
     if (!(btn instanceof HTMLElement)) return;
     if (btn.dataset.action === "email") {

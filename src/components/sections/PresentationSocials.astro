@@ -5,7 +5,7 @@ import MailCopyIcon from "@/components/icons/mail-copy.svg";
 import CvDownloadIcon from "@/components/icons/file-cv-download.svg";
 import type { Locale } from "@/i18n/locales";
 import { t } from "@/i18n/dict";
-import { cvHref } from "@/social";
+import { cvHref, SOCIAL_GITHUB, SOCIAL_LINKEDIN } from "@/social";
 
 interface Props {
   locale: Locale;
@@ -15,10 +15,10 @@ const { locale } = Astro.props;
 ---
 
 <div class="socials">
-  <a href="#" class="sq" data-placeholder aria-label="GitHub">
+  <a href={SOCIAL_GITHUB} target="_blank" class="sq" aria-label="GitHub">
     <GithubIcon aria-hidden="true" />
   </a>
-  <a href="#" class="sq" data-placeholder aria-label="LinkedIn">
+  <a href={SOCIAL_LINKEDIN} target="_blank" class="sq" aria-label="LinkedIn">
     <LinkedinIcon aria-hidden="true" />
   </a>
   <button

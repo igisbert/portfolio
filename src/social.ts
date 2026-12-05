@@ -9,6 +9,12 @@ import type { Locale } from "@/i18n/locales";
 export const SOCIAL_EMAIL = "tu-correo@gmail.com";
 
 /**
+ * Profile URLs behind the GitHub and LinkedIn buttons (hero + footer bento).
+ */
+export const SOCIAL_GITHUB = "https://github.com/igisbert";
+export const SOCIAL_LINKEDIN = "https://www.linkedin.com/in/inakigisbert/";
+
+/**
  * One CV per language, served from /public. The files do not exist yet: the
  * placeholder is a 0 KB PDF so the download button does something.
  */
