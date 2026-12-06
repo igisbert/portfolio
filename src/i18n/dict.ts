@@ -53,7 +53,8 @@ const es = {
 
   // Herramientas
   "tools.heading": "Herramientas que utilizo",
-  "tools.zoom": "Aumentar tamaño de iconos:",
+  "tools.filterAria": "Filtrar herramientas por categoría",
+  "tools.all": "Todas",
   "tool.close": "Cerrar {name}",
 
   // Controles de los dibujos
@@ -159,7 +160,8 @@ const ca: Partial<Record<DictKey, string>> = {
   "notification.text":
     "Alguns dibuixos podrien no veure's de manera òptima en pantalles petites.",
   "tools.heading": "Eines que faig servir",
-  "tools.zoom": "Augmenta la mida de les icones:",
+  "tools.filterAria": "Filtra les eines per categoria",
+  "tools.all": "Totes",
   "tool.close": "Tanca {name}",
   "controls.size": "Modifica la mida",
   "controls.collapse": "Col·lapsa els píxels",
@@ -249,7 +251,8 @@ const en: Partial<Record<DictKey, string>> = {
   "notification.text":
     "Some drawings may not look their best on small screens.",
   "tools.heading": "Tools I use",
-  "tools.zoom": "Increase icon size:",
+  "tools.filterAria": "Filter tools by category",
+  "tools.all": "All",
   "tool.close": "Close {name}",
   "controls.size": "Change the size",
   "controls.collapse": "Collapse the pixels",

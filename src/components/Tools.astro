@@ -1,7 +1,6 @@
 ---
 import { tools, categories } from "@/data/tools";
 import Tool from "./Tool.astro";
-import Switch from "./Switch.astro";
 import ToolsBackdrop from "./ToolsBackdrop.astro";
 import { toLocale } from "@/i18n/locales";
 import { t } from "@/i18n/dict";
@@ -49,8 +48,8 @@ const categoryGroup: Record<keyof typeof categories, GroupId> = {
   automatizacion: "desarrollo",
   monitorizacion: "desarrollo",
   navegadores: "desarrollo",
-  productividad: "otros",
-  notas: "otros",
+  productividad: "desarrollo",
+  notas: "desarrollo",
 };
 
 // The first category is the primary one (see tools.js). Tools with no
@@ -79,15 +78,29 @@ const groups = (Object.keys(mainCategories) as GroupId[])
 <section id="tools">
   <header>
     <h3>{t(locale, "tools.heading")}</h3>
-    <div class="switch-container">
-      <label for="tools-zoom">{t(locale, "tools.zoom")}</label>
-      <Switch id="tools-zoom" />
+    <div
+      class="filters"
+      role="group"
+      aria-label={t(locale, "tools.filterAria")}
+    >
+      <button data-filter="todas" aria-pressed="true">
+        {t(locale, "tools.all")}
+      </button>
+      {groups.map(({ id, label }) => (
+        <button data-filter={id} aria-pressed="false">
+          {label}
+        </button>
+      ))}
     </div>
   </header>
   <div class="tools-container">
     <ToolsBackdrop />
     {groups.map(({ id, label, tools: categoryTools }) => (
-      <section class="category-section" data-category={id}>
+      <section
+        class="category-section"
+        data-category={id}
+        style={`--grow: ${categoryTools.length}`}
+      >
         <h4 class="category-title">{label}</h4>
         <div class="category-tools">
           {categoryTools.map((tool) => (
@@ -115,6 +128,8 @@ const groups = (Object.keys(mainCategories) as GroupId[])
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
     margin-bottom: 2rem;
     position: relative;
     z-index: 1;
@@ -123,40 +138,84 @@ const groups = (Object.keys(mainCategories) as GroupId[])
   @media (width < 835px) {
     header {
       flex-direction: column;
+      align-items: flex-start;
     }
   }
 
-  .switch-container {
+  /* Same pill style as the project filters (ProjectsPage) */
+  .filters {
     display: flex;
-    align-items: center;
-    gap: 0.5rem;
-  }
+    flex-wrap: wrap;
+    gap: 0.75rem;
 
-  .switch-container label {
-    cursor: pointer;
+    & button {
+      border-radius: 10rem;
+      padding: 0.4rem 1rem;
+      background-color: transparent;
+      border: 0;
+      outline: 1px solid var(--glow-color);
+      color: var(--text-color);
+      font: inherit;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition:
+        background-color 0.3s ease-out,
+        color 0.3s ease-out;
+    }
+    & button:hover {
+      box-shadow: 0 0 12px var(--glow-color-50);
+    }
+    & button[aria-pressed="true"] {
+      background-color: var(--glow-color);
+      color: var(--primary-color);
+      font-weight: bold;
+    }
   }
 
   .tools-container {
+    /* Bento: one line of cards whose width grows with the number of
+       tools, so siblings end up roughly the same height instead of
+       leaving the holes the mockup had. */
     display: flex;
-    flex-direction: column;
-    gap: 2.5rem;
+    flex-wrap: wrap;
+    gap: 1.5rem;
     position: relative;
     z-index: 1;
   }
 
   .category-section {
-    width: 100%;
+    /* --grow comes from the tool count: basis grows with the count too,
+       so lines break like the mockup (3 cards + the big one below) and
+       siblings in a line end up roughly the same height. */
+    flex: var(--grow, 1) 1 calc(var(--grow, 1) * 2rem);
+    min-width: 0;
+    padding: 1.25rem 1.5rem;
+    border-radius: var(--card-border-radius);
+    border: 1px solid var(--glow-color-75);
+    background-color: color-mix(
+      in srgb,
+      var(--primary-color) 60%,
+      var(--background-color)
+    );
+    transition:
+      opacity 0.3s ease-out,
+      filter 0.3s ease-out;
+  }
+
+  /* Mute (never hide) the categories that don't match the active
+     filter: they stay in place, just clearly out of focus. */
+  .category-section[data-muted] {
+    opacity: 0.15;
+    filter: grayscale(1);
   }
 
   .category-title {
     margin: 0 0 1rem;
-    font-size: 1.25rem;
+    font-size: 1.1rem;
     font-weight: 600;
     color: var(--glow-color);
     text-transform: uppercase;
     letter-spacing: 0.05em;
-    border-bottom: 1px solid var(--glow-color-30);
-    padding-bottom: 0.5rem;
   }
 
   .category-tools {
@@ -166,6 +225,14 @@ const groups = (Object.keys(mainCategories) as GroupId[])
   }
 
   @media (width < 835px) {
+    .tools-container {
+      flex-direction: column;
+    }
+
+    .category-section {
+      flex: none;
+    }
+
     .category-tools {
       gap: 1rem;
     }
@@ -177,17 +244,9 @@ const groups = (Object.keys(mainCategories) as GroupId[])
     --tool-icon-size: 2rem;
   }
 
-  #tools:has(#tools-zoom:checked) {
-    --tool-icon-size: 3.5rem;
-  }
-
   @media (width < 835px) {
     #tools {
       --tool-icon-size: 1.5rem;
-    }
-
-    #tools:has(#tools-zoom:checked) {
-      --tool-icon-size: 3rem;
     }
   }
 </style>
@@ -195,14 +254,29 @@ const groups = (Object.keys(mainCategories) as GroupId[])
 <script>
   import { playSfx } from "@/utils/sfx";
 
-  // The zoom switch is pure CSS (:has(:checked)), so the tick is the only
-  // feedback it gets. `change` bubbles, hence document delegation.
-  document.addEventListener("change", (e) => {
-    const input = e.target;
-    if (!(input instanceof HTMLInputElement) || input.id !== "tools-zoom") {
-      return;
-    }
+  // Category filters: the non-matching cards are muted (opacity +
+  // grayscale) and made inert — never display:none, so the bento keeps
+  // its shape and the tools stay discoverable.
+  document.addEventListener("click", (e) => {
+    const btn = (e.target as HTMLElement | null)?.closest?.(
+      "#tools .filters button[data-filter]",
+    );
+    if (!btn) return;
     void playSfx("tick");
+    const filter = btn.getAttribute("data-filter") ?? "todas";
+    document
+      .querySelectorAll("#tools .filters button[data-filter]")
+      .forEach((b) =>
+        b.setAttribute("aria-pressed", String(b === btn ? "true" : "false")),
+      );
+    document
+      .querySelectorAll<HTMLElement>("#tools .category-section")
+      .forEach((card) => {
+        const muted =
+          filter !== "todas" && card.dataset.category !== filter;
+        card.toggleAttribute("data-muted", muted);
+        card.toggleAttribute("inert", muted);
+      });
   });
 
   document.addEventListener(
