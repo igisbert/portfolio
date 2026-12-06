@@ -28,8 +28,6 @@
     .redimension,
     .colors,
     .message,
-    .filters,
-    .to-filters,
     .minibento {
         display: none !important;
     }

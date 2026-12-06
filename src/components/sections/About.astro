@@ -126,17 +126,6 @@ const locale = toLocale(Astro.currentLocale);
     text-transform: uppercase;
     letter-spacing: 0.12em;
     color: var(--glow-color);
-    /* Title + rule, like the mockup: the line fills the rest of the column */
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-  }
-
-  .about-col h3::after {
-    content: "";
-    flex: 1;
-    height: 1px;
-    background-color: color-mix(in srgb, var(--glow-color), transparent 40%);
   }
 
   /* Same spacing as the bare paragraphs had (1rem), now between cards */
@@ -146,8 +135,8 @@ const locale = toLocale(Astro.currentLocale);
     border-radius: var(--card-border-radius);
     border: 1px solid var(--glow-color-75);
     /* No dark purple token exists: mix the two surfaces we already have.
-       Dark: near-black + deep purple → dark purple card.
-       Light: light grey + lilac → light card that still separates from bg. */
+        Dark: near-black + deep purple → dark purple card.
+        Light: light grey + lilac → light card that still separates from bg. */
     background-color: color-mix(
       in srgb,
       var(--primary-color) 60%,

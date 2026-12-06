@@ -2,7 +2,6 @@
 import { tools, categories } from "@/data/tools";
 import Tool from "./Tool.astro";
 import ToolsBackdrop from "./ToolsBackdrop.astro";
-import ArrowUpIcon from "@/components/icons/arrow.svg";
 import { toLocale } from "@/i18n/locales";
 import { t } from "@/i18n/dict";
 
@@ -79,20 +78,6 @@ const groups = (Object.keys(mainCategories) as GroupId[])
 <section id="tools">
   <header>
     <h3>{t(locale, "tools.heading")}</h3>
-    <div
-      class="filters"
-      role="group"
-      aria-label={t(locale, "tools.filterAria")}
-    >
-      <button data-filter="todas" aria-pressed="true">
-        {t(locale, "tools.all")}
-      </button>
-      {groups.map(({ id, label }) => (
-        <button data-filter={id} aria-pressed="false">
-          {label}
-        </button>
-      ))}
-    </div>
   </header>
   <div class="tools-container">
     <ToolsBackdrop />
@@ -104,13 +89,6 @@ const groups = (Object.keys(mainCategories) as GroupId[])
       >
         <div class="category-head">
           <h4 class="category-title">{label}</h4>
-          <button
-            type="button"
-            class="to-filters"
-            aria-label={t(locale, "tools.backToFilters")}
-          >
-            <ArrowUpIcon />
-          </button>
         </div>
         <div class="category-tools">
           {categoryTools.map((tool) => (
@@ -159,36 +137,6 @@ const groups = (Object.keys(mainCategories) as GroupId[])
     }
   }
 
-  /* Same pill style as the project filters (ProjectsPage) */
-  .filters {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.75rem;
-
-    & button {
-      border-radius: 10rem;
-      padding: 0.4rem 1rem;
-      background-color: transparent;
-      border: 0;
-      outline: 1px solid var(--glow-color);
-      color: var(--text-color);
-      font: inherit;
-      font-size: 0.95rem;
-      cursor: pointer;
-      transition:
-        background-color 0.3s ease-out,
-        color 0.3s ease-out;
-    }
-    & button:hover {
-      box-shadow: 0 0 12px var(--glow-color-50);
-    }
-    & button[aria-pressed="true"] {
-      background-color: var(--glow-color);
-      color: var(--primary-color);
-      font-weight: bold;
-    }
-  }
-
   .tools-container {
     /* Bento: one line of cards whose width grows with the number of
          tools, so siblings end up roughly the same height instead of
@@ -219,13 +167,6 @@ const groups = (Object.keys(mainCategories) as GroupId[])
       filter 0.3s ease-out;
   }
 
-  /* Mute (never hide) the categories that don't match the active
-       filter: they stay in place, just clearly out of focus. */
-  .category-section[data-muted] {
-    opacity: 0.15;
-    filter: grayscale(1);
-  }
-
   /* Keep scroll targets clear of the fixed site header */
   header,
   .category-section {
@@ -247,45 +188,6 @@ const groups = (Object.keys(mainCategories) as GroupId[])
     color: var(--glow-color);
     text-transform: uppercase;
     letter-spacing: 0.05em;
-  }
-
-  /* Small "back to the filters" button, one per category */
-  .to-filters {
-    flex: none;
-    display: grid;
-    place-items: center;
-    width: 1.9rem;
-    height: 1.9rem;
-    padding: 0;
-    border: 1px solid var(--glow-color-75);
-    border-radius: 50%;
-    background-color: transparent;
-    color: var(--glow-color);
-    cursor: pointer;
-    transform: rotate(305deg);
-    transition:
-      background-color 0.3s ease-out,
-      color 0.3s ease-out,
-      border-color 0.3s ease-out;
-  }
-
-  /* Arrow comes from a child component: scoped styles don't reach in */
-  .to-filters :global(svg) {
-    width: 1.1rem;
-    height: 1.1rem;
-  }
-
-  @media (hover: hover) {
-    .to-filters:hover {
-      background-color: var(--glow-color);
-      border-color: var(--glow-color);
-      color: var(--primary-color);
-    }
-  }
-
-  .to-filters:focus-visible {
-    outline: 2px solid var(--glow-color);
-    outline-offset: 2px;
   }
 
   .category-tools {
@@ -322,51 +224,6 @@ const groups = (Object.keys(mainCategories) as GroupId[])
 </style>
 
 <script>
-  import { playSfx } from "@/utils/sfx";
-
-  // Category filters: the non-matching cards are muted (opacity +
-  // grayscale) and made inert — never display:none, so the bento keeps
-  // its shape and the tools stay discoverable.
-  document.addEventListener("click", (e) => {
-    const el = e.target as HTMLElement | null;
-
-    // Small ↑ inside a category: scroll back to the filter bar.
-    if (el?.closest?.("#tools .to-filters")) {
-      void playSfx("tick");
-      document
-        .querySelector("#tools header")
-        ?.scrollIntoView({ block: "start" });
-      return;
-    }
-
-    const btn = el?.closest?.("#tools .filters button[data-filter]");
-    if (!btn) return;
-    void playSfx("tick");
-    const filter = btn.getAttribute("data-filter") ?? "todas";
-    document
-      .querySelectorAll("#tools .filters button[data-filter]")
-      .forEach((b) =>
-        b.setAttribute("aria-pressed", String(b === btn ? "true" : "false")),
-      );
-    document
-      .querySelectorAll<HTMLElement>("#tools .category-section")
-      .forEach((card) => {
-        const muted = filter !== "todas" && card.dataset.category !== filter;
-        card.toggleAttribute("data-muted", muted);
-        card.toggleAttribute("inert", muted);
-      });
-
-    // Bring the chosen category into view: with everything else muted
-    // the screen would otherwise show only ghosts.
-    if (filter !== "todas") {
-      document
-        .querySelector<HTMLElement>(
-          `#tools .category-section[data-category="${filter}"]`,
-        )
-        ?.scrollIntoView({ block: "start" });
-    }
-  });
-
   document.addEventListener(
     "scroll",
     (e) => {
