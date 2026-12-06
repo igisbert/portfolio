@@ -2,12 +2,16 @@
 *::before,
 *::after {
   box-sizing: border-box;
-
 }
 
 html {
   scroll-behavior: smooth;
   interpolate-size: allow-keywords;
+}
+
+/* The fixed header would otherwise cover the section title on nav jumps */
+section[id] {
+  scroll-margin-top: 5rem;
 }
 
 body {
