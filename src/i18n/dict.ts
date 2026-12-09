@@ -7,8 +7,8 @@ import { DEFAULT_LOCALE, type Locale } from "./locales";
  *
  * Solo entra aquí el *chrome*: lo que es interfaz. El contenido (descripciones
  * de proyectos, blurbs de herramientas, prosa de Studies/About/Experience)
- * sigue donde estaba, en los datos o en los componentes, y se marca con
- * `sourceLang()` mientras no exista traducción.
+ * vive en `content.ts`, con su propio `tContent()` y su propia marca
+ * `contentLang()`.
  */
 const es = {
   // Navegación
@@ -71,6 +71,10 @@ const es = {
   "social.copied": "¡Copiado!",
   "social.downloading": "Descargando…",
 
+  // Sobre mí (títulos de las columnas)
+  "about.tech": "Lo técnico",
+  "about.personal": "Lo personal",
+
   // Footer
   "footer.rights": "Casi ningún derecho reservado.",
   "footer.madeWith": "Hecho a mano con",
@@ -117,6 +121,7 @@ const es = {
   "category.notas": "Notas y conocimiento",
   "category.monitorizacion": "Monitorización",
   "category.reversing": "Ingeniería inversa",
+  "category.otros": "Otros",
 
   // Categorías de proyectos
   "projectCategory.ia": "Inteligencia Artificial",
@@ -169,6 +174,8 @@ const ca: Partial<Record<DictKey, string>> = {
   "social.copyEmail": "Copia l'email",
   "social.copied": "Copiat!",
   "social.downloading": "Descarregant…",
+  "about.tech": "La part tècnica",
+  "about.personal": "La part personal",
   "footer.rights": "Cap dret reservat gairebé.",
   "footer.madeWith": "Fet a mà amb",
   "footer.legal": "Avís legal",
@@ -210,6 +217,7 @@ const ca: Partial<Record<DictKey, string>> = {
   "category.notas": "Notes i coneixement",
   "category.monitorizacion": "Monitorització",
   "category.reversing": "Enginyeria inversa",
+  "category.otros": "Altres",
   "projectCategory.ia": "Intel·ligència Artificial",
   "projectCategory.juegos": "Jocs",
   "projectCategory.seguridad": "Seguretat",
@@ -258,6 +266,8 @@ const en: Partial<Record<DictKey, string>> = {
   "social.copyEmail": "Copy email",
   "social.copied": "Copied!",
   "social.downloading": "Downloading…",
+  "about.tech": "The technical side",
+  "about.personal": "The personal side",
   "footer.rights": "Almost no rights reserved.",
   "footer.madeWith": "Handcrafted with",
   "footer.legal": "Legal notice",
@@ -299,6 +309,7 @@ const en: Partial<Record<DictKey, string>> = {
   "category.notas": "Notes & Knowledge",
   "category.monitorizacion": "Monitoring",
   "category.reversing": "Reverse Engineering",
+  "category.otros": "Other",
   "projectCategory.ia": "Artificial Intelligence",
   "projectCategory.juegos": "Games",
   "projectCategory.seguridad": "Security",

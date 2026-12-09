@@ -17,6 +17,7 @@
   --primary-color-50: color-mix(in srgb, var(--primary-color) 50%, transparent);
   --primary-color-66: color-mix(in srgb, var(--primary-color), transparent 66%);
   view-transition-name: root;
+  color-scheme: dark;
 }
 
 /* MOBILE BREAKPOINTS
@@ -129,10 +130,30 @@ html.light {
   --react-icon-color: #087ea4;
   --primary-color-50: color-mix(in srgb, var(--primary-color), transparent 50%);
   --primary-color-66: color-mix(in srgb, var(--primary-color), transparent 66%);
+  color-scheme: light;
 }
 
 .circle {
   border-radius: 50%;
+}
+
+/* Native text selection carries the palette instead of the browser default */
+::selection {
+  background-color: var(--glow-color);
+  color: var(--primary-color);
+}
+
+/* One visible focus language for every interactive element on the site */
+:focus-visible {
+  outline: 2px solid var(--glow-color);
+  outline-offset: 3px;
+}
+
+@supports (scrollbar-color: auto) {
+  html {
+    scrollbar-color: var(--glow-color-75) var(--background-color);
+    scrollbar-width: thin;
+  }
 }
 
 /* Animaciones para dar feedback al usuario al navegar en conexiones lentas */

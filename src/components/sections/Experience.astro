@@ -1,64 +1,57 @@
 ---
 import SectionTitle from "@/components/SectionTitle.astro";
 import { toLocale } from "@/i18n/locales";
-import { t, sourceLang } from "@/i18n/dict";
+import { t } from "@/i18n/dict";
+import { contentLang, tContent } from "@/i18n/content";
 
 const locale = toLocale(Astro.currentLocale);
+
+// Roles and descriptions live in src/i18n/content.ts; companies and periods
+// are proper nouns and stay here.
+const jobs = [
+  {
+    period: "2022 — 2024",
+    role: "experience.basquet-amposta.role",
+    company: "Club Bàsquet Amposta",
+    description: "experience.basquet-amposta.description",
+  },
+  {
+    period: "2016 — 2019",
+    role: "experience.ajuntament.role",
+    company: "Ajuntament d'Amposta",
+    description: "experience.ajuntament.description",
+  },
+  {
+    period: "2015 — 2016",
+    role: "experience.burning-webs.role",
+    company: "Burning Webs",
+    description: "experience.burning-webs.description",
+  },
+  {
+    period: "2015 — 2015",
+    role: "experience.visualweb.role",
+    company: "VisualWeb",
+    description: "experience.visualweb.description",
+  },
+] as const;
 ---
 
 <section id="experience">
   <div class="container">
     <SectionTitle text={t(locale, "nav.experience")} />
     <div class="timeline">
-      <article class="job">
-        <p class="period">2022 — 2024</p>
-        <h3 class="role">Entrenador</h3>
-        <p class="company">Club Bàsquet Amposta</p>
-        <p class="description" lang={sourceLang(locale)}>
-          Entrené a un equipo de formación del Club Bàsquet Amposta. Además de
-          ayudarles a desarrollar sus habilidades técnicas, teníamos la
-          filosofía de cuidar la parte humana. Si un niño o niña no tenía un
-          buen día, si alguien trata mal a un compañero, si detectábamos
-          cualquier tipo de comportamiento que no fuera el adecuado, siempre
-          estábamos ahí.
-        </p>
-      </article>
-      <article class="job">
-        <p class="period">2016 — 2019</p>
-        <h3 class="role">Técnico informático</h3>
-        <p class="company">Ajuntament d'Amposta</p>
-        <p class="description" lang={sourceLang(locale)}>
-          Mi tarea principal fue el mantenimiento y mejora de la web de
-          l'Ajuntament y la publicación de sus contenidos. La web no era usable
-          en móviles, así que la adapté para que fuera responsive. Además, fui
-          añadiendo funcionalidades y secciones nuevas para mejorar la
-          experiencia del usuario. Compaginaba esto con el soporte técnico al
-          personal y, ocasionalmente, el mantenimiento de ciertos equipos.
-        </p>
-      </article>
-      <article class="job">
-        <p class="period">2015 — 2016</p>
-        <h3 class="role">Diseñador y desarrollador web</h3>
-        <p class="company">Burning Webs</p>
-        <p class="description" lang={sourceLang(locale)}>
-          Junto a unos compañeros intentamos crear un estudio de diseño y
-          desarrollo web, a nuestra manera, con un enfoque creativo y artístico
-          para alejarnos de lo que hacían otras empresas de la zona. Creamos
-          algunas webs para clientes reales y aunque no conseguimos asentarnos,
-          aprendimo y nos divertimos mucho.
-        </p>
-      </article>
-      <article class="job">
-        <p class="period">2015 — 2015</p>
-        <h3 class="role">Desarrollador web en prácticas</h3>
-        <p class="company">VisualWeb</p>
-        <p class="description" lang={sourceLang(locale)}>
-          Hice las prácticas del ciclo de grado superior en VisualWeb. Ahí
-          creamos un WordPress para un cliente del sector turístico, llenamos de
-          contenido un mapa interactivo y desarrollamos varios componentes a
-          medida con CSS para darle el estilo que quería el cliente.
-        </p>
-      </article>
+      {
+        jobs.map((job) => (
+          <article class="job">
+            <p class="period">{job.period}</p>
+            <h3 class="role">{tContent(locale, job.role)}</h3>
+            <p class="company">{job.company}</p>
+            <p class="description" lang={contentLang(locale, job.description)}>
+              {tContent(locale, job.description)}
+            </p>
+          </article>
+        ))
+      }
     </div>
   </div>
 </section>

@@ -3,21 +3,21 @@ import { tools, categories } from "@/data/tools";
 import Tool from "./Tool.astro";
 import ToolsBackdrop from "./ToolsBackdrop.astro";
 import { toLocale } from "@/i18n/locales";
-import { t } from "@/i18n/dict";
+import { t, tCategory } from "@/i18n/dict";
 
 const locale = toLocale(Astro.currentLocale);
 
 // Page-level sections. Granular categories (tools.js) describe a single
 // tool; these groups only decide how the page is laid out.
-const mainCategories = {
-  "sistema-operativo": "Sistema Operativo",
-  ia: "Inteligencia Artificial",
-  desarrollo: "Desarrollo",
-  seguridad: "Ciberseguridad",
-  otros: "Otros",
-} as const;
+const mainCategories = [
+  "sistema-operativo",
+  "ia",
+  "desarrollo",
+  "seguridad",
+  "otros",
+] as const;
 
-type GroupId = keyof typeof mainCategories;
+type GroupId = (typeof mainCategories)[number];
 
 // Total over the granular categories: a new category without a group here
 // fails `astro check` instead of silently landing in "Otros".
@@ -64,10 +64,12 @@ const collator = new Intl.Collator(locale, {
   numeric: true,
 });
 
-const groups = (Object.keys(mainCategories) as GroupId[])
+const groups = mainCategories
   .map((id) => ({
     id,
-    label: mainCategories[id],
+    // The label comes from the dict, so the group titles follow the locale
+    // instead of staying in Spanish.
+    label: tCategory(locale, id),
     tools: tools
       .filter((tool) => primaryGroup(tool) === id)
       .sort((a, b) => collator.compare(a.name, b.name)),
@@ -98,7 +100,6 @@ const groups = (Object.keys(mainCategories) as GroupId[])
               icon={tool.icon}
               invert={tool.invert}
               categories={tool.categories}
-              blurb={tool.blurb}
             />
           ))}
         </div>

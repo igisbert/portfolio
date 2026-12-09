@@ -1,7 +1,8 @@
 ---
 import CloseIcon from "./icons/Close.astro";
 import { toLocale } from "@/i18n/locales";
-import { t, tCategory, sourceLang } from "@/i18n/dict";
+import { t, tCategory } from "@/i18n/dict";
+import { contentLang, hasContent, tContent, toolBlurbKey } from "@/i18n/content";
 
 interface Props {
   id: string;
@@ -9,12 +10,13 @@ interface Props {
   icon?: string;
   invert?: boolean;
   categories?: string[];
-  blurb?: string;
 }
 
-const { id, name, icon, invert, categories, blurb } = Astro.props;
+const { id, name, icon, invert, categories } = Astro.props;
 
 const locale = toLocale(Astro.currentLocale);
+const blurbKey = toolBlurbKey(id);
+const blurb = hasContent(blurbKey) ? tContent(locale, blurbKey) : null;
 
 // Monogram fallback (first two alphanumerics) for tools without a logo.
 // No new data fields: setting `icon` later hides it automatically.
@@ -66,7 +68,7 @@ const initials = name
       )
     }<h4>{name}</h4>
   </header>
-  {blurb && <p class="blurb" lang={sourceLang(locale)}>{blurb}</p>}
+  {blurb && <p class="blurb" lang={contentLang(locale, blurbKey)}>{blurb}</p>}
   {
     categories && categories.length > 0 && (
       <div class="categories">

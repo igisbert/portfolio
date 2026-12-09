@@ -2,6 +2,8 @@
 // Project category dictionary (id -> Spanish label).
 // Projects reference these ids in their `categories` array,
 // mirroring src/data/tools.js (multicategory-ready, i18n-ready).
+// Labels are not used for display: the UI reads `projectCategory.*` from
+// src/i18n/dict.ts.
 export const projectCategories = {
   ia: "Inteligencia Artificial",
   juegos: "Juegos",
@@ -14,12 +16,13 @@ export const projectCategories = {
   clima: "Clima",
 };
 
+// The description lives in src/i18n/content.ts, keyed by `image`:
+// projectDescriptionKey(image) -> "project.<image>.description".
 export const projects = [
   {
     name: "StableDiffusionCppUI",
     categories: ["ia"],
     url: "https://github.com/igisbert/StableDiffusionUI/releases",
-    description: `Aplicación de escritorio para generar imágenes con StableDiffusionCpp. Soporta generación desde texto, image2image, inpainting con máscara y escalado. Permite guardar modelos, parámetros y prompts para reutilizarlos con un clic, y mejorar los prompts con la API de Gemini.`,
     repository: "https://github.com/igisbert/StableDiffusionUI",
     image: "stablediffusioncppui",
     hoverInset: "-10% 14% -4% 40%",
@@ -30,7 +33,6 @@ export const projects = [
     name: "Natural FFmpeg",
     categories: ["ia"],
     url: "https://github.com/igisbert/Natural-FFMPEG/releases",
-    description: `Programa de escritorio para usar FFmpeg con lenguaje natural gracias a la API de Gemini. Permite añadir ficheros y vídeos, escribir un prompt y generar el comando correspondiente. Incluye presets, historial de comandos guardados y un sistema RAG que inyecta documentación de FFmpeg en el prompt.`,
     repository: "https://github.com/igisbert/Natural-FFMPEG",
     image: "naturalffmpeg",
     hoverInset: "38% 28% 6% 30%",
@@ -41,8 +43,6 @@ export const projects = [
     name: "XSS Juego",
     categories: ["juegos"],
     url: "https://xssjuego.pages.dev",
-    description: `Juego para aprender sobre vulnerabilidades XSS. Se te presentan siete escenarios con vulnerabilidades XSS, cada vez más difíciles, y debes explotarlas para avanzar al siguiente nivel. 
-    Los ejercicios son variados y cuentan con tres pistas para ayudarte a resolverlos. `,
     repository:
       "WIP" /* FALTA SUBIRLO A GH, HACER EL README Y PONER LAS SOLUCIONES EN ALGÚN SITIO */,
     image: "xssjuego",
@@ -55,9 +55,6 @@ export const projects = [
     name: "Randókemon",
     categories: ["juegos"],
     url: "https://randokemon.pages.dev",
-    description: `Juego de combates de Pokémon donde los combatientes y sus ataques son generados de forma aleatoria. Combates rápidos 1v1, 
-    cuando un Pokémon se debilita se generan otros dos y sigues jugando. Datos y sprites obtenidos con la PokéAPI, música generada por Suno. `,
-
     repository: "WIP",
     image: "randokemon",
     hoverInset: "-48% 37% -72% 37%",
@@ -68,7 +65,6 @@ export const projects = [
     name: "lowvram",
     categories: ["ia"],
     url: "https://lowvram.pages.dev",
-    description: `Página web para mostrar qué se puede hacer y qué no utilizando modelos de Inteligencia Artificial de pesos abiertos con una tarjeta gráfica con 8 GB de VRAM. Se muestra el uso de LLM, modelos de difusión, modelos de audio, modelos de vídeo, modelos de embeddings y más. `,
     repository: "https://github.com/igisbert/lowvram",
     image: "lowvram",
     hoverInset: "8% 30% -58% 39%",
@@ -79,8 +75,6 @@ export const projects = [
     name: "Meowmory",
     categories: ["juegos"],
     url: "https://meowmory.pages.dev",
-    description: `Juego de memoria con fotos de mi gato. Se muestran varias fotos de mi gato boca abajo y debes hacer coincidir las parejas. Cuenta con tres niveles, cada vez más difíciles, 
-    y un sistema de puntuación para que puedas competir contigo mismo. `,
     repository: "https://github.com/igisbert/meowmory",
     image: "meowmory",
     hoverInset: "-39% 41% -51% 29%",
@@ -91,9 +85,6 @@ export const projects = [
     name: "MdV Quotes",
     categories: ["colecciones"],
     url: "https://mdvquotes.pages.dev",
-    description: `Colección de frases del podcast Mínimo de Veterano. Puedes filtrar por participante o buscar texto en las frases. 
-    También puedes generar imágenes con las frases para compartirlas en redes sociales, tanto en formato vertical como horizontal. `,
-
     repository: "WIP",
     image: "mdvquotes",
     hoverInset: "-39% 30% 21% 30%",
@@ -104,8 +95,6 @@ export const projects = [
     name: "Whisper Web",
     categories: ["ia"],
     url: "https://whisperw.pages.dev",
-    description: `Aplicación web para transcribir audio a texto utilizando los modelos 'Tiny', 'Base' y 'Small' de Whisper. Soporta varios idiomas. 
-    Todo funciona en el navegador, no se envía ningún dato a servidores externos. `,
     repository: "https://github.com/igisbert/Whisper-web",
     image: "whisperweb",
     hoverInset: "-86% 37% -47% 13%",
@@ -116,8 +105,6 @@ export const projects = [
     name: "Pixelodía",
     categories: ["juegos"],
     url: "https://pixelodia.pages.dev",
-    description: `Juego de adivinar canciones escuchando solo un pequeño fragmento de la canción. Al acertar despixelas la imagen de la canción y pasas a la siguiente. 
-    Puedes ver tus estadísticas para ver cuántas has acertado y en qué intento. Música e imágenes obtenidas de la API de iTunes. `,
     repository: "https://github.com/igisbert/pixelodia",
     image: "pixelodia",
     hoverInset: "-77% 14% -125% 37%",
@@ -128,8 +115,6 @@ export const projects = [
     name: "imodify",
     categories: ["archivos"],
     url: "https://www.npmjs.com/package/imodify-cli",
-    description: `Aplicación de línea de comandos para procesar imágenes. Permite redimensionar, recortar, rotar, cambiar el formato, la calidad y aplicar filtros a las imágenes. 
-    También permite borrar el fondo de las imágenes utilizando inteligencia artificial. Todo funciona en tu dispositivo. `,
     repository: "https://github.com/igisbert/imodify",
     image: "imodify",
     hoverInset: "20% 41% 36% 7%",
@@ -140,8 +125,6 @@ export const projects = [
     name: "Humble Screen Recorder",
     categories: ["multimedia"],
     url: "https://humblescreenrecorder.pages.dev",
-    description: `Aplicación de grabación de pantalla para crear vídeos de lo que se muestra en tu pantalla. Permite grabar una pestaña de tu navegador, una aplicación o el escritorio completo. 
-    Permite recortar el vídeo antes de descargar. `,
     repository: "https://github.com/igisbert/HumbleScreenRecorder",
     image: "humblescreenrecorder",
     hoverInset: "6% -23% 53% 16%",
@@ -152,8 +135,6 @@ export const projects = [
     name: "NewQR",
     categories: ["archivos"],
     url: "https://www.npmjs.com/package/newqr",
-    description:
-      "Aplicación de línea de comandos para generar códigos QR. Permite generar códigos QR de texto, URL, vCard, WiFi y más. Puedes guardarlo como imagen PNG o SVG.",
     repository: "https://github.com/igisbert/newqr",
     image: "newqr",
     hoverInset: "21% -14% 45% -18%",
@@ -164,7 +145,6 @@ export const projects = [
     name: "Crypto Password",
     categories: ["seguridad"],
     url: "https://cryptopassword.pages.dev",
-    description: `Generador de contraseñas seguras. Permite crear contraseñas criptográficamente seguras utilizando la API de Crypto del navegador. Puedes personalizar la longitud, incluir caracteres especiales, números y letras mayúsculas y minúsculas. `,
     repository: "https://github.com/igisbert/Crypto-Password",
     image: "cryptopassword",
     hoverInset: "48% 31% -8% 31%",
@@ -175,8 +155,6 @@ export const projects = [
     name: "Guess The Arena",
     categories: ["juegos"],
     url: "https://guessthearena.pages.dev",
-    description: `Pequeño juego de tipo quiz donde debes adivinar en qué pabellón juega cada equipo de la NBA. Se te muestran varias opciones y debes elegir la correcta.
-     Al final se te muestra tu puntuación y puedes compartir el resultado en redes sociales.`,
     repository: "https://github.com/igisbert/GuessTheArena",
     image: "guessthearena",
     hoverInset: "6% 40% 49% 16%",
@@ -187,8 +165,6 @@ export const projects = [
     name: "Mis recetas",
     categories: ["colecciones"],
     url: "https://mis-recetas.pages.dev",
-    description: `Web donde guardo mis recetas de cocina. Puedes filtrar por categorías o filtrar por texto. Las recetas, escritas en Markdown, se muestran en una página individual 
-    con los ingredientes, pasos a seguir y consejos. Se incluye un gráfico de macros por cada receta. `,
     repository: "https://github.com/igisbert/recetas",
     image: "recetas",
     hoverInset: "7% 40% -42% 18%",
@@ -199,7 +175,6 @@ export const projects = [
     name: "Mis jueguitos",
     categories: ["galerias"],
     url: "https://misjueguitos.pages.dev",
-    description: `Recopilación de mis juegos de Steam. Se muestran los 20 juegos más jugados y los juegos que he completado. `,
     repository: "https://github.com/igisbert/my-steam-games",
     image: "jueguitos",
     hoverInset: "55% 57% -5% 10%",
@@ -210,8 +185,6 @@ export const projects = [
     name: "Nothing Weather",
     categories: ["clima"],
     url: "https://nothingweather.pages.dev",
-    description:
-      "Aplicación del clima con el lenguaje de diseño de Nothing. Utiliza la fuente NDot y usa una 'display matrix' para mostrar el icono del tiempo.",
     repository: "https://github.com/igisbert/Nothing-Weather",
     image: "nothingweather",
     hoverInset: "26% 30% 35% 30%",
@@ -222,8 +195,6 @@ export const projects = [
     name: "Translator API",
     categories: ["idiomas"],
     url: "https://translatorapi.pages.dev",
-    description:
-      "Adaptación de Google Translate usando la Translator API de Chrome. Permite traducir texto entre varios idiomas utilizando la inteligencia artificial que incluye Chrome.  ",
     repository: "https://github.com/igisbert/Translator-api",
     image: "translatorapi",
     hoverInset: "6% 44% 61% -23%",
@@ -234,8 +205,6 @@ export const projects = [
     name: "pdfunite",
     categories: ["archivos"],
     url: "https://www.npmjs.com/package/pdfunite",
-    description:
-      "Aplicación de línea de comandos para unir varios archivos PDF en uno solo. Permite unir archivos PDF de forma rápida y sencilla desde la terminal sin depender de servicios de terceros. ",
     repository: "https://github.com/igisbert/pdfunite",
     image: "pdfunite",
     hoverInset: "20% 22% 19% 11%",
@@ -246,7 +215,6 @@ export const projects = [
     name: "Hash Tool",
     categories: ["seguridad"],
     url: "https://github.com/igisbert/Hash-Tool/releases",
-    description: `Herramienta de escritorio para comparar y calcular hashes de archivos. Permite calcular los hashes de una cadena de texto o un archivo. `,
     repository: "https://github.com/igisbert/Hash-Tool",
     image: "hashtool",
     hoverInset: "23% 19% 3% 48%",
@@ -257,8 +225,6 @@ export const projects = [
     name: "Mínimo FM",
     categories: ["multimedia"],
     url: "https://minimofm.pages.dev",
-    description:
-      "Reproductor del podcast Mínimo de Veterano para escuchar todos los episodios, incluidos los que no están en plataformas como Spotify. Permite escuchar los episodios, tener un seguimiento de los que has escuchado y guardar tus favoritos. ",
     repository: "https://github.com/igisbert/MinimoFM",
     image: "minimofm",
     hoverInset: "-8% 42% 48% 15%",
@@ -269,8 +235,6 @@ export const projects = [
     name: "Machiverse",
     categories: ["galerias"],
     url: "https://machiverse.pages.dev",
-    description:
-      "Galería de imágenes generadas con FaceFusion, incluyendo la cara de Javier Machicado en personajes famosos y grandes celebridades de la historia.",
     repository: "https://github.com/igisbert/Machiverse",
     image: "machiverse",
     hoverInset: "1% 33% 34% 26%",
@@ -281,8 +245,6 @@ export const projects = [
     name: "Gatolería",
     categories: ["galerias"],
     url: "https://gatoleria.pages.dev",
-    description:
-      "Galería muy simple de fotos de mi gato. Cincuenta y dos fotos de mi gato en diferentes poses y situaciones. ",
     repository: "https://github.com/igisbert/gatoleria",
     image: "gatoleria",
     hoverInset: "1% 33% 34% 26%",

@@ -1,18 +1,23 @@
 ---
 import NavigateButton from "./NavigateButton.astro";
 import { toLocale } from "@/i18n/locales";
-import { t, sourceLang } from "@/i18n/dict";
+import { t } from "@/i18n/dict";
+import {
+  contentLang,
+  drawDescriptionKey,
+  tContent,
+} from "@/i18n/content";
 
 interface Props {
   link: string;
   name: string;
   img: string;
-  description: string;
 }
 
-const { link, name, img, description } = Astro.props;
+const { link, name, img } = Astro.props;
 
 const locale = toLocale(Astro.currentLocale);
+const descriptionKey = drawDescriptionKey(link);
 ---
 
 <div class="css-draw-card">
@@ -25,7 +30,9 @@ const locale = toLocale(Astro.currentLocale);
   </div>
   <div class="draw-info">
     <h2>{name}</h2>
-    <p lang={sourceLang(locale)}>{description}</p>
+    <p lang={contentLang(locale, descriptionKey)}>
+      {tContent(locale, descriptionKey)}
+    </p>
   </div>
   <footer>
     <div class="button-container">

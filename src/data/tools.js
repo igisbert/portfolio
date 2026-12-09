@@ -1,7 +1,12 @@
+// The blurb of each tool lives in src/i18n/content.ts, keyed by `id`:
+// toolBlurbKey(id) -> "tool.<id>.blurb".
+
 // Category dictionary (id -> Spanish label).
 // Tools reference these ids in their `categories` array,
 // so a tool can live in several categories at once
 // (e.g. Voicebox is both AI and text-to-speech).
+// Labels are not used for display: the UI reads `category.*` from
+// src/i18n/dict.ts.
 //
 // The first id in `categories` is the primary one: Tools.astro uses it to
 // decide which page section the tool belongs to. Keep it first when reordering.
@@ -40,35 +45,30 @@ export const tools = [
   {
     id: "windows",
     name: "Windows",
-    blurb: "Sistema para jugar y tareas del día a día.",
     icon: "windows",
     categories: ["sistema-operativo"],
   },
   {
     id: "linux",
     name: "Linux",
-    blurb: "Sistema libre para desarrollar, auditar y trastear sin límites.",
     icon: "linux",
     categories: ["sistema-operativo"],
   },
   {
     id: "wsl2",
     name: "WSL2",
-    blurb: "Windows Subsystem for Linux, para tener Linux dentro de Windows.",
     icon: "wsl2",
     categories: ["sistema-operativo"],
   },
   {
     id: "android",
     name: "Android",
-    blurb: "Sistema móvil de día a día, con Termux por si hace falta",
     icon: "android",
     categories: ["sistema-operativo"],
   },
   {
     id: "kali",
     name: "Kali Linux",
-    blurb: "Distro con todo el arsenal de auditoría preinstalado.",
     icon: "kali",
     invert: true,
     categories: ["sistema-operativo", "seguridad", "pentesting"],
@@ -76,50 +76,42 @@ export const tools = [
   {
     id: "vscode",
     name: "Visual Studio Code",
-    blurb:
-      "El editor que uso para todo, con una extensión para casi cada lenguaje.",
     icon: "vscode",
     categories: ["editor", "desarrollo"],
   },
   {
     id: "vivaldi",
     name: "Vivaldi",
-    blurb: "Navegador europeo con AdBlock y modo oscuro integrados.",
     icon: "vivaldi",
     categories: ["navegadores"],
   },
   {
     id: "firefox",
     name: "Firefox",
-    blurb: "Navegador de código abierto con una gran cantidad de extensiones.",
     icon: "firefox",
     categories: ["navegadores"],
   },
   {
     id: "antigravity-ide",
     name: "Antigravity IDE",
-    blurb: "IDE con IA integrada para programar acompañado.",
     icon: "antigravity-ide",
     categories: ["editor", "desarrollo", "ia"],
   },
   {
     id: "pinokio",
     name: "Pinokio",
-    blurb: "Instalador en un clic para apps de IA en local.",
     icon: "pinokio",
     categories: ["ia", "automatizacion"],
   },
   {
     id: "opencode",
     name: "Opencode",
-    blurb: "Agente de código en terminal que programa contigo.",
     icon: "opencode",
     categories: ["desarrollo", "ia", "terminal", "agentes-ia"],
   },
   {
     id: "pi",
     name: "Pi",
-    blurb: "Agente minimalista y personalizable en terminal.",
     icon: "pi",
     invert: true,
     categories: ["desarrollo", "ia", "terminal", "agentes-ia"],
@@ -127,35 +119,30 @@ export const tools = [
   {
     id: "facefusion",
     name: "Facefusion",
-    blurb: "Sustituye caras en fotos y vídeos usando IA.",
     icon: "facefusion",
     categories: ["ia", "imagen", "video"],
   },
   {
     id: "nodejs",
     name: "Node.js",
-    blurb: "Runtime de JavaScript para scripts, servidores y automatizaciones.",
     icon: "nodejs",
     categories: ["desarrollo", "automatizacion"],
   },
   {
     id: "voicebox",
     name: "VoiceBox",
-    blurb: "Clonación y generación de voz con IA.",
     icon: "voicebox",
     categories: ["ia", "voz"],
   },
   {
     id: "git",
     name: "Git",
-    blurb: "Control de versiones y base de mis flujos con hooks y CI.",
     icon: "git",
     categories: ["desarrollo", "automatizacion"],
   },
   {
     id: "whisper",
     name: "Whisper",
-    blurb: "Transcripción de voz a texto corriendo en local.",
     icon: "whisper",
     invert: true,
     categories: ["ia", "voz"],
@@ -163,7 +150,6 @@ export const tools = [
   {
     id: "llamacpp",
     name: "Llama.cpp",
-    blurb: "LLMs en local, sin nube ni límites.",
     icon: "llamacpp",
     invert: true,
     categories: ["ia", "llm-local"],
@@ -171,20 +157,17 @@ export const tools = [
   {
     id: "stablediffusioncpp",
     name: "StableDiffusion.cpp",
-    blurb: "Generación de imagen con IA en local, ligera y rápida.",
     categories: ["ia", "imagen", "video"],
   },
   {
     id: "comfyui",
     name: "ComfyUI",
-    blurb: "Flujos visuales por nodos para generar imagen con IA.",
     icon: "comfyui",
     categories: ["ia", "imagen", "video"],
   },
   {
     id: "ollama",
     name: "Ollama",
-    blurb: "Modelos en local de forma gráfica y sencilla.",
     icon: "ollama",
     invert: true,
     categories: ["ia", "llm-local"],
@@ -192,7 +175,6 @@ export const tools = [
   {
     id: "zed",
     name: "Zed",
-    blurb: "Editor rápido y minimalista, cero distracciones.",
     icon: "zed",
     invert: true,
     categories: ["editor", "desarrollo"],
@@ -200,84 +182,72 @@ export const tools = [
   {
     id: "obsidian",
     name: "Obsidian",
-    blurb: "Segundo cerebro: notas Markdown enlazadas entre sí.",
     icon: "obsidian",
     categories: ["notas", "productividad"],
   },
   {
     id: "docker",
     name: "Docker",
-    blurb: "Contenedores que se montan igual en tu máquina y en el servidor.",
     icon: "docker",
     categories: ["desarrollo", "terminal", "automatizacion"],
   },
   {
     id: "tokscale",
     name: "TokScale",
-    blurb: "Monitor del consumo de tokens de tus modelos.",
     icon: "tokscale",
     categories: ["ia", "monitorizacion"],
   },
   {
     id: "windows-terminal",
     name: "Windows Terminal",
-    blurb: "La consola de Windows con pestañas, paneles y aceleración por GPU.",
     icon: "windows-terminal",
     categories: ["terminal", "sistema-operativo"],
   },
   {
     id: "nmap",
     name: "Nmap",
-    blurb: "Escáner de puertos para ver qué servicios expone cada máquina.",
     icon: "nmap",
     categories: ["seguridad", "pentesting", "escaneo", "redes"],
   },
   {
     id: "hashcat",
     name: "Hashcat",
-    blurb: "Crackeo de hashes a velocidad de GPU.",
     icon: "hashcat",
     categories: ["seguridad", "pentesting", "fuerza-bruta"],
   },
   {
     id: "hydra",
     name: "Hydra",
-    blurb: "Fuerza bruta contra inicios de sesión de servicios de red.",
     icon: "hydra",
     categories: ["seguridad", "pentesting", "fuerza-bruta"],
   },
   {
     id: "john",
     name: "John The Ripper",
-    blurb: "Descifrador de contraseñas por fuerza bruta.",
     icon: "john",
     categories: ["seguridad", "pentesting", "fuerza-bruta"],
   },
   {
     id: "sqlmap",
     name: "SQLMap",
-    blurb: "Detecta y explota inyecciones SQL de forma automática.",
     icon: "sqlmap",
     categories: ["seguridad", "pentesting", "explotacion"],
   },
   {
     id: "wfuzz",
     name: "WFuzz",
-    blurb: "Fuzzer web flexible para contenido y parámetros.",
     icon: "wfuzz",
     categories: ["seguridad", "pentesting", "fuzzing"],
   },
   {
     id: "ffuf",
     name: "FFUF",
-    blurb: "Fuzzing web rapidísimo para rutas y subdominios.",
     icon: "ffuf",
     categories: ["seguridad", "pentesting", "fuzzing"],
   },
   {
     id: "gobuster",
     name: "Gobuster",
-    blurb: "Enumerador de directorios, ficheros y subdominios por diccionario.",
     icon: "gobuster",
     categories: ["seguridad", "pentesting", "fuzzing"],
   },
@@ -285,29 +255,24 @@ export const tools = [
   {
     id: "subfinder",
     name: "Subfinder",
-    blurb: "Enumeración pasiva de subdominios.",
     icon: "subfinder",
     categories: ["seguridad", "pentesting", "escaneo", "osint"],
   },
   {
     id: "metasploit-framework",
     name: "Metasploit Framework",
-    blurb: "Framework de explotación con miles de módulos.",
     icon: "metasploit-framework",
     categories: ["seguridad", "pentesting", "explotacion"],
   },
   {
     id: "dalfox",
     name: "Dalfox",
-    blurb: "Como SQLMap pero para XSS: detecta y explota.",
     icon: "dalfox",
     categories: ["seguridad", "pentesting", "fuzzing", "explotacion"],
   },
   {
     id: "raspbian",
     name: "Raspberry Pi",
-    blurb:
-      "Equipo doméstico que uso como servidor, laboratorio o lo que toque.",
     icon: "raspbian",
     categories: ["hardware"],
   },
@@ -315,75 +280,63 @@ export const tools = [
     id: "apktool",
     name: "APKTool",
     icon: "apktool",
-    blurb: "Descompila y reensambla apps Android.",
     categories: ["seguridad", "reversing"],
   },
   {
     id: "wireguard",
     name: "WireGuard",
     icon: "wireguard",
-    blurb: "VPN ligera que no se cae al cambiar de red.",
     categories: ["redes"],
   },
   {
     id: "wafw00f",
     name: "wafw00f",
-    blurb: "Detecta qué firewall protege cada web.",
     categories: ["seguridad", "pentesting", "escaneo"],
   },
   {
     id: "wpscan",
     name: "WPScan",
-    blurb: "Auditoría de WordPress: temas, plugins y usuarios.",
     icon: "wpscan",
     categories: ["seguridad", "pentesting", "escaneo"],
   },
   {
     id: "whatweb",
     name: "WhatWeb",
-    blurb: "Huella digital de webs: qué hay detrás de cada sitio.",
     icon: "whatweb",
     categories: ["seguridad", "pentesting", "escaneo", "osint"],
   },
   {
     id: "netcat",
     name: "Netcat",
-    blurb: "La navaja suiza del TCP: conexiones y transferencias.",
     icon: "netcat",
     categories: ["seguridad", "redes", "terminal"],
   },
   {
     id: "seclists",
     name: "SecLists",
-    blurb: "La colección de wordlists para todo lo demás.",
     icon: "seclists",
     categories: ["seguridad", "pentesting", "diccionarios"],
   },
   {
     id: "airgeddon",
     name: "Airgeddon",
-    blurb: "Auditoría de redes wifi: captura de tráfico, cracking y evil twin.",
     icon: "airgeddon",
     categories: ["seguridad", "pentesting", "wifi"],
   },
   {
     id: "humble",
     name: "Humble",
-    blurb: "Inspecciona las cabeceras HTTP de un sitio y te dice qué delatan.",
     categories: ["seguridad", "pentesting", "escaneo"],
   },
   {
     id: "katana",
     name: "Katana",
-    blurb: "Crawler rápido para mapear la superficie web.",
     icon: "katana",
     categories: ["seguridad", "pentesting", "escaneo"],
   },
   {
     id: "orca",
     name: "Orca",
-    blurb:
-      "Orquestador de agentes de código en paralelo, cada uno en su worktree de git.",
     icon: "orca",
     invert: true,
     categories: ["ade", "desarrollo", "ia"],
@@ -391,7 +344,6 @@ export const tools = [
   {
     id: "t3code",
     name: "T3 Code",
-    blurb: "Interfaz unificada para controlar tus agentes de código.",
     icon: "t3code",
     categories: ["ade", "desarrollo", "ia"],
   },

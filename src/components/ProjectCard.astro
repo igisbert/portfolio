@@ -5,12 +5,11 @@ import Pill from "./Pill.astro";
 import ViewGithubLinkButton from "./ViewGithubLinkButton.astro";
 import ViewProjectLinkButton from "./ViewProjectLinkButton.astro";
 import { toLocale } from "@/i18n/locales";
-import { sourceLang } from "@/i18n/dict";
+import { contentLang, projectDescriptionKey, tContent } from "@/i18n/content";
 
 interface Props {
   name: string;
   url: string;
-  description: string;
   repository: string;
   image: string;
   hoverInset?: string;
@@ -20,20 +19,11 @@ interface Props {
   categories?: string[];
 }
 
-const {
-  name,
-  url,
-  description,
-  repository,
-  image,
-  tech,
-  index,
-  hasWebBase,
-  hoverInset,
-  categories,
-} = Astro.props;
+const { name, url, repository, image, tech, index, hasWebBase, hoverInset, categories } =
+  Astro.props;
 
 const locale = toLocale(Astro.currentLocale);
+const descriptionKey = projectDescriptionKey(image);
 const img = `/projects/${image}.webp`;
 const newIndex = typeof index === "number" ? index + 1 : null;
 const techSanitized = tech.replace(/,\s+/g, ",");
@@ -49,7 +39,9 @@ const techSanitized = tech.replace(/,\s+/g, ",");
   </div>
   <div class="project-info">
     <h3>{name}</h3>
-    <p lang={sourceLang(locale)}>{description}</p>
+    <p lang={contentLang(locale, descriptionKey)}>
+      {tContent(locale, descriptionKey)}
+    </p>
     <div class="tech">
       {hasWebBase && <PillBase />}
       {techSanitized.split(",").map((t) => <Pill tech={t} />)}
