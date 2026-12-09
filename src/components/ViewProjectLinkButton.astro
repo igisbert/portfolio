@@ -1,19 +1,20 @@
 ---
+import LinkIcon from "@/components/icons/link.svg";
+import { toLocale } from "@/i18n/locales";
+import { t } from "@/i18n/dict";
+
 interface Props {
   name: string;
   url: string;
-  text?: string;
 }
 
-const { name, url, text } = Astro.props;
+const { name, url } = Astro.props;
 
-const buttonText = text ?? "Visitar";
-
-import LinkIcon from "@/components/icons/link.svg";
+const locale = toLocale(Astro.currentLocale);
 ---
 
 <a href={url} target="_blank">
-  <span>{buttonText} {name}</span>
+  <span>{t(locale, "projects.visit", { name })}</span>
   <LinkIcon />
 </a>
 

@@ -13,7 +13,7 @@ export function setSfxOn(on: boolean): void {
   document.documentElement.toggleAttribute("data-sfx-off", !on);
 }
 
-// UI sounds: soft, warm and tactile — a wooden tap and a muted knock.
+// UI sounds: a wooden tap and a muted knock, soft, warm and tactile.
 // Filtered noise only (no oscillators). Shaping rules: gentle highs
 // (nothing above ~3 kHz carries energy), slightly softer attacks so
 // repeated plays don't fatigue, low gains, and resonant bandpasses so the
@@ -88,7 +88,7 @@ async function getPlayers(): Promise<Partial<Record<SfxName, () => unknown>>> {
 /**
  * Fire a sound effect. Never throws and never blocks: playback is
  * best-effort feedback, so any failure (unsupported context, blocked
- * autoplay) is swallowed — the UI action itself has already happened.
+ * autoplay) is swallowed; the UI action itself has already happened.
  */
 export async function playSfx(name: SfxName): Promise<void> {
   try {
@@ -102,7 +102,7 @@ export async function playSfx(name: SfxName): Promise<void> {
 
 /**
  * Tick on every in-site link click: section anchors, the back link, the
- * language switch, card links — anything whose `origin` matches the page.
+ * language switch, card links, anything whose `origin` matches the page.
  * External links (GitHub, LinkedIn, Astro, project sites) stay silent.
  * `data-action` links are excluded too: actions.ts already plays their own
  * tick, so counting them here would double the sound.

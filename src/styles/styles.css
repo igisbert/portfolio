@@ -149,13 +149,6 @@ html.light {
   outline-offset: 3px;
 }
 
-@supports (scrollbar-color: auto) {
-  html {
-    scrollbar-color: var(--glow-color-75) var(--background-color);
-    scrollbar-width: thin;
-  }
-}
-
 /* Animaciones para dar feedback al usuario al navegar en conexiones lentas */
 
 @keyframes pulse {
@@ -174,14 +167,17 @@ html.light {
 
 @keyframes pulse-light {
   0% {
-    box-shadow: 0 0 5px color-mix(in srgb, var(--background-color), transparent 50%);
+    box-shadow: 0 0 5px
+      color-mix(in srgb, var(--background-color), transparent 50%);
   }
 
   50% {
-    box-shadow: 0 0 20px color-mix(in srgb, var(--background-color), transparent 0%);
+    box-shadow: 0 0 20px
+      color-mix(in srgb, var(--background-color), transparent 0%);
   }
 
   100% {
-    box-shadow: 0 0 5px color-mix(in srgb, var(--background-color), transparent 50%);
+    box-shadow: 0 0 5px
+      color-mix(in srgb, var(--background-color), transparent 50%);
   }
 }

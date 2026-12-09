@@ -2,7 +2,7 @@ import { DEFAULT_LOCALE, type Locale } from "./locales";
 
 /**
  * El español es la fuente: define el conjunto de claves y sus textos.
- * `ca` y `en` son parciales a propósito — una clave ausente cae al español y
+ * `ca` y `en` son parciales a propósito: una clave ausente cae al español y
  * avisa por consola, que es la forma de detectar lo que falta.
  *
  * Solo entra aquí el *chrome*: lo que es interfaz. El contenido (descripciones
@@ -30,6 +30,7 @@ const es = {
   "projects.blurb": "Y si te gusta ver cosas recreadas con CSS...",
   "projects.drawsCta": "¡Échale un ojo a mis dibujos!",
   "projects.viewAll": "Ver todos los proyectos",
+  "projects.visit": "Visitar {name}",
 
   // Dibujos
   "draws.view": "Ver dibujo",
@@ -150,6 +151,7 @@ const ca: Partial<Record<DictKey, string>> = {
   "projects.blurb": "I si t'agrada veure coses recreades amb CSS...",
   "projects.drawsCta": "Fes-li una ullada als meus dibuixos!",
   "projects.viewAll": "Veure tots els projectes",
+  "projects.visit": "Visita {name}",
   "draws.view": "Veure dibuix",
   "draws.alt": "Dibuix fet amb CSS",
   "drawsPage.title": "Dibuixos CSS",
@@ -242,6 +244,7 @@ const en: Partial<Record<DictKey, string>> = {
   "projects.blurb": "What if you like seeing things rebuilt with CSS...",
   "projects.drawsCta": "Take a look at my drawings!",
   "projects.viewAll": "See all projects",
+  "projects.visit": "Visit {name}",
   "draws.view": "View drawing",
   "draws.alt": "Drawing made with CSS",
   "drawsPage.title": "CSS drawings",
@@ -275,7 +278,7 @@ const en: Partial<Record<DictKey, string>> = {
     "No cookies or analytics, only your theme is stored in the browser.",
   "title.home": "Iñaki's portfolio",
   "meta.home":
-    "Iñaki Gisbert's portfolio — frontend developer with a cybersecurity background.",
+    "Iñaki Gisbert's portfolio, frontend developer with a cybersecurity background.",
   "meta.projects":
     "Every project by Iñaki Gisbert: games, AI tools, security and more.",
   "meta.draws":
