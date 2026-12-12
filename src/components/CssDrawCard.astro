@@ -25,7 +25,9 @@ const descriptionKey = drawDescriptionKey(link);
     <img
       class="img"
       src=`/dibujos-css/images/${img}.webp`
-      alt={t(locale, "draws.alt")}
+      alt={`${name}: ${t(locale, "draws.alt")}`}
+      loading="lazy"
+      decoding="async"
     />
   </div>
   <div class="draw-info">
@@ -70,6 +72,9 @@ const descriptionKey = drawDescriptionKey(link);
 
   .img {
     width: 75%;
+    /* All five thumbnails are square crops; reserving the ratio keeps
+       the card from jumping while the image loads. */
+    aspect-ratio: 1;
     border-radius: 2rem;
     outline: 2px solid var(--glow-color);
   }

@@ -27,7 +27,10 @@ const initials = name
 ---
 
 <button
+  type="button"
   popovertarget={`skill-${id}`}
+  aria-controls={`skill-${id}`}
+  aria-expanded="false"
   class="tool"
   style={`anchor-name: --skill-${id}`}
 >
@@ -49,6 +52,8 @@ const initials = name
 
 <div
   popover
+  role="dialog"
+  aria-label={name}
   id={`skill-${id}`}
   class="tool-popover"
   style={`position-anchor: --skill-${id}`}

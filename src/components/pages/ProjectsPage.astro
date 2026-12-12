@@ -25,6 +25,12 @@ const locale = toLocale(Astro.currentLocale);
         </button>
       ))
     }
+    <span
+      class="sr-only"
+      role="status"
+      data-filter-status
+      data-result-one={t(locale, "projectsPage.resultOne")}
+      data-results={t(locale, "projectsPage.results")}></span>
   </div>
   <div class="grid">
     {
@@ -127,6 +133,7 @@ const locale = toLocale(Astro.currentLocale);
         .forEach((b) =>
           b.setAttribute("aria-pressed", String(b === btn ? "true" : "false")),
         );
+      let visible = 0;
       document
         .querySelectorAll(".grid article[data-categories]")
         .forEach((card) => {
@@ -136,7 +143,20 @@ const locale = toLocale(Astro.currentLocale);
               .split(" ")
               .includes(filter);
           card.toggleAttribute("hidden", !matches);
+          if (matches) visible += 1;
         });
+      const status = document.querySelector<HTMLElement>(
+        "[data-filter-status]",
+      );
+      if (status) {
+        status.textContent =
+          visible === 1
+            ? (status.dataset.resultOne ?? "")
+            : (status.dataset.results ?? "").replace(
+                "{count}",
+                String(visible),
+              );
+      }
     });
   }
   initProjectFilters();

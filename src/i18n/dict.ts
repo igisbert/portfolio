@@ -21,7 +21,7 @@ const es = {
   "nav.back": "Volver",
 
   // Chrome global
-  "lang.aria": "Elegir idioma",
+  "lang.aria": "Idioma actual: {name}. Elegir idioma",
   "sfx.toggle": "Activar o desactivar el sonido",
   "theme.toggle": "Activar o desactivar el tema claro",
   "links.newTab": "se abre en una pestaña nueva",
@@ -50,6 +50,8 @@ const es = {
   "projectsPage.title": "Todos los proyectos",
   "projectsPage.filterAria": "Filtrar por categoría",
   "projectsPage.all": "Todos",
+  "projectsPage.resultOne": "1 proyecto",
+  "projectsPage.results": "{count} proyectos",
 
   // 404
   "notFound.title": "404 · Página no encontrada",
@@ -157,7 +159,7 @@ const ca: Partial<Record<DictKey, string>> = {
   "nav.about": "Sobre mi",
   "nav.menu": "Obre el menú",
   "nav.back": "Torna",
-  "lang.aria": "Triar l'idioma",
+  "lang.aria": "Idioma actual: {name}. Triar l'idioma",
   "sfx.toggle": "Activar o desactivar el so",
   "theme.toggle": "Activa o desactiva el tema clar",
   "links.newTab": "s'obre en una pestanya nova",
@@ -178,6 +180,8 @@ const ca: Partial<Record<DictKey, string>> = {
   "projectsPage.title": "Tots els projectes",
   "projectsPage.filterAria": "Filtrar per categoria",
   "projectsPage.all": "Tots",
+  "projectsPage.resultOne": "1 projecte",
+  "projectsPage.results": "{count} projectes",
   "notFound.title": "404 · Pàgina no trobada",
   "notFound.cat": "Aquesta adreça l'ha amagat el gat sota el llit.",
   "notification.text":
@@ -261,7 +265,7 @@ const en: Partial<Record<DictKey, string>> = {
   "nav.about": "About",
   "nav.menu": "Open menu",
   "nav.back": "Back",
-  "lang.aria": "Choose language",
+  "lang.aria": "Current language: {name}. Choose a language",
   "sfx.toggle": "Toggle sound",
   "theme.toggle": "Toggle light theme",
   "links.newTab": "opens in a new tab",
@@ -282,6 +286,8 @@ const en: Partial<Record<DictKey, string>> = {
   "projectsPage.title": "All projects",
   "projectsPage.filterAria": "Filter by category",
   "projectsPage.all": "All",
+  "projectsPage.resultOne": "1 project",
+  "projectsPage.results": "{count} projects",
   "notFound.title": "404 · Page not found",
   "notFound.cat": "The cat hid this address under the bed.",
   "notification.text":

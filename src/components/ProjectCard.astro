@@ -49,7 +49,7 @@ const techSanitized = tech.replace(/,\s+/g, ",");
 >
   <div class="project-image">
     <MeshGradient />
-    <img src={img} alt="" />
+    <img src={img} alt={name} loading="lazy" decoding="async" />
   </div>
   <div class="project-info">
     <Heading class="project-name">{name}</Heading>

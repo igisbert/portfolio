@@ -15,6 +15,8 @@ const images = files.map((f) => ({ src: `/avatar/${f}` }));
 // DOM order is paint order: last child renders on top. Reversed so
 // the original (1) starts on top with no JS, and prepending the
 // flown card keeps the next one on top: 1 -> 2 -> ... -> N -> 1.
+// The last two also load eagerly: the peek hint slides the top one
+// aside to reveal the second.
 const ordered = images.length > 1 ? [...images].reverse() : images;
 ---
 
@@ -27,8 +29,15 @@ const ordered = images.length > 1 ? [...images].reverse() : images;
       data-peek
       aria-label={t(locale, "photo.swap")}
     >
-      {ordered.map((img) => (
-        <img src={img.src} alt="" aria-hidden="true" />
+      {ordered.map((img, index) => (
+        <img
+          src={img.src}
+          alt=""
+          aria-hidden="true"
+          loading={index >= ordered.length - 2 ? "eager" : "lazy"}
+          fetchpriority={index >= ordered.length - 2 ? "high" : "low"}
+          decoding="async"
+        />
       ))}
     </button>
   )

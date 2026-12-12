@@ -26,7 +26,9 @@ const others = LOCALES.filter((code) => code !== locale);
     type="button"
     popovertarget="lang-popover"
     class="lang-trigger"
-    aria-label={t(locale, "lang.aria")}
+    aria-controls="lang-popover"
+    aria-expanded="false"
+    aria-label={t(locale, "lang.aria", { name: currentLabel })}
   >
     <span class="lang-label-stack">
       <span class="current-lang">{currentLabel}</span>
@@ -196,3 +198,24 @@ const others = LOCALES.filter((code) => code !== locale);
     }
   }
 </style>
+
+<script>
+  // Keep aria-expanded in step with the popover, like the mobile menu.
+  function initLangSelect() {
+    const button =
+      document.querySelector<HTMLButtonElement>(".lang-trigger");
+    const popover = document.getElementById("lang-popover");
+    if (!button || !popover || popover.dataset.bound) return;
+    popover.dataset.bound = "true";
+    const syncLangButton = () =>
+      button.setAttribute(
+        "aria-expanded",
+        String(popover.matches(":popover-open")),
+      );
+    popover.addEventListener("toggle", syncLangButton);
+    syncLangButton();
+  }
+
+  initLangSelect();
+  document.addEventListener("astro:page-load", initLangSelect);
+</script>

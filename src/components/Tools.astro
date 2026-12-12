@@ -271,14 +271,19 @@ const groups = mainCategories
     true,
   );
 
-  // Cache real heights after each open for sharper flips next time.
+  // Sync the invoker's aria-expanded with the popover state, and cache
+  // real heights after each open for sharper flips next time.
   // toggle does not bubble, hence capture.
   document.addEventListener(
     "toggle",
     (e) => {
       const popover = e.target as HTMLElement | null;
-      if (!popover?.matches?.(".tool-popover:popover-open")) return;
-      if (!popover.id) return;
+      if (!popover?.matches?.(".tool-popover") || !popover.id) return;
+      const isOpen = popover.matches(":popover-open");
+      document
+        .querySelector(`button.tool[popovertarget="${popover.id}"]`)
+        ?.setAttribute("aria-expanded", String(isOpen));
+      if (!isOpen) return;
       const height = popover.getBoundingClientRect().height;
       if (height > 0) popoverHeights.set(popover.id, height);
     },

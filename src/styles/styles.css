@@ -164,6 +164,19 @@ html.light {
   border: 0;
 }
 
+/* Forced-colors strips backgrounds, which would leave the
+   gradient-clipped headings invisible. !important is needed to beat
+   the scoped component styles that set the transparent fill. */
+@media (forced-colors: active) {
+  .role,
+  .css-draws-card h3 {
+    background: none !important;
+    background-clip: border-box !important;
+    -webkit-background-clip: border-box !important;
+    -webkit-text-fill-color: CanvasText !important;
+  }
+}
+
 /* Animaciones para dar feedback al usuario al navegar en conexiones lentas */
 
 @keyframes pulse {
