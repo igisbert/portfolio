@@ -2,11 +2,7 @@ import { defineConfig } from "astro/config";
 import sitemap from "@astrojs/sitemap";
 
 export default defineConfig({
-  // Temporal hasta que se decida el dominio real: reservado por la IANA
-  // para documentación, así que nunca puede ser un sitio real. Todo lo que
-  // sale de aquí se hornea en el HTML durante el build, así que el dominio
-  // bueno entra con un rebuild. No desplegar builds hechos con este.
-  site: "https://example.com",
+  site: "https://igisbert.dev",
   i18n: {
     defaultLocale: "es",
     locales: ["es", "ca", "en"],

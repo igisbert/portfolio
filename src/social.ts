@@ -6,7 +6,7 @@ import type { Locale } from "@/i18n/locales";
 // Nothing here is translatable: labels live in src/i18n/dict.ts.
 
 /** Copied to the clipboard by the `email` action. */
-export const SOCIAL_EMAIL = "tu-correo@gmail.com";
+export const SOCIAL_EMAIL = "hola@igisbert.dev";
 
 /**
  * Profile URLs behind the GitHub and LinkedIn buttons (hero + footer bento).

@@ -32,6 +32,8 @@ const ordered = images.length > 1 ? [...images].reverse() : images;
       {ordered.map((img, index) => (
         <img
           src={img.src}
+          width="300"
+          height="300"
           alt=""
           aria-hidden="true"
           loading={index >= ordered.length - 2 ? "eager" : "lazy"}
@@ -46,7 +48,10 @@ const ordered = images.length > 1 ? [...images].reverse() : images;
 <style>
   .photo-deck {
     display: grid;
-    max-width: 300px;
+    /* Definite size up front: without it the button shrinks to its
+       border while the top photo is still loading on slow connections. */
+    width: min(300px, calc(100vw - 4rem));
+    aspect-ratio: 1;
     margin: 0;
     padding: 0;
     border: 4px solid var(--glow-color);

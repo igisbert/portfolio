@@ -34,7 +34,7 @@ const locale = toLocale(Astro.currentLocale);
       <div class="css-draws-card">
         <h3>{t(locale, "projects.blurb")}</h3>
         <a href={getRelativeLocaleUrl(locale, "dibujos-css")} class="css-draws-link"
-          >{t(locale, "projects.drawsCta")} <PaletteIcon />
+          >{t(locale, "projects.drawsCta")} <PaletteIcon aria-hidden="true" />
         </a>
       </div>
     </div>
