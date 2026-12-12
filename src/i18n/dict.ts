@@ -90,7 +90,7 @@ const es = {
   "meta.projects":
     "Todos los proyectos de Iñaki Gisbert: juegos, herramientas de IA, seguridad y mucho más.",
   "meta.draws":
-    "Dibujos hechos solo con CSS: Nintendo Gamecube, Nothing Phone, Pikachu, Pokeballs y Switch.",
+    "Dibujos hechos solo con CSS: Nintendo GameCube, Nothing Phone, Pikachu, Pokeballs y Switch.",
   "meta.draw": "{name}, un dibujo hecho enteramente con CSS.",
 
   // Categorías de herramientas
@@ -189,7 +189,7 @@ const ca: Partial<Record<DictKey, string>> = {
   "meta.projects":
     "Tots els projectes d'Iñaki Gisbert: jocs, eines d'IA, seguretat i molt més.",
   "meta.draws":
-    "Dibuixos fets només amb CSS: Nintendo Gamecube, Nothing Phone, Pikachu, Pokeballs i Switch.",
+    "Dibuixos fets només amb CSS: Nintendo GameCube, Nothing Phone, Pikachu, Pokeballs i Switch.",
   "meta.draw": "{name}, un dibuix fet enterament amb CSS.",
   "category.sistema-operativo": "Sistema Operatiu",
   "category.seguridad": "Ciberseguretat",
@@ -228,7 +228,7 @@ const ca: Partial<Record<DictKey, string>> = {
   "projectCategory.multimedia": "Multimèdia",
   "projectCategory.colecciones": "Col·leccions",
   "projectCategory.idiomas": "Idiomes",
-  "projectCategory.clima": "Clima",
+  "projectCategory.clima": "Temps",
 };
 
 const en: Partial<Record<DictKey, string>> = {
@@ -282,7 +282,7 @@ const en: Partial<Record<DictKey, string>> = {
   "meta.projects":
     "Every project by Iñaki Gisbert: games, AI tools, security and more.",
   "meta.draws":
-    "Drawings made with CSS only: Nintendo Gamecube, Nothing Phone, Pikachu, Pokeballs and Switch.",
+    "Drawings made only with CSS: Nintendo GameCube, Nothing Phone, Pikachu, Pokeballs and Switch.",
   "meta.draw": "{name}, a drawing made entirely with CSS.",
   "category.sistema-operativo": "Operating System",
   "category.seguridad": "Cybersecurity",

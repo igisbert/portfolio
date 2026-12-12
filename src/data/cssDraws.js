@@ -8,7 +8,7 @@ export const cssDraws = [
   },
   {
     link: "gamecube",
-    name: "Nintendo Gamecube",
+    name: "Nintendo GameCube",
     img: "gamecube",
   },
   {

@@ -64,7 +64,7 @@ export const es = {
   "project.humblescreenrecorder.description":
     "Aplicación de grabación de pantalla para crear vídeos de lo que se muestra en tu pantalla. Permite grabar una pestaña de tu navegador, una aplicación o el escritorio completo. Permite recortar el vídeo antes de descargar.",
   "project.newqr.description":
-    "Aplicación de línea de comandos para generar códigos QR. Permite generar códigos QR de texto, URL, vCard, WiFi y más. Puedes guardarlo como imagen PNG o SVG.",
+    "Aplicación de línea de comandos para generar códigos QR. Permite generar códigos QR de texto, URL, vCard, Wi-Fi y más. Puedes guardarlo como imagen PNG o SVG.",
   "project.cryptopassword.description":
     "Generador de contraseñas seguras. Permite crear contraseñas criptográficamente seguras utilizando la API de Crypto del navegador. Puedes personalizar la longitud, incluir caracteres especiales, números y letras mayúsculas y minúsculas.",
   "project.guessthearena.description":
@@ -157,7 +157,7 @@ export const es = {
   "tool.netcat.blurb": "La navaja suiza del TCP: conexiones y transferencias.",
   "tool.seclists.blurb": "La colección de wordlists para todo lo demás.",
   "tool.airgeddon.blurb":
-    "Auditoría de redes wifi: captura de tráfico, cracking y evil twin.",
+    "Auditoría de redes Wi-Fi: captura de tráfico, cracking y evil twin.",
   "tool.humble.blurb":
     "Inspecciona las cabeceras HTTP de un sitio y te dice qué delatan.",
   "tool.katana.blurb": "Crawler rápido para mapear la superficie web.",
@@ -255,7 +255,7 @@ export const ca: Partial<Record<ContentKey, string>> = {
   "project.humblescreenrecorder.description":
     "Aplicació de gravació de pantalla per crear vídeos del que es mostra a la pantalla. Permet gravar una pestanya del navegador, una aplicació o l'escriptori complet. Permet retallar el vídeo abans de descarregar-lo.",
   "project.newqr.description":
-    "Aplicació de línia de comandes per generar codis QR. Permet generar codis QR de text, URL, vCard, WiFi i més. Pots desar-lo com a imatge PNG o SVG.",
+    "Aplicació de línia de comandes per generar codis QR. Permet generar codis QR de text, URL, vCard, Wi-Fi i més. Pots desar-lo com a imatge PNG o SVG.",
   "project.cryptopassword.description":
     "Generador de contrasenyes segures. Permet crear contrasenyes criptogràficament segures utilitzant l'API de Crypto del navegador. Pots personalitzar la longitud, incloure caràcters especials, números i lletres majúscules i minúscules.",
   "project.guessthearena.description":
@@ -304,7 +304,7 @@ export const ca: Partial<Record<ContentKey, string>> = {
     "Runtime de JavaScript per a scripts, servidors i automatitzacions.",
   "tool.voicebox.blurb": "Clonació i generació de veu amb IA.",
   "tool.git.blurb":
-    "Control de versions i base dels meus fluxos amb hooks i CI.",
+    "Control de versions i base dels meus fluxos de treball amb hooks i CI.",
   "tool.whisper.blurb": "Transcripció de veu a text que funciona en local.",
   "tool.llamacpp.blurb": "LLMs en local, sense núvol ni límits.",
   "tool.stablediffusioncpp.blurb":
@@ -321,7 +321,7 @@ export const ca: Partial<Record<ContentKey, string>> = {
     "La consola de Windows amb pestanyes, panells i acceleració per GPU.",
   "tool.nmap.blurb":
     "Escàner de ports per veure quins serveis exposa cada màquina.",
-  "tool.hashcat.blurb": "Cracking d'hashes a la velocitat de la GPU.",
+  "tool.hashcat.blurb": "Cracking de hashes a la velocitat de la GPU.",
   "tool.hydra.blurb":
     "Força bruta contra inicis de sessió de serveis de xarxa.",
   "tool.john.blurb": "Desxifrador de contrasenyes per força bruta.",
@@ -339,14 +339,14 @@ export const ca: Partial<Record<ContentKey, string>> = {
     "Equip domèstic que faig servir de servidor, laboratori o el que toqui.",
   "tool.apktool.blurb": "Descompila i torna a empaquetar apps d'Android.",
   "tool.wireguard.blurb":
-    "VPN lleugera que no cau en canviar de xarxa.",
+    "VPN lleugera que no es talla en canviar de xarxa.",
   "tool.wafw00f.blurb": "Detecta quin firewall protegeix cada web.",
   "tool.wpscan.blurb": "Auditoria de WordPress: temes, plugins i usuaris.",
   "tool.whatweb.blurb": "Empremta digital de webs: què hi ha darrere de cada lloc.",
   "tool.netcat.blurb": "La navalla suïssa del TCP: connexions i transferències.",
   "tool.seclists.blurb": "La col·lecció de wordlists per a la resta.",
   "tool.airgeddon.blurb":
-    "Auditoria de xarxes wifi: captura de tràfic, cracking i evil twin.",
+    "Auditoria de xarxes Wi-Fi: captura de tràfic, cracking i evil twin.",
   "tool.humble.blurb":
     "Inspecciona les capçaleres HTTP d'un lloc i et diu què delaten.",
   "tool.katana.blurb": "Crawler ràpid per mapejar la superfície web.",
@@ -367,7 +367,7 @@ export const ca: Partial<Record<ContentKey, string>> = {
 
   // Sobre mí
   "about.tech.1":
-    "Vaig començar a enredar-me amb telèfons Android per gust i per curiositat. M'agradava veure que podia ampliar les capacitats del meu telèfon amb mods, kernels i custom roms. Després d'espatllar i arreglar el mòbil incontables vegades, fins i tot vaig arribar a crear la meva pròpia ROM per al Galaxy S3 a partir d'una base cuinada per la comunitat. Vaig modificar les aplicacions del sistema per donar-les un estil propi, vaig crear les meves pròpies icones, vaig injectar mods a l'aplicació d'ajusts per estendre les funcionalitats del mòbil i, al final, el meu telèfon tenia un aspecte i unes característiques úniques.",
+    "Vaig començar a trastejar amb telèfons Android per gust i per curiositat. M'agradava veure que podia ampliar les capacitats del meu telèfon amb mods, kernels i custom ROMs. Després d'espatllar i arreglar el mòbil incontables vegades, fins i tot vaig arribar a crear la meva pròpia ROM per al Galaxy S3 a partir d'una base cuinada per la comunitat. Vaig modificar les aplicacions del sistema per donar-les un estil propi, vaig crear les meves pròpies icones, vaig injectar mods a l'aplicació d'ajusts per ampliar les funcionalitats del mòbil i, al final, el meu telèfon tenia un aspecte i unes característiques úniques.",
   "about.tech.2":
     "Durant aquella època també vaig començar a crear tutorials i a donar ajuda en coneguts fòrums de l'època. Vaig ajudar molta gent a no ensopegar amb les mateixes pedres que jo. Encara que no tothom era amable ni agraït, em resultava molt gratificant ajudar la gent i veure-la contenta amb el resultat aconseguit.",
   "about.tech.3":
@@ -422,7 +422,7 @@ export const en: Partial<Record<ContentKey, string>> = {
   "project.stablediffusioncppui.description":
     "Desktop app for generating images with StableDiffusionCpp. Supports text-to-image, image2image, mask inpainting and upscaling. You can save models, parameters and prompts to reuse them with one click, and improve prompts with the Gemini API.",
   "project.naturalffmpeg.description":
-    "Desktop program for using FFmpeg in natural language thanks to the Gemini API. Add files and videos, write a prompt and get the matching command. Includes presets, a history of saved commands and a RAG system that injects FFmpeg docs into the prompt.",
+    "Desktop program for using FFmpeg in natural language thanks to the Gemini API. You can add files and videos, write a prompt and get the matching command. Includes presets, a history of saved commands and a RAG system that injects FFmpeg docs into the prompt.",
   "project.xssjuego.description":
     "A game for learning about XSS vulnerabilities. You get seven scenarios with XSS flaws, increasingly difficult, and you have to exploit them to move on to the next level. The exercises vary and come with three hints to help you solve them.",
   "project.randokemon.description":
@@ -432,35 +432,35 @@ export const en: Partial<Record<ContentKey, string>> = {
   "project.meowmory.description":
     "A memory game with photos of my cat. Several photos of my cat are shown face down and you have to match the pairs. Three levels, each harder than the last, and a scoring system so you can compete against yourself.",
   "project.mdvquotes.description":
-    "A collection of quotes from the Mínimo de Veterano podcast. Filter by participant or search the quotes by text. You can also turn quotes into images to share on social media, in both vertical and horizontal formats.",
+    "A collection of quotes from the Mínimo de Veterano podcast. You can filter by participant or search the quotes by text. You can also turn quotes into images to share on social media, in both vertical and horizontal formats.",
   "project.whisperweb.description":
     "Web app for transcribing audio to text using Whisper's 'Tiny', 'Base' and 'Small' models. Supports several languages. Everything runs in the browser; no data is sent to external servers.",
   "project.pixelodia.description":
-    "A game where you guess songs from a tiny snippet. Get it right and the song's image despixels, then you move on to the next one. Check your stats to see how many you got right and on which attempt. Music and images from the iTunes API.",
+    "A game where you guess songs from a tiny snippet. Get it right and the song's image despixels, then you move on to the next one. You can check your stats to see how many you got right and on which attempt. Music and images from the iTunes API.",
   "project.imodify.description":
-    "A command-line app for processing images. Resize, crop, rotate, change format and quality, and apply filters. It can also remove image backgrounds using AI. Everything runs on your device.",
+    "A command-line app for processing images. You can resize, crop, rotate, change the format and quality, and apply filters. It can also remove image backgrounds using AI. Everything runs on your device.",
   "project.humblescreenrecorder.description":
-    "A screen recorder for making videos of whatever is on your screen. Record a browser tab, an application or the whole desktop. You can trim the video before downloading it.",
+    "A screen recorder for making videos of whatever is on your screen. You can record a browser tab, an application or the whole desktop. You can trim the video before downloading it.",
   "project.newqr.description":
-    "A command-line app for generating QR codes. Create QR codes for text, URLs, vCards, Wi-Fi and more. Save them as PNG or SVG images.",
+    "A command-line app for generating QR codes. You can create QR codes for text, URLs, vCards, Wi-Fi and more, and save them as PNG or SVG images.",
   "project.cryptopassword.description":
-    "A secure password generator. Create cryptographically strong passwords using the browser's Crypto API. Customize the length and include special characters, numbers, and uppercase and lowercase letters.",
+    "A secure password generator. You can create cryptographically strong passwords using the browser's Crypto API, customize the length and include special characters, numbers, and uppercase and lowercase letters.",
   "project.guessthearena.description":
     "A small quiz game where you guess which arena each NBA team plays in. You get several options and pick the right one. At the end you see your score and can share the result on social media.",
   "project.recetas.description":
-    "A site where I keep my cooking recipes. Filter by category or search by text. The recipes, written in Markdown, show up on their own page with ingredients, steps and tips. Each recipe includes a macros chart.",
+    "A site where I keep my cooking recipes. You can filter by category or search by text. The recipes, written in Markdown, show up on their own page with ingredients, steps and tips. Each recipe includes a macros chart.",
   "project.jueguitos.description":
     "A collection of my Steam games. Shows the 20 most played games and the ones I've completed.",
   "project.nothingweather.description":
     "A weather app with Nothing's design language. Uses the NDot font and a 'display matrix' to display the weather icon.",
   "project.translatorapi.description":
-    "An adaptation of Google Translate built on Chrome's Translator API. Translate text between languages using the AI that ships with Chrome.",
+    "An adaptation of Google Translate built on Chrome's Translator API. You can translate text between languages using the AI that ships with Chrome.",
   "project.pdfunite.description":
-    "A command-line app that merges several PDF files into one. Combine PDFs quickly and easily from the terminal, with no third-party services involved.",
+    "A command-line app that merges several PDF files into one. You can combine PDFs quickly and easily from the terminal, with no third-party services involved.",
   "project.hashtool.description":
-    "A desktop tool for comparing and computing file hashes. Compute the hash of a text string or a file.",
+    "A desktop tool for comparing and computing file hashes. You can compute the hash of a text string or a file.",
   "project.minimofm.description":
-    "A player for the Mínimo de Veterano podcast so you can listen to every episode, including the ones missing from platforms like Spotify. Listen, track what you've heard and save your favorites.",
+    "A player for the Mínimo de Veterano podcast so you can listen to every episode, including the ones missing from platforms like Spotify. You can listen to episodes, track what you've heard and save your favorites.",
   "project.machiverse.description":
     "A gallery of images generated with FaceFusion, putting Javier Machicado's face on famous characters and history's greatest celebrities.",
   "project.gatoleria.description":
@@ -510,7 +510,7 @@ export const en: Partial<Record<ContentKey, string>> = {
   "tool.subfinder.blurb": "Passive subdomain enumeration.",
   "tool.metasploit-framework.blurb":
     "An exploitation framework with thousands of modules.",
-  "tool.dalfox.blurb": "Like SQLMap, but for XSS: detect and exploit.",
+  "tool.dalfox.blurb": "Like SQLMap, but for XSS: detects and exploits.",
   "tool.raspbian.blurb":
     "A home machine I use as a server, a lab, or whatever the day needs.",
   "tool.apktool.blurb": "Decompiles and repackages Android apps.",
@@ -535,7 +535,7 @@ export const en: Partial<Record<ContentKey, string>> = {
   "draw.gamecube.description":
     "The full console, with its ports and memory card slots.",
   "draw.switch.description":
-    "Both joycons and the screen, with glows and reflections.",
+    "Both joycons and the screen, with highlights and reflections.",
   "draw.pikachu.description": "Pikachu drawn pixel by pixel.",
   "draw.nothing-phone-3.description":
     "The camera trio and the 'dot-matrix' on the back of the Nothing Phone (3).",
@@ -546,11 +546,11 @@ export const en: Partial<Record<ContentKey, string>> = {
   "about.tech.2":
     "Back then I also started writing tutorials and helping out on the well-known forums of the era. I kept plenty of people from tripping over the same stones I did. Not everyone was kind or grateful, but helping people and seeing them happy with the result was deeply rewarding.",
   "about.tech.3":
-    "Somewhere along the Android scene I started studying web development. Class gave me the foundation, but what actually taught me was the practice and digging things up on my own, like everyone else.",
+    "Somewhere in the Android scene I started studying web development. Class gave me the foundation, but what actually taught me was the practice and digging things up on my own, like everyone else.",
   "about.tech.4":
-    "These days, with AI agents, code has been democratized: anyone with curiosity and motivation can build a website or a small app that works. And as wonderful as that seems, someone with knowledge finds it easier to steer the agent down the right path, has more precise vocabulary for describing what they want, and knows where to put the guardrails so the AI doesn't do things we never asked for. Most importantly, when the tokens run out or the model can't finish the job, with the right knowledge you can carry on yourself instead of getting stuck.",
+    "These days, with AI agents, code has been democratized: anyone with curiosity and motivation can build a website or a small app that works. And as wonderful as that seems, someone with knowledge finds it easier to steer the agent down the right path, has more precise vocabulary for describing what they want, and knows where to put the guardrails so the AI doesn't do things we don't want. Most importantly, when the tokens run out or the model can't finish the job, with the right knowledge you can carry on yourself instead of getting stuck.",
   "about.personal.1":
-    "I've played basketball since I was twelve. A school friend tricked me into coming to practice and I got hooked, not just for the pleasure of putting the ball through the hoop, but for everyone I've met, the moments, the laughs, the experiences and all that good stuff. If I were a kid again I'd pick basketball all over again, though my knees don't share that opinion.",
+    "I've played basketball since I was twelve. A school friend tricked me into going to play and I got hooked, not just for the pleasure of putting the ball through the hoop, but for everyone I've met, the moments, the laughs, the experiences and all that good stuff. If I were a kid again I'd pick basketball all over again, though my knees don't share that opinion.",
   "about.personal.2":
     "I've been playing video games for as long as I can remember. One fine day a Super Nintendo showed up at home and I was fascinated by the idea of controlling a little guy on the screen. Plenty of consoles and games have passed through my hands since, until I discovered the joys of PC gaming and Steam a few years ago. Short of an apocalypse, nothing is prying me away from it.",
   "about.personal.3":
@@ -563,13 +563,13 @@ export const en: Partial<Record<ContentKey, string>> = {
     "I coached a youth team at Club Bàsquet Amposta. Beyond helping them develop their technical skills, we had a philosophy of looking after the human side. If a kid was having a bad day, if someone treated a teammate badly, if we spotted anything off, we were always there.",
   "experience.ajuntament.role": "IT technician",
   "experience.ajuntament.description":
-    "My main job was maintaining and improving l'Ajuntament's website and publishing its content. The site didn't work on phones, so I made it responsive. On top of that I kept adding features and new sections to improve the user experience. Alongside this I provided technical support to staff and, occasionally, maintained certain machines.",
+    "My main job was maintaining and improving the Amposta town council website and publishing its content. The site didn't work on phones, so I made it responsive. On top of that I kept adding features and new sections to improve the user experience. Alongside this I provided technical support to staff and, occasionally, maintained certain machines.",
   "experience.burning-webs.role": "Web designer and developer",
   "experience.burning-webs.description":
     "With a couple of friends I tried to start a web design and development studio, our own way, with a creative and artistic approach that set us apart from the other shops in town. We built a few sites for real clients, and while we never managed to get established, we learned a lot and had a great time.",
   "experience.visualweb.role": "Web development intern",
   "experience.visualweb.description":
-    "I did my final internship for the advanced vocational qualification at VisualWeb. There we built a WordPress site for a client in the tourism sector, filled an interactive map with content and developed several custom CSS components to give it the look the client wanted.",
+    "I did my internship for the advanced vocational qualification at VisualWeb. There we built a WordPress site for a client in the tourism sector, filled an interactive map with content and developed several custom CSS components to give it the look the client wanted.",
 
   // Studies
   "studies.ciberseguridad.title": "Cybersecurity",
