@@ -95,7 +95,7 @@ export const es = {
   "tool.wsl2.blurb":
     "Windows Subsystem for Linux, para tener Linux dentro de Windows.",
   "tool.android.blurb":
-    "Sistema móvil de día a día, con Termux por si hace falta",
+    "Sistema móvil de día a día, con Termux por si hace falta.",
   "tool.kali.blurb": "Distro con todo el arsenal de auditoría preinstalado.",
   "tool.vscode.blurb":
     "El editor que uso para todo, con una extensión para casi cada lenguaje.",
@@ -237,11 +237,11 @@ export const ca: Partial<Record<ContentKey, string>> = {
   "project.naturalffmpeg.description":
     "Programa d'escriptori per fer servir FFmpeg amb llenguatge natural gràcies a l'API de Gemini. Permet afegir fitxers i vídeos, escriure un prompt i generar la comanda corresponent. Inclou presets, historial de comandes desades i un sistema RAG que injecta documentació de FFmpeg dins del prompt.",
   "project.xssjuego.description":
-    "Joc per aprendre sobre vulnerabilitats XSS. Se't presenten set escenaris amb vulnerabilitats XSS, cada vegada més difícils, i has d'explotar-los per avançar al nivell següent. Els exercicis són variats i compten amb tres pistes per ajudar-te a resoldre'ls.",
+    "Joc per aprendre sobre vulnerabilitats XSS. Se't presenten set escenaris amb vulnerabilitats XSS, cada vegada més difícils, i has d'explotar aquestes vulnerabilitats per avançar al nivell següent. Els exercicis són variats i compten amb tres pistes per ajudar-te a resoldre'ls.",
   "project.randokemon.description":
     "Joc de combats de Pokémon on els combatents i els seus atacs es generen de manera aleatòria. Combats ràpids 1v1: quan un Pokémon s'afebleix se'n generen dos més i segueixes jugant. Dades i sprites obtinguts amb la PokéAPI, música generada per Suno.",
   "project.lowvram.description":
-    "Pàgina web per mostrar què es pot fer i què no amb models d'Intel·ligència Artificial de pesos oberts i una targeta gràfica amb 8 GB de VRAM. Es mostra l'ús de LLM, models de difusió, models d'àudio, models de vídeo, models d'embeddings i més.",
+    "Pàgina web per mostrar què es pot fer i què no amb models d'intel·ligència artificial de pesos oberts en una targeta gràfica amb 8 GB de VRAM. Es mostra l'ús de LLM, models de difusió, models d'àudio, models de vídeo, models d'embeddings i més.",
   "project.meowmory.description":
     "Joc de memòria amb fotos del meu gat. Es mostren diverses fotos del meu gat boca avall i has de fer coincidir les parelles. Compta amb tres nivells, cada vegada més difícils, i un sistema de puntuació perquè puguis competir amb tu mateix.",
   "project.mdvquotes.description":
@@ -282,11 +282,11 @@ export const ca: Partial<Record<ContentKey, string>> = {
   // Blurbs de herramientas
   "tool.windows.blurb": "Sistema per jugar i per a les tasques del dia a dia.",
   "tool.linux.blurb":
-    "Sistema lliure per desenvolupar, auditar i experimentar sense límits.",
+    "Sistema lliure per desenvolupar, auditar i trastejar sense límits.",
   "tool.wsl2.blurb":
     "Windows Subsystem for Linux, per tenir Linux dins de Windows.",
   "tool.android.blurb":
-    "Sistema mòbil del dia a dia, amb Termux per si fa falta",
+    "Sistema mòbil del dia a dia, amb Termux per si fa falta.",
   "tool.kali.blurb": "Distro amb tot l'arsenal d'auditoria preinstal·lat.",
   "tool.vscode.blurb":
     "L'editor que faig servir per a tot, amb una extensió per a gairebé cada llenguatge.",
@@ -305,7 +305,7 @@ export const ca: Partial<Record<ContentKey, string>> = {
   "tool.voicebox.blurb": "Clonació i generació de veu amb IA.",
   "tool.git.blurb":
     "Control de versions i base dels meus fluxos amb hooks i CI.",
-  "tool.whisper.blurb": "Transcripció de veu a text funcionant en local.",
+  "tool.whisper.blurb": "Transcripció de veu a text que funciona en local.",
   "tool.llamacpp.blurb": "LLMs en local, sense núvol ni límits.",
   "tool.stablediffusioncpp.blurb":
     "Generació d'imatge amb IA en local, lleugera i ràpida.",
@@ -321,10 +321,10 @@ export const ca: Partial<Record<ContentKey, string>> = {
     "La consola de Windows amb pestanyes, panells i acceleració per GPU.",
   "tool.nmap.blurb":
     "Escàner de ports per veure quins serveis exposa cada màquina.",
-  "tool.hashcat.blurb": "Cracking d'hashes a velocitat de GPU.",
+  "tool.hashcat.blurb": "Cracking d'hashes a la velocitat de la GPU.",
   "tool.hydra.blurb":
     "Força bruta contra inicis de sessió de serveis de xarxa.",
-  "tool.john.blurb": "Descifrador de contrasenyes per força bruta.",
+  "tool.john.blurb": "Desxifrador de contrasenyes per força bruta.",
   "tool.sqlmap.blurb":
     "Detecta i explota injeccions SQL de manera automàtica.",
   "tool.wfuzz.blurb": "Fuzzer web flexible per a contingut i paràmetres.",
@@ -344,7 +344,7 @@ export const ca: Partial<Record<ContentKey, string>> = {
   "tool.wpscan.blurb": "Auditoria de WordPress: temes, plugins i usuaris.",
   "tool.whatweb.blurb": "Empremta digital de webs: què hi ha darrere de cada lloc.",
   "tool.netcat.blurb": "La navalla suïssa del TCP: connexions i transferències.",
-  "tool.seclists.blurb": "La col·lecció de wordlists per a tot lo demà.",
+  "tool.seclists.blurb": "La col·lecció de wordlists per a la resta.",
   "tool.airgeddon.blurb":
     "Auditoria de xarxes wifi: captura de tràfic, cracking i evil twin.",
   "tool.humble.blurb":
@@ -360,7 +360,7 @@ export const ca: Partial<Record<ContentKey, string>> = {
   "draw.gamecube.description":
     "La consola completa, amb els seus ports i ranures de memòria.",
   "draw.switch.description":
-    "Els dos joycons i la pantalla, amb brillants i reflexos.",
+    "Els dos joycons i la pantalla, amb lluentors i reflexos.",
   "draw.pikachu.description": "Pikachu dibuixat píxel a píxel.",
   "draw.nothing-phone-3.description":
     "El trio de càmeres i la 'dot-matrix' de la part posterior del Nothing Phone (3).",
@@ -373,13 +373,13 @@ export const ca: Partial<Record<ContentKey, string>> = {
   "about.tech.3":
     "Durant el periple per la 'scene' d'Android vaig començar a estudiar desenvolupament web. L'aula em va donar la base, però el que de veritat em va fer aprendre va ser la pràctica i investigar pel meu compte, com a tothom.",
   "about.tech.4":
-    "Actualment, amb els agents d'Intel·ligència Artificial, el codi s'ha democratitzat: qualsevol persona amb ganes i curiositat pot crear una web o una petita aplicació que funcioni. I encara que em sembla meravellós, una persona amb coneixements té més facilitat per guiar l'agent pel camí correcte, té un vocabulari més precís per descriure el que vol i sap posar-li fre a l'IA perquè no faci coses que no volem. I el més important: si s'acaben els tokens o el model no és capaç de fer una tasca, amb els coneixements necessaris un mateix pot continuar sense aturar-se.",
+    "Actualment, amb els agents d'intel·ligència artificial, el codi s'ha democratitzat: qualsevol persona amb ganes i curiositat pot crear una web o una petita aplicació que funcioni. I encara que em sembla meravellós, una persona amb coneixements té més facilitat per guiar l'agent pel camí correcte, té un vocabulari més precís per descriure el que vol i sap posar-li límits a l'IA perquè no faci coses que no volem. I el més important: si s'acaben els tokens o el model no és capaç de fer una tasca, amb els coneixements necessaris un mateix pot continuar sense quedar-se bloquejat.",
   "about.personal.1":
-    "Jugo a basquet des dels dotze anys. Un amic d'escola em va enganyar perquè hi anés a jugar i vaig acabar enganxat. No només pel plaer de fer entrar la pilota a la cistella, sinó per tota la gent que he conegut, els moments, les rialles, les experiències i tot plegat. Si tornés a ser nen, tornaria a triar el bàsquet, encara que els meus genolls no comparteixen aquesta opinió.",
+    "Jugo a bàsquet des dels dotze anys. Un amic d'escola em va enganyar perquè hi anés a jugar i vaig acabar enganxat. No només pel plaer de fer entrar la pilota a la cistella, sinó per tota la gent que he conegut, els moments, les rialles, les experiències i tot plegat. Si tornés a ser nen, tornaria a triar el bàsquet, encara que els meus genolls no comparteixen aquesta opinió.",
   "about.personal.2":
-    "També jugo a videojocs des que tinc memòria. Un bon dia una Super Nintendo va aparèixer a casa meva i em va fascinar el fet de poder jugar amb un personatge que era a la pantalla. Diverses consoles i molts jocs han passat per les meves mans des de llavors, fins que fa anys vaig descobrir les bondats de jugar al PC i a Steam i, tret d'un hecatombe, no em treuen d'aquí ni amb aigua calenta.",
+    "També jugo a videojocs des que tinc memòria. Un bon dia una Super Nintendo va aparèixer a casa meva i em va fascinar el fet de poder jugar amb un personatge que era a la pantalla. Diverses consoles i molts jocs han passat per les meves mans des de llavors, fins que fa anys vaig descobrir les bondats de jugar al PC i a Steam i, tret d'una hecatombe, no em treuen d'aquí ni amb aigua calenta.",
   "about.personal.3":
-    "No surto al carrer sense auriculars. O porto música, o porto un pòdcast o porto un vídeo de fons, però sempre vaig pel carrer escoltant alguna cosa. Aquí es fan de Rammstein.",
+    "No surto al carrer sense auriculars. O porto música, o porto un pòdcast o porto un vídeo de fons, però sempre vaig pel carrer escoltant alguna cosa. Aquí tothom és fan de Rammstein.",
   "about.personal.4": "I tinc el gat més guapo del món.",
 
   // Experiencia
@@ -401,12 +401,12 @@ export const ca: Partial<Record<ContentKey, string>> = {
   "studies.ciberseguridad.name":
     "Curs d'Especialització en Ciberseguretat en Entorns de les Tecnologies de la Informació",
   "studies.ciberseguridad.description":
-    "Vaig aprendre un munt de conceptes i eines de diversos àmbits de la ciberseguretat, però en el que em vaig centrar més va ser la part relacionada amb la web. Aprendre tècniques per vulnerar aplicacions web també ensenya a protegir les teves.",
+    "Vaig aprendre un munt de conceptes i eines de diversos àmbits de la ciberseguretat, però em vaig centrar més en la part relacionada amb la web. Aprendre tècniques per vulnerar aplicacions web també ensenya a protegir les teves.",
   "studies.desarrollo-web.title": "Desenvolupament web",
   "studies.desarrollo-web.name":
     "Curs de grau superior en desenvolupament d'aplicacions web",
   "studies.desarrollo-web.description":
-    "Aquí vaig començar a aprendre els fonaments del desenvolupament web i de la informàtica més enllà de l'ús quotidià. Primer contacte amb llenguatges, amb Linux, amb el disseny d'interfícies i moltes coses més. No et converteixes en expert de res, però aconsegueixes els fonaments per continuar aprenent.",
+    "Aquí vaig començar a aprendre els fonaments del desenvolupament web i de la informàtica més enllà de l'ús quotidià. Primer contacte amb llenguatges, amb Linux, amb el disseny d'interfícies i moltes coses més. No et converteixes en expert en res, però aconsegueixes els fonaments per continuar aprenent.",
   "studies.bachillerato.title": "Batxillerat",
   "studies.bachillerato.name": "Batxillerat científic i tecnològic",
   "studies.bachillerato.description":
@@ -414,7 +414,7 @@ export const ca: Partial<Record<ContentKey, string>> = {
   "studies.autodidacta.title": "Autodidacta",
   "studies.autodidacta.name": "Aprenentatge continu fora de l'aula",
   "studies.autodidacta.description":
-    "És on més s'apren, mogent les mans. Practicant, resolvent problemes, cercant solucions... I ara, amb la Intel·ligència Artificial, resoldre dubtes i entendre conceptes és molt més fàcil. I amb els agents pots provar i experimentar molt de pressa amb coses que abans costaven molt temps.",
+    "És com més s'aprèn, movent les mans. Practicant, resolvent problemes, cercant solucions... I ara, amb la intel·ligència artificial, resoldre dubtes i entendre conceptes és molt més fàcil. I amb els agents pots provar i experimentar molt de pressa amb coses que abans costaven molt temps.",
 };
 
 export const en: Partial<Record<ContentKey, string>> = {
@@ -442,7 +442,7 @@ export const en: Partial<Record<ContentKey, string>> = {
   "project.humblescreenrecorder.description":
     "A screen recorder for making videos of whatever is on your screen. Record a browser tab, an application or the whole desktop. You can trim the video before downloading it.",
   "project.newqr.description":
-    "A command-line app for generating QR codes. Create QR codes for text, URLs, vCards, WiFi and more. Save them as PNG or SVG images.",
+    "A command-line app for generating QR codes. Create QR codes for text, URLs, vCards, Wi-Fi and more. Save them as PNG or SVG images.",
   "project.cryptopassword.description":
     "A secure password generator. Create cryptographically strong passwords using the browser's Crypto API. Customize the length and include special characters, numbers, and uppercase and lowercase letters.",
   "project.guessthearena.description":
@@ -454,13 +454,13 @@ export const en: Partial<Record<ContentKey, string>> = {
   "project.nothingweather.description":
     "A weather app with Nothing's design language. Uses the NDot font and a 'display matrix' to display the weather icon.",
   "project.translatorapi.description":
-    "A Google Translate rework built on Chrome's Translator API. Translate text between languages using the AI that ships with Chrome.",
+    "An adaptation of Google Translate built on Chrome's Translator API. Translate text between languages using the AI that ships with Chrome.",
   "project.pdfunite.description":
     "A command-line app that merges several PDF files into one. Combine PDFs quickly and easily from the terminal, with no third-party services involved.",
   "project.hashtool.description":
     "A desktop tool for comparing and computing file hashes. Compute the hash of a text string or a file.",
   "project.minimofm.description":
-    "A player for the Mínimo de Veterano podcast so you can listen to every episode, including the ones missing from platforms like Spotify. Listen, track what you've heard and save your favourites.",
+    "A player for the Mínimo de Veterano podcast so you can listen to every episode, including the ones missing from platforms like Spotify. Listen, track what you've heard and save your favorites.",
   "project.machiverse.description":
     "A gallery of images generated with FaceFusion, putting Javier Machicado's face on famous characters and history's greatest celebrities.",
   "project.gatoleria.description":
@@ -470,12 +470,12 @@ export const en: Partial<Record<ContentKey, string>> = {
   "tool.windows.blurb": "OS for gaming and everyday tasks.",
   "tool.linux.blurb": "Free OS for developing, auditing and tinkering without limits.",
   "tool.wsl2.blurb": "Windows Subsystem for Linux: Linux inside Windows.",
-  "tool.android.blurb": "Everyday mobile OS, with Termux around just in case",
+  "tool.android.blurb": "Everyday mobile OS, with Termux around just in case.",
   "tool.kali.blurb": "A distro with the whole auditing arsenal preinstalled.",
   "tool.vscode.blurb":
     "The editor I use for everything, with an extension for almost every language.",
   "tool.vivaldi.blurb": "European browser with AdBlock and dark mode built in.",
-  "tool.firefox.blurb": "Open source browser with tons of extensions.",
+  "tool.firefox.blurb": "Open-source browser with tons of extensions.",
   "tool.antigravity-ide.blurb":
     "An IDE with built-in AI so you never code alone.",
   "tool.pinokio.blurb": "One-click installer for local AI apps.",
@@ -548,11 +548,11 @@ export const en: Partial<Record<ContentKey, string>> = {
   "about.tech.3":
     "Somewhere along the Android scene I started studying web development. Class gave me the foundation, but what actually taught me was the practice and digging things up on my own, like everyone else.",
   "about.tech.4":
-    "These days, with AI agents, code has been democratised: anyone with curiosity and motivation can build a website or a small app that works. And as wonderful as that seems, someone with knowledge finds it easier to steer the agent down the right path, has more precise vocabulary for describing what they want, and knows where to put the guardrails so the AI doesn't do things we never asked for. Most importantly, when the tokens run out or the model can't finish the job, with the right knowledge you can carry on yourself instead of getting stuck.",
+    "These days, with AI agents, code has been democratized: anyone with curiosity and motivation can build a website or a small app that works. And as wonderful as that seems, someone with knowledge finds it easier to steer the agent down the right path, has more precise vocabulary for describing what they want, and knows where to put the guardrails so the AI doesn't do things we never asked for. Most importantly, when the tokens run out or the model can't finish the job, with the right knowledge you can carry on yourself instead of getting stuck.",
   "about.personal.1":
     "I've played basketball since I was twelve. A school friend tricked me into coming to practice and I got hooked, not just for the pleasure of putting the ball through the hoop, but for everyone I've met, the moments, the laughs, the experiences and all that good stuff. If I were a kid again I'd pick basketball all over again, though my knees don't share that opinion.",
   "about.personal.2":
-    "I've been playing video games for as long as I can remember. One fine day a Super Nintendo showed up at home and I was fascinated by the idea of controlling a little guy on the screen. Plenty of consoles and games have passed through my hands since, until I discovered the joys of PC and Steam a few years ago. Short of an apocalypse, nothing is prying me away from it.",
+    "I've been playing video games for as long as I can remember. One fine day a Super Nintendo showed up at home and I was fascinated by the idea of controlling a little guy on the screen. Plenty of consoles and games have passed through my hands since, until I discovered the joys of PC gaming and Steam a few years ago. Short of an apocalypse, nothing is prying me away from it.",
   "about.personal.3":
     "I never leave the house without headphones. Music, a podcast or a video in the background: I'm always walking down the street listening to something. Around here, you're a Rammstein fan.",
   "about.personal.4": "And I have the handsomest cat in the world.",
@@ -566,30 +566,30 @@ export const en: Partial<Record<ContentKey, string>> = {
     "My main job was maintaining and improving l'Ajuntament's website and publishing its content. The site didn't work on phones, so I made it responsive. On top of that I kept adding features and new sections to improve the user experience. Alongside this I provided technical support to staff and, occasionally, maintained certain machines.",
   "experience.burning-webs.role": "Web designer and developer",
   "experience.burning-webs.description":
-    "With a couple of friends I tried to start a web design and development studio, our own way, with a creative and artistic approach that set us apart from the other shops in town. We built a few sites for real clients, and while we never managed to settle, we learned a lot and had a great time.",
+    "With a couple of friends I tried to start a web design and development studio, our own way, with a creative and artistic approach that set us apart from the other shops in town. We built a few sites for real clients, and while we never managed to get established, we learned a lot and had a great time.",
   "experience.visualweb.role": "Web development intern",
   "experience.visualweb.description":
-    "I did my final internship for the advanced degree at VisualWeb. There we built a WordPress site for a client in the tourism sector, filled an interactive map with content and developed several custom CSS components to give it the look the client wanted.",
+    "I did my final internship for the advanced vocational qualification at VisualWeb. There we built a WordPress site for a client in the tourism sector, filled an interactive map with content and developed several custom CSS components to give it the look the client wanted.",
 
   // Studies
   "studies.ciberseguridad.title": "Cybersecurity",
   "studies.ciberseguridad.name":
-    "Specialisation Course in Cybersecurity for Information Technology Environments",
+    "Specialization Course in Cybersecurity for Information Technology Environments",
   "studies.ciberseguridad.description":
     "I learned plenty of concepts and tools across different areas of cybersecurity, but I focused mostly on the web side. Learning how to break web apps also teaches you how to protect your own.",
   "studies.desarrollo-web.title": "Web development",
   "studies.desarrollo-web.name":
-    "Advanced degree in web application development",
+    "Advanced vocational qualification in web application development",
   "studies.desarrollo-web.description":
     "This is where I started learning the fundamentals of web development and computing beyond everyday use. First contact with programming languages, Linux, interface design and a lot more. You don't become an expert in anything, but you get the foundations to keep learning.",
   "studies.bachillerato.title": "High school",
   "studies.bachillerato.name": "Science and technology track",
   "studies.bachillerato.description":
-    "I'd recommend high school. Gaps and all, you pick up a lot of general knowledge, you reason your way through physics and technology problems, keep logging hours of languages, dig into philosophy, and so on.",
+    "I'd recommend high school. Gaps and all, you pick up a lot of general knowledge, you reason your way through physics and technology problems, keep adding hours of language classes, dig into philosophy, and so on.",
   "studies.autodidacta.title": "Self-taught",
   "studies.autodidacta.name": "Continuous learning outside the classroom",
   "studies.autodidacta.description":
-    "That's where you learn the most: by getting your hands dirty. Practising, solving problems, hunting for answers... And now, with AI, clearing up doubts and understanding concepts is so much easier. With agents you can try things out really fast, stuff that used to take forever.",
+    "That's how you learn the most: by getting your hands dirty. Practicing, solving problems, hunting for answers... And now, with AI, clearing up doubts and understanding concepts is so much easier. With agents you can try things out really fast, stuff that used to take forever.",
 };
 
 const DICTS: Record<Locale, Partial<Record<ContentKey, string>>> = { es, ca, en };
