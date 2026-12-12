@@ -15,16 +15,31 @@ const { locale } = Astro.props;
 ---
 
 <div class="socials">
-  <a href={SOCIAL_GITHUB} target="_blank" class="sq" aria-label="GitHub">
+  <a
+    href={SOCIAL_GITHUB}
+    target="_blank"
+    rel="noopener"
+    class="sq"
+    data-tooltip="GitHub"
+    aria-label={`GitHub (${t(locale, "links.newTab")})`}
+  >
     <GithubIcon aria-hidden="true" />
   </a>
-  <a href={SOCIAL_LINKEDIN} target="_blank" class="sq" aria-label="LinkedIn">
+  <a
+    href={SOCIAL_LINKEDIN}
+    target="_blank"
+    rel="noopener"
+    class="sq"
+    data-tooltip="LinkedIn"
+    aria-label={`LinkedIn (${t(locale, "links.newTab")})`}
+  >
     <LinkedinIcon aria-hidden="true" />
   </a>
   <button
     type="button"
     class="sq sq-lg"
     data-action="email"
+    data-tooltip={t(locale, "social.copyEmail")}
     aria-label={t(locale, "social.copyEmail")}
   >
     <MailCopyIcon aria-hidden="true" />
@@ -34,6 +49,7 @@ const { locale } = Astro.props;
     download
     class="sq sq-lg"
     data-action="cv"
+    data-tooltip={t(locale, "social.download")}
     aria-label={t(locale, "social.download")}
   >
     <CvDownloadIcon aria-hidden="true" />
@@ -88,8 +104,8 @@ const { locale } = Astro.props;
     height: 1.6rem;
   }
 
-  /* El nombre del botón ya está en `aria-label`, así que el tooltip se pinta
-     con `attr()` y no hace falta repetir el texto ni traducirlo otra vez.
+  /* The tooltip reads `data-tooltip`, not `aria-label`: the external
+     links' accessible names carry a new-tab warning that would clutter it.
      `:focus-visible` lo hace aparecer también con teclado.
 
      Solo con `(hover: hover)`: en táctil no hay puntero real, y al tocar el
@@ -97,7 +113,7 @@ const { locale } = Astro.props;
      ahí después de copiar. Sin hover no hay tooltip. */
   @media (hover: hover) {
     .sq::after {
-      content: attr(aria-label);
+      content: attr(data-tooltip);
       position: absolute;
       top: calc(100% + 0.5rem);
       left: 50%;

@@ -124,7 +124,7 @@ const matrix = [
       <div class="nothing-section-center"></div>
       <div class="nothing-section-right"></div>
     </div>
-    <div class="dot-letters-section">
+    <div class="dot-letters-section" aria-hidden="true">
       <div class="dot-letters-section-left">
         <p class="nothing-brand-logo">Nothing</p>
       </div>
@@ -145,7 +145,7 @@ const matrix = [
       </div>
       <div class="dot-letters-section-right"></div>
     </div>
-    <div class="bottom-section">
+    <div class="bottom-section" aria-hidden="true">
       <div class="bottom-section-left">
         <div class="screw bottom-section-left-screw"></div>
       </div>
@@ -1900,7 +1900,11 @@ const matrix = [
     align-items: center;
     gap: 0.5rem;
     position: fixed;
-    font-family: "Nothing";
+    /* The drawing background is always dark blue, so don't inherit the
+       site theme's text color (black in light mode). The fallback list
+       covers glyphs the NDot face lacks, like "¡". */
+    color: var(--phone-white);
+    font-family: "Nothing", "Ubuntu", sans-serif;
     font-size: 2rem;
     z-index: 1000;
     position-anchor: --dot-matrix-button;

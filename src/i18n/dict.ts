@@ -24,6 +24,7 @@ const es = {
   "lang.aria": "Elegir idioma",
   "sfx.toggle": "Activar o desactivar el sonido",
   "theme.toggle": "Activar o desactivar el tema claro",
+  "links.newTab": "se abre en una pestaña nueva",
 
   // Home
   "home.hello": "Hola, soy Iñaki",
@@ -41,7 +42,9 @@ const es = {
   "draws.alt": "Dibujo realizado con CSS",
   "drawsPage.title": "Dibujos CSS",
   "draw.gamecube.graphicsBy": "Graphics by",
-  "draw.nothing.click": "¡Haz clic!",
+  "draw.nothing.click": "Haz clic",
+  "draws.srNote":
+    "Dibujo decorativo de {name} hecho solo con CSS. Su contenido es únicamente visual.",
 
   // Página de proyectos
   "projectsPage.title": "Todos los proyectos",
@@ -64,9 +67,12 @@ const es = {
   "controls.size": "Modifica el tamaño",
   "controls.collapse": "Colapsa los píxeles",
   "controls.color": "Color",
+  "controls.warmGray": "Gris cálido",
+  "controls.pink": "Rosa",
+  "controls.lavender": "Lavanda",
+  "controls.lightRed": "Rojo claro",
 
   // Foto de perfil
-  "photo.alt": "Foto de Iñaki",
   "photo.swap": "Ver otra versión de la foto",
   "photo.credit": "Imágenes generadas con Qwen Image 2.1 en local",
 
@@ -153,6 +159,7 @@ const ca: Partial<Record<DictKey, string>> = {
   "lang.aria": "Triar l'idioma",
   "sfx.toggle": "Activar o desactivar el so",
   "theme.toggle": "Activa o desactiva el tema clar",
+  "links.newTab": "s'obre en una pestanya nova",
   "home.hello": "Hola, soc Iñaki",
   "home.role": "Desenvolupador frontend amb coneixements de ciberseguretat",
   "projects.blurb": "I si t'agrada veure coses recreades amb CSS...",
@@ -164,7 +171,9 @@ const ca: Partial<Record<DictKey, string>> = {
   "draws.alt": "Dibuix fet amb CSS",
   "drawsPage.title": "Dibuixos CSS",
   "draw.gamecube.graphicsBy": "Graphics by",
-  "draw.nothing.click": "Fes clic!",
+  "draw.nothing.click": "Fes clic",
+  "draws.srNote":
+    "Dibuix decoratiu de {name} fet només amb CSS. El seu contingut és únicament visual.",
   "projectsPage.title": "Tots els projectes",
   "projectsPage.filterAria": "Filtrar per categoria",
   "projectsPage.all": "Tots",
@@ -177,7 +186,10 @@ const ca: Partial<Record<DictKey, string>> = {
   "controls.size": "Modifica la mida",
   "controls.collapse": "Col·lapsa els píxels",
   "controls.color": "Color",
-  "photo.alt": "Fotografia d'Iñaki",
+  "controls.warmGray": "Gris càlid",
+  "controls.pink": "Rosa",
+  "controls.lavender": "Lavanda",
+  "controls.lightRed": "Vermell clar",
   "photo.swap": "Veure una altra versió de la fotografia",
   "photo.credit": "Imatges generades amb Qwen Image 2.1 en local",
   "social.download": "Descarregar el CV",
@@ -250,6 +262,7 @@ const en: Partial<Record<DictKey, string>> = {
   "lang.aria": "Choose language",
   "sfx.toggle": "Toggle sound",
   "theme.toggle": "Toggle light theme",
+  "links.newTab": "opens in a new tab",
   "home.hello": "Hi, I'm Iñaki",
   "home.role": "Frontend developer with a cybersecurity background",
   "projects.blurb": "And if you like seeing things recreated with CSS...",
@@ -261,7 +274,9 @@ const en: Partial<Record<DictKey, string>> = {
   "draws.alt": "Drawing made with CSS",
   "drawsPage.title": "CSS drawings",
   "draw.gamecube.graphicsBy": "Graphics by",
-  "draw.nothing.click": "Click!",
+  "draw.nothing.click": "Click",
+  "draws.srNote":
+    "Decorative drawing of {name} made only with CSS. Its content is purely visual.",
   "projectsPage.title": "All projects",
   "projectsPage.filterAria": "Filter by category",
   "projectsPage.all": "All",
@@ -274,7 +289,10 @@ const en: Partial<Record<DictKey, string>> = {
   "controls.size": "Change the size",
   "controls.collapse": "Collapse the pixels",
   "controls.color": "Color",
-  "photo.alt": "Photo of Iñaki",
+  "controls.warmGray": "Warm gray",
+  "controls.pink": "Pink",
+  "controls.lavender": "Lavender",
+  "controls.lightRed": "Light red",
   "photo.swap": "See another version of the photo",
   "photo.credit": "Images generated with Qwen Image 2.1 locally",
   "social.download": "Download CV",

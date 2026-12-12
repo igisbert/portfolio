@@ -19,7 +19,12 @@ const { locale, centered = false } = Astro.props;
 
 <div class:list={["minibento", { centered }]}>
   <div class="bento-row">
-    <a href={SOCIAL_GITHUB} target="_blank" class="sq" aria-label="GitHub">
+    <a
+      href={SOCIAL_GITHUB}
+      target="_blank"
+      rel="noopener"
+      class="sq"
+      aria-label={`GitHub (${t(locale, "links.newTab")})`}>
       <GithubIcon aria-hidden="true" />
     </a>
     <a
@@ -41,7 +46,12 @@ const { locale, centered = false } = Astro.props;
     >
       {t(locale, "social.copyEmail")}
     </button>
-    <a href={SOCIAL_LINKEDIN} target="_blank" class="sq" aria-label="LinkedIn">
+    <a
+      href={SOCIAL_LINKEDIN}
+      target="_blank"
+      rel="noopener"
+      class="sq"
+      aria-label={`LinkedIn (${t(locale, "links.newTab")})`}>
       <LinkedinIcon aria-hidden="true" />
     </a>
   </div>

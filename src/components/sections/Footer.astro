@@ -16,7 +16,8 @@ const locale = toLocale(Astro.currentLocale);
         {t(locale, "footer.madeWith")} <a
           href="https://astro.build"
           target="_blank"
-          rel="noopener">Astro</a
+          rel="noopener"
+          >Astro <span class="sr-only">({t(locale, "links.newTab")})</span></a
         >
       </p>
     </div>

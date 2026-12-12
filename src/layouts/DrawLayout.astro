@@ -4,6 +4,7 @@ import HeaderLite from "@/components/HeaderLite.astro";
 import SectionTitle from "@/components/SectionTitle.astro";
 import { getRelativeLocaleUrl } from "astro:i18n";
 import { toLocale } from "@/i18n/locales";
+import { t } from "@/i18n/dict";
 
 import "@/styles/reset.css";
 import "@fontsource/ubuntu";
@@ -35,6 +36,7 @@ const drawingsIndex = getRelativeLocaleUrl(locale, "dibujos-css");
       <SectionTitle text={title} tag="h1" class="flush-margin" />
     </div>
     <main class="container">
+      <p class="sr-only">{t(locale, "draws.srNote", { name: title })}</p>
       <slot />
     </main>
   </body>

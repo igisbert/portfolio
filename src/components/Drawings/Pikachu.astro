@@ -3,7 +3,7 @@ import DrawControls from "@/components/DrawControls.astro";
 
 import { matrix } from "./pikachuMatrix";
 ---
-  <div class="grid">
+  <div class="grid" aria-hidden="true">
     {matrix.map((row) => row.map((cell) => <div class={cell ? cell : ""} />))}
   </div>
   <DrawControls type="pikachu" />

@@ -9,10 +9,9 @@ const files = readdirSync("public/avatar")
   .filter((f) => f.endsWith(".webp"))
   .sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
 
-const images = files.map((f) => ({
-  src: `/avatar/${f}`,
-  alt: t(locale, "photo.alt"),
-}));
+// The button's aria-label is the deck's only accessible name, so the
+// stacked images carry no alt instead of repeating the same one 15 times.
+const images = files.map((f) => ({ src: `/avatar/${f}` }));
 // DOM order is paint order: last child renders on top. Reversed so
 // the original (1) starts on top with no JS, and prepending the
 // flown card keeps the next one on top: 1 -> 2 -> ... -> N -> 1.
@@ -29,7 +28,7 @@ const ordered = images.length > 1 ? [...images].reverse() : images;
       aria-label={t(locale, "photo.swap")}
     >
       {ordered.map((img) => (
-        <img src={img.src} alt={img.alt} />
+        <img src={img.src} alt="" aria-hidden="true" />
       ))}
     </button>
   )

@@ -30,7 +30,7 @@ interface ToggleConfig {
 interface SwatchConfig {
   label: DictKey;
   cssVar: string;
-  values: string[];
+  values: { value: string; label: DictKey }[];
 }
 
 interface Props {
@@ -99,7 +99,12 @@ const CONFIG: Record<
       {
         label: "controls.color",
         cssVar: "--gray",
-        values: ["#d3d1ce", "#deacdf", "#c6c8ff", "#ffa8a8"],
+        values: [
+          { value: "#d3d1ce", label: "controls.warmGray" },
+          { value: "#deacdf", label: "controls.pink" },
+          { value: "#c6c8ff", label: "controls.lavender" },
+          { value: "#ffa8a8", label: "controls.lightRed" },
+        ],
       },
     ],
   },
@@ -143,14 +148,15 @@ const cfg = CONFIG[type];
       <div class="control">
         <span class="swatch-label">{t(locale, group.label)}</span>
         <div class="swatches" role="group" aria-label={t(locale, group.label)}>
-          {group.values.map((value) => (
+          {group.values.map((swatch, index) => (
             <button
               type="button"
               class="swatch"
-              style={`background-color: ${value};`}
+              style={`background-color: ${swatch.value};`}
               data-set-var={group.cssVar}
-              data-set-value={value}
-              aria-label={`${t(locale, group.label)} ${value}`}
+              data-set-value={swatch.value}
+              aria-label={t(locale, swatch.label)}
+              aria-current={index === 0 ? "true" : undefined}
             />
           ))}
         </div>

@@ -15,7 +15,8 @@ const locale = toLocale(Astro.currentLocale);
 <a
   href={url}
   target="_blank"
-  aria-label={t(locale, "projects.github", { name })}
+  rel="noopener"
+  aria-label={`${t(locale, "projects.github", { name })} (${t(locale, "links.newTab")})`}
 >
   <GitHubIcon aria-hidden="true" />
 </a>

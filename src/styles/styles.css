@@ -149,6 +149,21 @@ html.light {
   outline-offset: 3px;
 }
 
+/* Text for screen readers only: present in the accessibility tree,
+   clipped away visually. */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
 /* Animaciones para dar feedback al usuario al navegar en conexiones lentas */
 
 @keyframes pulse {
