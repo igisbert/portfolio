@@ -49,9 +49,9 @@ const studies: Study[] = [
       {
         studies.map((study) => (
           <article class="study-card">
-            <h4 class="title">{tContent(locale, study.title)}</h4>
+            <h3 class="title">{tContent(locale, study.title)}</h3>
             <div class="info">
-              <h3 class="name">{tContent(locale, study.name)}</h3>
+              <h4 class="name">{tContent(locale, study.name)}</h4>
               {study.school && <span class="school">{study.school}</span>}
               <p
                 class="description"

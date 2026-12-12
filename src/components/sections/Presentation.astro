@@ -11,8 +11,8 @@ const locale = toLocale(Astro.currentLocale);
 <section id="presentation">
   <div class="container">
     <div class="main-content">
-      <h2>{t(locale, "home.hello")}</h2>
-      <h1>{t(locale, "home.role")}</h1>
+      <h1 class="role">{t(locale, "home.role")}</h1>
+      <h2 class="hello">{t(locale, "home.hello")}</h2>
       <div class="socials-slot">
         <PresentationSocials locale={locale} />
       </div>
@@ -63,9 +63,14 @@ const locale = toLocale(Astro.currentLocale);
     opacity: 0.9;
     position: relative;
     z-index: 10;
+    display: flex;
+    flex-direction: column;
   }
 
-  h2 {
+  .hello {
+    /* DOM order puts the h1 first for the outline; this keeps the
+       greeting visually on top as before. */
+    order: -1;
     animation: show-text 0.6s ease-in-out 0.25s both;
     font-size: clamp(1.5rem, 1.5vw, 3rem);
     margin: 0 0 1rem 0;
@@ -80,7 +85,7 @@ const locale = toLocale(Astro.currentLocale);
     animation: show-text 0.6s ease-in-out 1s both;
   }
 
-  h1 {
+  .role {
     max-width: 40ch;
     font-size: clamp(2rem, 3.5vw, 4rem);
     animation: show-text 0.6s ease-in-out 0.5s both;

@@ -12,7 +12,7 @@ const locale = toLocale(Astro.currentLocale);
 ---
 
 <HeaderLite url={getRelativeLocaleUrl(locale, "")} />
-<div class="container">
+<main class="container">
   <SectionTitle text={t(locale, "projectsPage.title")} tag="h1" />
   <div class="filters" role="group" aria-label={t(locale, "projectsPage.filterAria")}>
     <button data-filter="todos" aria-pressed="true">
@@ -38,11 +38,12 @@ const locale = toLocale(Astro.currentLocale);
           tech={project.tech}
           hasWebBase={project.hasWebBase}
           categories={project.categories}
+          headingLevel="h2"
         />
       ))
     }
   </div>
-</div>
+</main>
 <Footer />
 
 <style>

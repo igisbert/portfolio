@@ -1,8 +1,17 @@
 ---
 import SunIcon from "@/components/icons/SunIcon.astro";
+import { toLocale } from "@/i18n/locales";
+import { t } from "@/i18n/dict";
+
+const locale = toLocale(Astro.currentLocale);
 ---
 
-<button id="toggle-theme">
+<button
+  type="button"
+  id="toggle-theme"
+  aria-pressed="false"
+  aria-label={t(locale, "theme.toggle")}
+>
   <SunIcon />
 </button>
 
@@ -30,6 +39,19 @@ import SunIcon from "@/components/icons/SunIcon.astro";
 <script>
   import { playSfx } from "@/utils/sfx";
 
+  // aria-pressed mirrors the light theme, like ToggleSound does for audio:
+  // the button ships as "not pressed" (dark) and this corrects it on load,
+  // which also covers ClientRouter swaps recreating the header nodes.
+  function syncThemeButton() {
+    const light = document.documentElement.classList.contains("light");
+    document
+      .querySelectorAll("#toggle-theme")
+      .forEach((btn) => btn.setAttribute("aria-pressed", String(light)));
+  }
+
+  syncThemeButton();
+  document.addEventListener("astro:page-load", syncThemeButton);
+
   // Event Delegation: Un único listener en el documento que gestiona el click del botón.
   // Es más robusto para la navegación de cliente porque el listener no se pierde.
   document.addEventListener("click", (e) => {
@@ -41,6 +63,7 @@ import SunIcon from "@/components/icons/SunIcon.astro";
     // anti-flash de BaseHead.astro, y tienen que tocar el mismo elemento.
     const toggleTheme = () => {
       document.documentElement.classList.toggle("light");
+      syncThemeButton();
       localStorage.setItem(
         "theme",
         document.documentElement.classList.contains("light") ? "light" : "dark",

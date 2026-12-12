@@ -34,7 +34,7 @@ const descriptionKey = drawDescriptionKey(link);
       {tContent(locale, descriptionKey)}
     </p>
   </div>
-  <footer>
+  <div class="card-footer">
     <div class="button-container">
       <NavigateButton
         text={t(locale, "draws.view")}
@@ -42,7 +42,7 @@ const descriptionKey = drawDescriptionKey(link);
         type="glow"
       />
     </div>
-  </footer>
+  </div>
 </div>
 
 <style>
@@ -105,7 +105,7 @@ const descriptionKey = drawDescriptionKey(link);
     font-weight: bold;
   }
 
-  footer {
+  .card-footer {
     /* La holgura que deja la grid al estirar las tarjetas se la come el pie
        en vez de repartirse con justify-content, que movía la imagen según
        los caracteres de cada descripción. Mismo patrón que ProjectCard. */

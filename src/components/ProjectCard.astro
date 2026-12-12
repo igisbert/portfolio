@@ -17,11 +17,25 @@ interface Props {
   index?: number;
   hasWebBase?: boolean;
   categories?: string[];
+  /** Heading level follows the page outline: h3 under a section title on
+      the home, h2 under the page h1 on /projects. */
+  headingLevel?: "h2" | "h3";
 }
 
-const { name, url, repository, image, tech, index, hasWebBase, hoverInset, categories } =
-  Astro.props;
+const {
+  name,
+  url,
+  repository,
+  image,
+  tech,
+  index,
+  hasWebBase,
+  hoverInset,
+  categories,
+  headingLevel = "h3",
+} = Astro.props;
 
+const Heading = headingLevel;
 const locale = toLocale(Astro.currentLocale);
 const descriptionKey = projectDescriptionKey(image);
 const img = `/projects/${image}.webp`;
@@ -38,7 +52,7 @@ const techSanitized = tech.replace(/,\s+/g, ",");
     <img src={img} alt="" />
   </div>
   <div class="project-info">
-    <h3>{name}</h3>
+    <Heading class="project-name">{name}</Heading>
     <p lang={contentLang(locale, descriptionKey)}>
       {tContent(locale, descriptionKey)}
     </p>
@@ -47,7 +61,7 @@ const techSanitized = tech.replace(/,\s+/g, ",");
       {techSanitized.split(",").map((t) => <Pill tech={t} />)}
     </div>
     <div class="links-container">
-      <ViewGithubLinkButton url={repository} />
+      <ViewGithubLinkButton url={repository} name={name} />
       <ViewProjectLinkButton name={name} url={url} />
     </div>
   </div>
@@ -153,7 +167,7 @@ const techSanitized = tech.replace(/,\s+/g, ",");
     flex-direction: column;
     flex-grow: 1;
 
-    & h3 {
+    & .project-name {
       font-size: 2rem;
       color: var(--glow-color);
       margin: 0;

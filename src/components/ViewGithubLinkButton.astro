@@ -1,15 +1,23 @@
 ---
+import GitHubIcon from "@/components/icons/github.svg";
+import { toLocale } from "@/i18n/locales";
+import { t } from "@/i18n/dict";
+
 interface Props {
   url: string;
+  name: string;
 }
 
-const { url } = Astro.props;
-
-import GitHubIcon from "@/components/icons/github.svg";
+const { url, name } = Astro.props;
+const locale = toLocale(Astro.currentLocale);
 ---
 
-<a href={url} target="_blank">
-  <GitHubIcon />
+<a
+  href={url}
+  target="_blank"
+  aria-label={t(locale, "projects.github", { name })}
+>
+  <GitHubIcon aria-hidden="true" />
 </a>
 
 <style>

@@ -13,7 +13,7 @@ const locale = toLocale(Astro.currentLocale);
 ---
 
 <HeaderLite url={getRelativeLocaleUrl(locale, "")} />
-<div class="container">
+<main class="container">
   <SectionTitle text={t(locale, "drawsPage.title")} tag="h1" />
   <Notification />
   <section class="grid">
@@ -27,7 +27,7 @@ const locale = toLocale(Astro.currentLocale);
       ))
     }
   </section>
-</div>
+</main>
 <Footer />
 
 <style>

@@ -3,18 +3,21 @@ import LangSelect from "@/components/LangSelect.astro";
 import ToggleTheme from "@/components/ToggleTheme.astro";
 import ToggleSound from "@/components/ToggleSound.astro";
 import BackIcon from "@/components/icons/back.svg";
+import { toLocale } from "@/i18n/locales";
+import { t } from "@/i18n/dict";
 
 interface Props {
   url: string;
 }
 
 const { url } = Astro.props;
+const locale = toLocale(Astro.currentLocale);
 ---
 
 <header>
   <nav>
-    <a href={url}>
-      <BackIcon />
+    <a href={url} aria-label={t(locale, "nav.back")}>
+      <BackIcon aria-hidden="true" />
     </a>
     <div class="header-right">
       <LangSelect /> <ToggleTheme /> <ToggleSound />

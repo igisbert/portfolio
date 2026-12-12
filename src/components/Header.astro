@@ -24,7 +24,14 @@ const NAV_ITEMS = [
       {NAV_ITEMS.map(([href, key]) => <a href={href}>{t(locale, key)}</a>)}
     </div>
     <div class="mobile-menu">
-      <button popovertarget="menu-movil" class="show-menu">
+      <button
+        type="button"
+        popovertarget="menu-movil"
+        class="show-menu"
+        aria-label={t(locale, "nav.menu")}
+        aria-controls="menu-movil"
+        aria-expanded="false"
+      >
         <MenuIcon />
       </button>
       <ul id="menu-movil" popover>
@@ -179,3 +186,25 @@ const NAV_ITEMS = [
     transition: none;
   }
 </style>
+
+<script>
+  // Keep aria-expanded in step with the popover, whatever the browser
+  // exposes natively for popovertarget invokers.
+  function initMenuButton() {
+    const button =
+      document.querySelector<HTMLButtonElement>(".show-menu");
+    const menu = document.getElementById("menu-movil");
+    if (!button || !menu || menu.dataset.bound) return;
+    menu.dataset.bound = "true";
+    const syncMenuButton = () =>
+      button.setAttribute(
+        "aria-expanded",
+        String(menu.matches(":popover-open")),
+      );
+    menu.addEventListener("toggle", syncMenuButton);
+    syncMenuButton();
+  }
+
+  initMenuButton();
+  document.addEventListener("astro:page-load", initMenuButton);
+</script>

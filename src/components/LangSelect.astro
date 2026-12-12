@@ -98,11 +98,14 @@ const others = LOCALES.filter((code) => code !== locale);
     anchor-name: --lang-anchor;
   }
 
-  .lang-trigger:hover,
-  .lang-trigger:focus-visible {
-    outline: none;
+  .lang-trigger:hover {
     box-shadow: 0 0 0 3px
       color-mix(in srgb, var(--primary-color) 10%, transparent);
+  }
+
+  .lang-trigger:focus-visible {
+    outline: 2px solid var(--glow-color);
+    outline-offset: 3px;
   }
 
   .arrow {

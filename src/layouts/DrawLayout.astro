@@ -30,18 +30,18 @@ const drawingsIndex = getRelativeLocaleUrl(locale, "dibujos-css");
     <BaseHead title={title} description={description} />
   </head>
   <body>
-    <header>
+    <div class="page-head">
       <HeaderLite url={drawingsIndex} />
       <SectionTitle text={title} tag="h1" class="flush-margin" />
-    </header>
-    <div class="container">
-      <slot />
     </div>
+    <main class="container">
+      <slot />
+    </main>
   </body>
 </html>
 
 <style>
-  header {
+  .page-head {
     margin: 10rem 0 0 0; /* REVISAR */
     display: flex;
     justify-content: center;

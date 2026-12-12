@@ -30,14 +30,14 @@ const locale = toLocale(Astro.currentLocale);
     }
   </script>
   <HeaderLite url={getRelativeLocaleUrl(locale, "")} />
-  <div class="container">
+  <main class="container">
     <h1 class="error-code" aria-label="Error 404">
       <span aria-hidden="true">4</span>
       <img src="/404cat.webp" alt="" />
       <span aria-hidden="true">4</span>
     </h1>
     <p class="cat-caption">{t(locale, "notFound.cat")}</p>
-  </div>
+  </main>
   <Footer />
 </Layout>
 
