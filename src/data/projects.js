@@ -13,7 +13,7 @@ export const projectCategories = {
   multimedia: "Multimedia",
   colecciones: "Colecciones",
   idiomas: "Idiomas",
-  clima: "Clima",
+  clima: "Tiempo",
 };
 
 // The description lives in src/i18n/content.ts, keyed by `image`:

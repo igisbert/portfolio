@@ -146,7 +146,7 @@ const es = {
   "projectCategory.multimedia": "Multimedia",
   "projectCategory.colecciones": "Colecciones",
   "projectCategory.idiomas": "Idiomas",
-  "projectCategory.clima": "Clima",
+  "projectCategory.clima": "Tiempo",
 } as const;
 
 export type DictKey = keyof typeof es;
