@@ -2,12 +2,17 @@
 import HTMLIcon from "@/components/icons/html5.svg";
 import CSSIcon from "@/components/icons/css.svg";
 import JSIcon from "@/components/icons/javascript.svg";
+import { toLocale } from "@/i18n/locales";
+import { t } from "@/i18n/dict";
+
+const locale = toLocale(Astro.currentLocale);
 ---
 
 <span class="pill">
-  <HTMLIcon />
-  <CSSIcon />
-  <JSIcon />
+  <HTMLIcon aria-hidden="true" />
+  <CSSIcon aria-hidden="true" />
+  <JSIcon aria-hidden="true" />
+  <span class="sr-only">{t(locale, "pills.webBase")}</span>
 </span>
 
 <style>

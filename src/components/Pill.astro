@@ -27,24 +27,24 @@ const techLowerCase = tech.toLocaleLowerCase();
 ---
 
 <span class="pill">
-  {techLowerCase === "javascript" && <JavascriptIcon />}
-  {techLowerCase === "react" && <ReactIcon class="react" />}
-  {techLowerCase === "electron" && <ElectronIcon />}
-  {techLowerCase === "astro" && <AstroIcon />}
-  {techLowerCase === "vite" && <ViteIcon />}
-  {techLowerCase === "puppeteer" && <PuppeteerIcon />}
-  {techLowerCase === "nodejs" && <NodeJSIcon />}
-  {techLowerCase === "rust" && <RustIcon />}
-  {techLowerCase === "tauri" && <TauriIcon />}
-  {techLowerCase === "preact" && <PreactIcon />}
-  {techLowerCase === "npm" && <NPMIcon />}
-  {techLowerCase === "svelte" && <SvelteIcon />}
-  {techLowerCase === "huggingface" && <HuggingFaceIcon />}
-  {techLowerCase === "facefusion" && <FacefusionIcon />}
-  {techLowerCase === "markdown" && <MarkdownIcon class="invert" />}
-  {techLowerCase === "steam" && <SteamIcon />}
-  {techLowerCase === "typescript" && <TypescriptIcon />}
-
+  {techLowerCase === "javascript" && <JavascriptIcon aria-hidden="true" />}
+  {techLowerCase === "react" && <ReactIcon class="react" aria-hidden="true" />}
+  {techLowerCase === "electron" && <ElectronIcon aria-hidden="true" />}
+  {techLowerCase === "astro" && <AstroIcon aria-hidden="true" />}
+  {techLowerCase === "vite" && <ViteIcon aria-hidden="true" />}
+  {techLowerCase === "puppeteer" && <PuppeteerIcon aria-hidden="true" />}
+  {techLowerCase === "nodejs" && <NodeJSIcon aria-hidden="true" />}
+  {techLowerCase === "rust" && <RustIcon aria-hidden="true" />}
+  {techLowerCase === "tauri" && <TauriIcon aria-hidden="true" />}
+  {techLowerCase === "preact" && <PreactIcon aria-hidden="true" />}
+  {techLowerCase === "npm" && <NPMIcon aria-hidden="true" />}
+  {techLowerCase === "svelte" && <SvelteIcon aria-hidden="true" />}
+  {techLowerCase === "huggingface" && <HuggingFaceIcon aria-hidden="true" />}
+  {techLowerCase === "facefusion" && <FacefusionIcon aria-hidden="true" />}
+  {techLowerCase === "markdown" && <MarkdownIcon class="invert" aria-hidden="true" />}
+  {techLowerCase === "steam" && <SteamIcon aria-hidden="true" />}
+  {techLowerCase === "typescript" && <TypescriptIcon aria-hidden="true" />}
+  <span class="sr-only">{tech}</span>
 </span>
 
 <style>

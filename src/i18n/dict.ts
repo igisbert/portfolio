@@ -75,6 +75,7 @@ const es = {
   // Foto de perfil
   "photo.swap": "Ver otra versión de la foto",
   "photo.credit": "Imágenes generadas con Qwen Image 2.1 en local",
+  "pills.webBase": "Hecho con HTML, CSS y JavaScript",
 
   // Contactos (bento del footer y fila del hero)
   "social.download": "Descargar CV",
@@ -192,6 +193,7 @@ const ca: Partial<Record<DictKey, string>> = {
   "controls.lightRed": "Vermell clar",
   "photo.swap": "Veure una altra versió de la fotografia",
   "photo.credit": "Imatges generades amb Qwen Image 2.1 en local",
+  "pills.webBase": "Fet amb HTML, CSS i JavaScript",
   "social.download": "Descarregar el CV",
   "social.copyEmail": "Copiar l'email",
   "social.copied": "Copiat!",
@@ -295,6 +297,7 @@ const en: Partial<Record<DictKey, string>> = {
   "controls.lightRed": "Light red",
   "photo.swap": "See another version of the photo",
   "photo.credit": "Images generated with Qwen Image 2.1 locally",
+  "pills.webBase": "Built with HTML, CSS and JavaScript",
   "social.download": "Download CV",
   "social.copyEmail": "Copy email",
   "social.copied": "Copied!",
