@@ -16,7 +16,7 @@ const jobs = [
     description: "experience.basquet-amposta.description",
   },
   {
-    period: "2016 – 2019",
+    period: "2016 – 2018",
     role: "experience.ajuntament.role",
     company: "Ajuntament d'Amposta",
     description: "experience.ajuntament.description",
@@ -40,18 +40,16 @@ const jobs = [
   <div class="container">
     <SectionTitle text={t(locale, "nav.experience")} />
     <div class="timeline">
-      {
-        jobs.map((job) => (
-          <article class="job">
-            <p class="period">{job.period}</p>
-            <h3 class="role">{tContent(locale, job.role)}</h3>
-            <p class="company">{job.company}</p>
-            <p class="description" lang={contentLang(locale, job.description)}>
-              {tContent(locale, job.description)}
-            </p>
-          </article>
-        ))
-      }
+      {jobs.map((job) => (
+        <article class="job">
+          <p class="period">{job.period}</p>
+          <h3 class="role">{tContent(locale, job.role)}</h3>
+          <p class="company">{job.company}</p>
+          <p class="description" lang={contentLang(locale, job.description)}>
+            {tContent(locale, job.description)}
+          </p>
+        </article>
+      ))}
     </div>
   </div>
 </section>

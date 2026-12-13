@@ -1,0 +1,35 @@
+# Portfolio de Iñaki Gisbert
+
+> Portfolio personal de Iñaki Gisbert, desarrollador frontend con conocimientos de ciberseguridad. Reúne proyectos de software (juegos, herramientas de IA, seguridad y utilidades web), dibujos hechos solo con CSS, estudios, experiencia laboral y las herramientas que utiliza. El sitio está disponible en español, catalán e inglés, sin backend, cookies ni analíticas; solo se guarda la preferencia de tema claro/oscuro en el navegador.
+
+## Páginas principales
+
+- [Inicio (ES)](/) — Presentación, proyectos destacados, estudios, experiencia, sobre mí y herramientas.
+- [Inicio (CA)](/ca/) — Versión en catalán de la página principal.
+- [Inicio (EN)](/en/) — English version of the home page.
+- [Proyectos (ES)](/projects/) — Todos los proyectos, con filtros por categoría.
+- [Proyectos (CA)](/ca/projects/) — Todos los proyectos en catalán.
+- [Proyectos (EN)](/en/projects/) — All projects in English.
+- [Dibujos CSS (ES)](/dibujos-css/) — Galería de dibujos hechos solo con CSS.
+- [Dibujos CSS (CA)](/ca/dibujos-css/) — Galería de dibujos CSS en catalán.
+- [Dibujos CSS (EN)](/en/dibujos-css/) — CSS drawings gallery in English.
+
+## Dibujos CSS
+
+- [Pokeballs](/dibujos-css/pokeballs/) — Las cuatro Pokéballs de toda la vida, solo con CSS.
+- [Nintendo GameCube](/dibujos-css/gamecube/) — La consola completa, con sus puertos y ranuras de memoria, solo con CSS.
+- [Nintendo Switch](/dibujos-css/switch/) — Los dos joy-cons y la pantalla, solo con CSS; incluye control de tamaño.
+- [Pikachu Pixel Art](/dibujos-css/pikachu/) — Pikachu dibujado píxel a píxel con CSS; incluye controles de tamaño y colapso de píxeles.
+- [Nothing Phone (3)](/dibujos-css/nothing-phone-3/) — La trasera del Nothing Phone (3) con su dot-matrix, solo con CSS; incluye selector de color del acabado.
+
+Cada dibujo existe también bajo `/ca/dibujos-css/…` y `/en/dibujos-css/…` con el mismo slug.
+
+## Proyectos y código
+
+- [Repositorio de GitHub](/projects/) — Cada proyecto enlaza a su web pública y a su repositorio.
+- [GitHub](https://github.com/igisbert) — Perfil y código fuente de los proyectos.
+- [LinkedIn](https://www.linkedin.com/in/inakigisbert/) — Perfil profesional.
+
+## Nota
+
+Los textos principales (inicio, proyectos, dibujos, sobre mí, estudios y experiencia) están disponibles en español, catalán e inglés cambiando el prefijo de idioma de la URL. El contenido de los dibujos es decorativo y visual: cada página de dibujo incluye una nota para lectores de pantalla y oculta el dibujo a la tecnología asistiva.

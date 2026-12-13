@@ -209,9 +209,9 @@ const ca: Partial<Record<DictKey, string>> = {
   "footer.legal": "Avís legal",
   "footer.noCookies":
     "Sense cookies ni analítiques, només es desa el tema al navegador.",
-  "title.home": "Portfoli d'Iñaki",
+  "title.home": "Portfolio d'Iñaki",
   "meta.home":
-    "Portfoli d'Iñaki Gisbert, desenvolupador frontend amb coneixements de ciberseguretat.",
+    "Portfolio d'Iñaki Gisbert, desenvolupador frontend amb coneixements de ciberseguretat.",
   "meta.projects":
     "Tots els projectes d'Iñaki Gisbert: jocs, eines d'IA, seguretat i molt més.",
   "meta.draws":

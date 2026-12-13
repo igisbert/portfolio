@@ -41,10 +41,10 @@ export const projects = [
   },
   {
     name: "XSS Juego",
-    categories: ["juegos"],
+    categories: ["juegos", "seguridad"],
     url: "https://xssjuego.pages.dev",
     repository:
-      "WIP" /* FALTA SUBIRLO A GH, HACER EL README Y PONER LAS SOLUCIONES EN ALGÚN SITIO */,
+      "https://github.com/igisbert/xssjuego",
     image: "xssjuego",
     hoverInset: "-48% 30% 6% 30%",
     tech: "Astro",

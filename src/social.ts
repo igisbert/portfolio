@@ -14,9 +14,6 @@ export const SOCIAL_EMAIL = "hola@igisbert.dev";
 export const SOCIAL_GITHUB = "https://github.com/igisbert";
 export const SOCIAL_LINKEDIN = "https://www.linkedin.com/in/inakigisbert/";
 
-/**
- * One CV per language, served from /public. The files do not exist yet: the
- * placeholder is a 0 KB PDF so the download button does something.
- */
+/** One CV per language, served from /docs. */
 export const cvHref = (locale: Locale): string =>
-  `/inaki_gisbert_cv_${locale}.pdf`;
+  `/docs/cv_inakigisbert_${locale}.pdf`;

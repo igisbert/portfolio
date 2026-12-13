@@ -275,7 +275,7 @@ export const ca: Partial<Record<ContentKey, string>> = {
   "project.minimofm.description":
     "Reproductor del pòdcast Mínimo de Veterano per escoltar tots els episodis, inclosos els que no estan a plataformes com Spotify. Permet escoltar els episodis, fer un seguiment dels que has escoltat i desar els teus favorits.",
   "project.machiverse.description":
-    "Galeria d'imatges generades amb FaceFusion, inclosa la cara de Javier Machicado en personatges famosos i grans celebritats de la història.",
+    "Galeria d'imatges generades amb FaceFusion, incloent la cara de Javier Machicado en personatges famosos i grans celebritats de la història.",
   "project.gatoleria.description":
     "Galeria molt simple de fotos del meu gat. Cinquanta-dues fotos del meu gat en diferents posicions i situacions.",
 

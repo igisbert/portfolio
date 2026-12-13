@@ -115,7 +115,8 @@ body {
 }
 
 html.light {
-  --background-color: #b49ded;
+  /* --background-color: #b49ded; */
+  --background-color: #bfaded;
   --text-color: #101010;
   --primary-color: #dfdfdf;
   /* --glow-color: #db6ac8; */
@@ -170,6 +171,7 @@ html.light {
    gradient-clipped headings invisible. !important is needed to beat
    the scoped component styles that set the transparent fill. */
 @media (forced-colors: active) {
+
   .role,
   .css-draws-card h3 {
     background: none !important;
@@ -197,17 +199,14 @@ html.light {
 
 @keyframes pulse-light {
   0% {
-    box-shadow: 0 0 5px
-      color-mix(in srgb, var(--background-color), transparent 50%);
+    box-shadow: 0 0 5px color-mix(in srgb, var(--background-color), transparent 50%);
   }
 
   50% {
-    box-shadow: 0 0 20px
-      color-mix(in srgb, var(--background-color), transparent 0%);
+    box-shadow: 0 0 20px color-mix(in srgb, var(--background-color), transparent 0%);
   }
 
   100% {
-    box-shadow: 0 0 5px
-      color-mix(in srgb, var(--background-color), transparent 50%);
+    box-shadow: 0 0 5px color-mix(in srgb, var(--background-color), transparent 50%);
   }
 }
