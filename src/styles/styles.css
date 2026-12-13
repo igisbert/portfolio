@@ -16,6 +16,7 @@
   --react-icon-color: #58c4dc;
   --primary-color-50: color-mix(in srgb, var(--primary-color) 50%, transparent);
   --primary-color-66: color-mix(in srgb, var(--primary-color), transparent 66%);
+  --surface-card: color-mix(in srgb, var(--primary-color) 30%, var(--background-color));
   view-transition-name: root;
   color-scheme: dark;
 }
@@ -130,6 +131,7 @@ html.light {
   --react-icon-color: #087ea4;
   --primary-color-50: color-mix(in srgb, var(--primary-color), transparent 50%);
   --primary-color-66: color-mix(in srgb, var(--primary-color), transparent 66%);
+  --surface-card: color-mix(in srgb, var(--primary-color) 30%, var(--background-color));
   color-scheme: light;
 }
 

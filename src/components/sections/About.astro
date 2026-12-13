@@ -89,14 +89,7 @@ const personalCards = [
     margin: 0 0 1rem 0;
     padding: 1rem 1.25rem;
     border-radius: var(--card-border-radius);
-    /* No dark purple token exists: mix the two surfaces we already have.
-        Dark: near-black + deep purple → dark purple card.
-        Light: light grey + lilac → light card that still separates from bg. */
-    background-color: color-mix(
-      in srgb,
-      var(--primary-color) 60%,
-      var(--background-color)
-    );
+    background-color: var(--surface-card);
   }
 
   .about-card p {
